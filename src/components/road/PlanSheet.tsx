@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { CLASSES, IconSvg } from '../../lib/assetStyle'
-import { num, station, type ProfileRow, type Road, type RoadAsset } from '../../lib/roadTypes'
+import { num, roadStation, routeAt, type ProfileRow, type Road, type RoadAsset } from '../../lib/roadTypes'
 import { fillGaps, markingsSeen } from '../../lib/roadChecks'
 import { MARKING_STYLE } from './StreetView'
 
@@ -168,12 +168,19 @@ export function PlanSheet(p: Props) {
   }, [rows, size, view])
 
   const ticks = useMemo(() => {
-    const step = view.span <= 600 ? 50 : view.span <= 1500 ? 100 : 250
-    const major = step * (view.span <= 600 ? 2 : 5)
-    const out: { ft: number; major: boolean }[] = []
-    for (let f = Math.ceil(view.start / step) * step; f <= view.start + view.span; f += step) out.push({ ft: f, major: f % major === 0 })
+    const step = view.span <= 600 ? 50 : view.span <= 1500 ? 100 : view.span <= 6000 ? 250 : 1000
+    const major = step * (view.span <= 600 ? 2 : view.span <= 6000 ? 5 : 5)
+    const out: { ft: number; major: boolean; label: string }[] = []
+    const routes = p.road.routes?.length ? p.road.routes : [{ ch0: 0, ch_start: -1e9, ch_end: 1e9 }]
+    for (const r of routes) {
+      const a = Math.max(view.start, r.ch_start)
+      const b = Math.min(view.start + view.span, r.ch_end)
+      for (let v = Math.ceil((a - r.ch0) / step) * step; v + r.ch0 <= b; v += step)
+        out.push({ ft: v + r.ch0, major: v % major === 0, label: roadStation(p.road, v + r.ch0 + 0.01) })
+    }
     return out
-  }, [view])
+  }, [view, p.road])
+  const routeStarts = (p.road.routes ?? []).filter((r) => r.ch_start > 0 && r.ch_start < L)
 
   const inView = p.assets.filter((a) => {
     const ch = num(a.attrs.chainage_ft)
@@ -206,7 +213,7 @@ export function PlanSheet(p: Props) {
     const ft = FT(px)
     const lat = ((py - H / 2) / (H / 2 - 14)) * LAT_FT
     const x = xs.find((c) => Math.abs(c.chainage_ft - ft) < 40)
-    setHover({ x: px, y: py, text: `Sta. ${station(ft)} · ${Math.abs(lat).toFixed(0)} ft ${lat < 0 ? 'left' : 'right'} of centre${x ? ` · ${x.name}` : ''}` })
+    setHover({ x: px, y: py, text: `Sta. ${roadStation(p.road, ft, true)} · ${Math.abs(lat).toFixed(0)} ft ${lat < 0 ? 'left' : 'right'} of centre${x ? ` · ${x.name}` : ''}` })
   }
   const onUp = (e: React.PointerEvent) => {
     const d = drag.current
@@ -302,6 +309,7 @@ export function PlanSheet(p: Props) {
               <text x={OX(c.chainage_ft) + 3} y={39} fontSize={9.5} fill="#555">{c.name}</text>
             </g>
           ))}
+          {routeStarts.map((r) => <line key={r.key} x1={OX(r.ch_start)} x2={OX(r.ch_start)} y1={2} y2={36} stroke="#6d5300" strokeDasharray="3 2" />)}
           <rect x={OX(view.start)} y={2} width={Math.max(4, (view.span / L) * OW)} height={34} fill="rgba(42,120,214,0.12)" stroke="#2a78d6" strokeWidth={1.5} rx={3} />
           {pano && <circle cx={OX(pano.ch)} cy={25} r={4} fill="#ffd23f" stroke="#111" strokeWidth={1.5} />}
         </svg>
@@ -313,7 +321,7 @@ export function PlanSheet(p: Props) {
         {ticks.map((t) => (
           <g key={t.ft}>
             <line x1={X(t.ft)} x2={X(t.ft)} y1={t.major ? 12 : 16} y2={22} stroke="#888" />
-            {t.major && <text x={X(t.ft) + 3} y={11} fontSize={10.5} fill="currentColor">{station(t.ft)}</text>}
+            {t.major && <text x={X(t.ft) + 3} y={11} fontSize={10.5} fill="currentColor">{t.label}</text>}
           </g>
         ))}
       </svg>
@@ -329,6 +337,13 @@ export function PlanSheet(p: Props) {
             <g key={c.name + c.chainage_ft}>
               <rect x={X(c.chainage_ft - 11)} y={0} width={Math.max(3, X(c.chainage_ft + 11) - X(c.chainage_ft - 11))} height={H} fill={COL.cross} />
               <text x={X(c.chainage_ft) + 4} y={13} fontSize={11} fontWeight={700} fill="#3c4146">{c.name}</text>
+            </g>
+          ))}
+          {/* IDOT route hand-overs: stations restart at 0+00 here */}
+          {routeStarts.filter((r) => r.ch_start > view.start && r.ch_start < view.start + view.span).map((r) => (
+            <g key={r.key}>
+              <line x1={X(r.ch_start)} x2={X(r.ch_start)} y1={0} y2={H} stroke="#6d5300" strokeWidth={1.5} strokeDasharray="6 4" />
+              <text x={X(r.ch_start) + 4} y={H - 24} fontSize={10.5} fontWeight={700} fill="#6d5300">IDOT route {r.key} · 0+00</text>
             </g>
           ))}
           {/* road surface */}
@@ -389,7 +404,7 @@ export function PlanSheet(p: Props) {
           const isSel = a.id === p.selectedId
           const label = a.class === 'sign' ? a.label.split(' (')[0] : null
           return (
-            <button key={a.id} data-asset onClick={() => p.onSelect(a.id)} title={`${a.label} · Sta. ${station(ch)} · ${num(a.attrs.offset_centre_ft)?.toFixed(0)} ft ${a.attrs.side?.value} of centre`}
+            <button key={a.id} data-asset onClick={() => p.onSelect(a.id)} title={`${a.label} · Sta. ${roadStation(p.road, ch, true)} · ${num(a.attrs.offset_centre_ft)?.toFixed(0)} ft ${a.attrs.side?.value} of centre`}
               style={{ position: 'absolute', left: x, top: y, transform: 'translate(-50%,-50%)', border: 0, padding: 0, background: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 3 }}>
               <span style={{ display: 'grid', placeItems: 'center', width: isSel ? 24 : 18, height: isSel ? 24 : 18, borderRadius: 999, background: '#fff',
                 boxShadow: isSel ? '0 0 0 3px #2a78d6' : f === 'fail' ? '0 0 0 2.5px #e5383b' : f === 'borderline' ? '0 0 0 2.5px #f0a020' : '0 1px 3px rgba(0,0,0,0.35)' }}>

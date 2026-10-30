@@ -1,5 +1,5 @@
 import { useMemo, useRef } from 'react'
-import { num, station, type Road, type RoadAsset } from '../../lib/roadTypes'
+import { num, roadStation, type Road, type RoadAsset } from '../../lib/roadTypes'
 
 /**
  * A slim timeline of the whole road for the street-view layout: asset density per 250 ft as a bar chart, issues as
@@ -53,7 +53,7 @@ export function RoadScrubber(p: Props) {
         <span>
           Assets per 250 ft · <span style={{ color: '#e5383b' }}>▍</span> needs attention · <span style={{ color: '#b3261e' }}>●</span> crash
         </span>
-        <span>Sta. {station(L)}</span>
+        <span>Sta. {roadStation(p.road, L, true)}</span>
       </div>
       <div ref={box} style={{ position: 'relative', height: 44, cursor: 'pointer' }}
         onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); pick(e.clientX) }}
@@ -69,7 +69,7 @@ export function RoadScrubber(p: Props) {
         ))}
         <div style={{ position: 'absolute', left: `${pos}%`, top: -2, bottom: -2, width: 3, marginLeft: -1.5, background: 'var(--text-primary)', borderRadius: 2 }}>
           <div style={{ position: 'absolute', top: -16, left: '50%', transform: 'translateX(-50%)', fontSize: 11, fontWeight: 700, whiteSpace: 'nowrap', background: 'var(--text-primary)', color: 'var(--surface-1)', padding: '1px 6px', borderRadius: 4 }}>
-            {pano ? station(pano.ch) : ''}
+            {pano ? roadStation(p.road, pano.ch) : ''}
           </div>
         </div>
       </div>

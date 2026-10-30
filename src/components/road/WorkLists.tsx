@@ -1,6 +1,6 @@
 import { useMemo, type ReactNode } from 'react'
 import { IconSvg } from '../../lib/assetStyle'
-import { num, station, type Road, type RoadAsset } from '../../lib/roadTypes'
+import { num, roadStation, type Road, type RoadAsset } from '../../lib/roadTypes'
 import { curves, download, rowsToCsv, stretches } from '../../lib/roadChecks'
 
 interface Props {
@@ -22,6 +22,8 @@ const sta = (a: RoadAsset) => String(v(a, 'station') ?? '')
 const byCh = (a: RoadAsset, b: RoadAsset) => (num(a.attrs.chainage_ft) ?? 0) - (num(b.attrs.chainage_ft) ?? 0)
 
 export function WorkLists(p: Props) {
+  // CSV rows carry the IDOT route with the station: stations restart at each route's 0+00
+  const staR = (a: RoadAsset) => roadStation(p.road, num(a.attrs.chainage_ft) ?? 0, true)
   const signs = useMemo(() => p.assets.filter((a) => a.class === 'sign').sort(byCh), [p.assets])
   const signIssues = signs.filter((a) => !String(v(a, 'mutcd_2A15_height') ?? 'meets').startsWith('meets') || !String(v(a, 'mutcd_2A16_lateral') ?? 'meets').startsWith('meets'))
   const poles = p.assets.filter((a) => a.class === 'utility_pole' || a.class === 'light_pole')
@@ -73,9 +75,9 @@ export function WorkLists(p: Props) {
         <Card title="Horizontal curves" count={cv.filter((c) => !c.signed).length} of={cv.length} countLabel="without a curve sign nearby"
           rule="Curves tighter than 1,000 ft radius from the survey path, the nearest curve or arrow warning sign, and crashes within 200 ft. Advisory speed needs a ball-bank or superelevation reading."
           onExport={() => download(`${p.road.slug}-curves.csv`, rowsToCsv(['start_station', 'end_station', 'length_ft', 'min_radius_ft', 'direction', 'warning_sign_within_750ft', 'crashes_within_200ft'],
-            cv.map((c) => [station(c.start_ft), station(c.end_ft), Math.round(c.end_ft - c.start_ft), Math.round(c.min_radius_ft), c.dir, c.signed ? 'yes' : 'no', crashesNear(c.start_ft, c.end_ft)])))}>
+            cv.map((c) => [roadStation(p.road, c.start_ft), roadStation(p.road, c.end_ft), Math.round(c.end_ft - c.start_ft), Math.round(c.min_radius_ft), c.dir, c.signed ? 'yes' : 'no', crashesNear(c.start_ft, c.end_ft)])))}>
           <Table head={['From', 'To', 'Length', 'Tightest radius', 'Direction', 'Curve sign within 750 ft', 'Crashes']}
-            rows={cv.map((c, i) => ({ id: `curve-${i}`, ft: c.start_ft, cells: [station(c.start_ft), station(c.end_ft), `${Math.round(c.end_ft - c.start_ft)} ft`, `${Math.round(c.min_radius_ft).toLocaleString()} ft`, c.dir,
+            rows={cv.map((c, i) => ({ id: `curve-${i}`, ft: c.start_ft, cells: [roadStation(p.road, c.start_ft), roadStation(p.road, c.end_ft), `${Math.round(c.end_ft - c.start_ft)} ft`, `${Math.round(c.min_radius_ft).toLocaleString()} ft`, c.dir,
               c.signed ? <Verdict s={`yes · Sta. ${c.nearestSign?.attrs.station?.value}`} /> : <Verdict s="none found" />, String(crashesNear(c.start_ft, c.end_ft))] }))}
             onRowFt={p.onPick} />
         </Card>
@@ -83,12 +85,12 @@ export function WorkLists(p: Props) {
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', gap: 18 }}>
           <Card title="Narrow pavement" count={narrow.length} countLabel="stretches"
             rule={`Paved width below ${p.narrowFt} ft for at least 100 ft, from the detected pavement edges.`}
-            onExport={() => download(`${p.road.slug}-narrow.csv`, rowsToCsv(['from', 'to', 'length_ft', 'min_width_ft'], narrow.map((s) => [station(s.start_ft), station(s.end_ft), Math.round(s.end_ft - s.start_ft), s.min.toFixed(1)])))}>
-            <Table head={['From', 'To', 'Length', 'Narrowest']} rows={narrow.map((s, i) => ({ id: `n${i}`, ft: s.start_ft, cells: [station(s.start_ft), station(s.end_ft), `${Math.round(s.end_ft - s.start_ft)} ft`, `${s.min.toFixed(1)} ft`] }))} onRowFt={p.onPick} />
+            onExport={() => download(`${p.road.slug}-narrow.csv`, rowsToCsv(['from', 'to', 'length_ft', 'min_width_ft'], narrow.map((s) => [roadStation(p.road, s.start_ft, true), roadStation(p.road, s.end_ft), Math.round(s.end_ft - s.start_ft), s.min.toFixed(1)])))}>
+            <Table head={['From', 'To', 'Length', 'Narrowest']} rows={narrow.map((s, i) => ({ id: `n${i}`, ft: s.start_ft, cells: [roadStation(p.road, s.start_ft), roadStation(p.road, s.end_ft), `${Math.round(s.end_ft - s.start_ft)} ft`, `${s.min.toFixed(1)} ft`] }))} onRowFt={p.onPick} />
           </Card>
           {leanReady ? (
             <Card title="Leaning poles" count={leaning.length} of={poles.length} rule={`Lean of ${p.leanDeg}° or more, from the pole's outline in views from different directions. A screening flag for the utility.`}
-              onExport={() => download(`${p.road.slug}-leaning-poles.csv`, rowsToCsv(['station', 'object', 'lean_deg', 'leans_toward', 'lon', 'lat'], leaning.map((a) => [sta(a), a.label, v(a, 'lean_deg'), v(a, 'lean_toward'), a.lon, a.lat])))}>
+              onExport={() => download(`${p.road.slug}-leaning-poles.csv`, rowsToCsv(['station', 'object', 'lean_deg', 'leans_toward', 'lon', 'lat'], leaning.map((a) => [staR(a), a.label, v(a, 'lean_deg'), v(a, 'lean_toward'), a.lon, a.lat])))}>
               <Table head={['Sta.', 'Object', 'Lean', 'Toward']} rows={leaning.map((a) => ({ id: a.id, cells: [sta(a), <Lbl a={a} />, n1(num(a.attrs.lean_deg), '°'), String(v(a, 'lean_toward') ?? '—')] }))} onRow={p.onSelect} />
             </Card>
           ) : <ComingUp title="Leaning poles" why="Needs full-length pole outlines: the current detector often stops below the pole top, too short to trust a lean angle." />}
@@ -99,9 +101,9 @@ export function WorkLists(p: Props) {
 
         <Card title="Crashes on this road, 2014–2020" count={p.road.crashes.length} rule="IDOT crash records within 75 ft of the surveyed path. Fixed-object and animal crashes are the ones roadside conditions most affect."
           onExport={() => download(`${p.road.slug}-crashes.csv`, rowsToCsv(['station', 'date', 'type', 'severity', 'light', 'surface', 'weather', 'alignment', 'cause', 'lon', 'lat'],
-            p.road.crashes.map((c) => [station(c.chainage_ft), c.date, c.type, c.severity, c.light, c.surface, c.weather, c.alignment, c.cause, c.lon, c.lat])))}>
+            p.road.crashes.map((c) => [roadStation(p.road, c.chainage_ft), c.date, c.type, c.severity, c.light, c.surface, c.weather, c.alignment, c.cause, c.lon, c.lat])))}>
           <Table head={['Sta.', 'Date', 'Type', 'Severity', 'Light', 'Surface', 'Alignment']}
-            rows={p.road.crashes.map((c, i) => ({ id: `c${i}`, ft: c.chainage_ft, cells: [station(c.chainage_ft), c.date ?? String(c.year), c.type, c.severity, c.light, c.surface, c.alignment] }))} onRowFt={p.onPick} />
+            rows={p.road.crashes.map((c, i) => ({ id: `c${i}`, ft: c.chainage_ft, cells: [roadStation(p.road, c.chainage_ft), c.date ?? String(c.year), c.type, c.severity, c.light, c.surface, c.alignment] }))} onRowFt={p.onPick} />
         </Card>
       </div>
     </div>

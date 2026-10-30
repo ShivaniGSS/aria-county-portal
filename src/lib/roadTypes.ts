@@ -126,6 +126,8 @@ export interface Road {
   imagery: { representative: boolean; from: string }
   corrections?: { class: string; removed: number; reason: string }[]
   cross_streets?: { name: string; chainage_ft: number }[]
+  /** IDOT key routes along the survey; stations restart at each route's 0+00 (ch0, in survey chainage) */
+  routes?: { key: string; label: string; ch0: number; ch_start: number; ch_end: number; idot_end_sta_mi: number; agreement_ft: number }[]
   quality?: { checked_on: string; checks: { what: string; how: string; result: string; status: 'shown' | 'coming' | 'synthetic' }[] } | null
   survey: { source: string; faces: number; faces_reviewed: number; camera_height_ft: number; crs: string }
   summary: { paved_width_ft_median: number; lane_width_ft_median: number }
@@ -140,8 +142,20 @@ export interface RoadIndexEntry {
 
 /** 2381.8 -> "23+82", the station notation on county plans. */
 export function station(ft: number): string {
-  const f = Math.round(ft)
-  return `${Math.floor(f / 100)}+${String(f % 100).padStart(2, '0')}`
+  const f = Math.round(Math.abs(ft))
+  return `${ft < 0 ? '-' : ''}${Math.floor(f / 100)}+${String(f % 100).padStart(2, '0')}`
+}
+
+/** The IDOT key route at a survey chainage. */
+export function routeAt(road: Pick<Road, 'routes'>, ch: number) {
+  return road.routes?.find((r) => ch >= r.ch_start && ch < r.ch_end) ?? null
+}
+
+/** Station on the IDOT key route (0+00 at the route's origin), the way the county and IDOT station the road. */
+export function roadStation(road: Pick<Road, 'routes'>, ch: number, withRoute = false): string {
+  const r = routeAt(road, ch)
+  const s = station(r ? ch - r.ch0 : ch)
+  return withRoute && r ? `${s} (route ${r.key})` : s
 }
 
 export function num(a: Attr | undefined): number | null {

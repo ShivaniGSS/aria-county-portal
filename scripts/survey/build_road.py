@@ -361,6 +361,11 @@ def build(a):
             r["idot_surface_width_ft"] = q["SURF_WTH"] or None if ok else None
             r["idot_lane_width_ft"] = q["LN_WTH"] or None if ok else None
             r["idot_shoulder_width_ft"] = q["O_SHD1_WTH"] or None if ok else None
+            if ok and q.get("KEY_RT_NBR") and q.get("BEG_STA") is not None:
+                frac = g.project(pt, normalized=True)  # IDOT segment geometry runs from BEG_STA to END_STA
+                r["_route"] = f'{q["KEY_RT_TYP"]}-{q["KEY_RT_NBR"]}'
+                r["_idot_ft"] = (q["BEG_STA"] + frac * (q["END_STA"] - q["BEG_STA"])) * 5280
+        set_routes(prof, inv, path)
     for r in prof:  # our shoulder edge disagrees with IDOT's recorded shoulders on the audited road: not shown
         r["shoulder_width_L_ft"] = r["shoulder_width_R_ft"] = None
     prof = sanitize(prof, cross_streets(path, igeoms, ifeats))
@@ -398,7 +403,9 @@ def build(a):
                 "z_ft": attr(zg, "ft", "public", "ground elevation at this x,y from USGS 3DEP 1 m lidar (NAVD88)") if zg is not None else
                         attr(z_road, "ft", "derived", "road surface elevation at this chainage"),
                 "chainage_ft": attr(ch, "ft", "derived", "distance along the surveyed track from its start"),
-                "station": attr(sta(ch), None, "derived", "engineering station (hundreds of feet + feet) from the start of the survey"),
+                "station": attr(route_sta(ch), None, "derived", "station on the IDOT key route (hundreds of feet + feet from the route's 0+00), "
+                                "measured along the survey track from IDOT's route origin"),
+                "route": attr((route_at(ch) or {}).get("label"), None, "public", "IDOT roadway inventory key route (D2_Roads_2017)"),
                 "side": attr(side, None, "derived", "side of the centre line, relative to the survey direction"),
                 "offset_centre_ft": attr(abs(off_c), "ft", "derived", "lateral distance from the detected centre line"),
                 "offset_travelled_way_ft": attr(from_tw, "ft", "derived", "lateral distance beyond the white edge line (edge of travelled way)"),
@@ -488,10 +495,67 @@ def build(a):
     return path, prof, assets, igeoms, ifeats
 
 
+ROUTES = []
+
+
+def set_routes(prof, inv, path):
+    """Station each stretch on its IDOT key route, as the county and IDOT do: 0+00 at the route's origin, restarting
+    where one route ends and the next begins. IDOT mile stations are rounded to 0.01 mi (53 ft), so each route's origin
+    is placed on our track by the median (our chainage - IDOT station) over all of its 25-ft stretches."""
+    ROUTES.clear()
+    by = {}
+    for r in prof:
+        if "_route" in r:
+            by.setdefault(r["_route"], []).append(r)
+    for key, rs in by.items():
+        d = np.array([r["chainage_ft"] - r["_idot_ft"] for r in rs])
+        ch0 = float(np.median(d))
+        # IDOT's segment geometry is exact even though its stations are rounded: anchor 0+00 on the start vertex of the
+        # lowest-station segment our track passes (the route's own 0.00 point where we have it)
+        starts = []
+        for g, q in inv:
+            if f'{q["KEY_RT_TYP"]}-{q["KEY_RT_NBR"]}' != key:
+                continue
+            x0, y0 = g.coords[0] if g.geom_type == "LineString" else g.geoms[0].coords[0]
+            ch, lat, _ = path.locate(x0, y0)
+            if 0 < ch < path.ch[-1] and abs(lat) < 60:
+                starts.append((q["BEG_STA"], ch - q["BEG_STA"] * 5280))
+        if starts:
+            ch0 = min(starts)[1]
+        ends = [q for _, q in inv if f'{q["KEY_RT_TYP"]}-{q["KEY_RT_NBR"]}' == key]
+        ROUTES.append({"key": key, "label": f"IDOT route {key}", "ch0": round(ch0, 1),
+                       "ch_start": min(r["chainage_ft"] for r in rs) - 12.5, "ch_end": max(r["chainage_ft"] for r in rs) + 12.5,
+                       "idot_end_sta_mi": max(q["END_STA"] for q in ends),
+                       "anchored_on": f"IDOT segment start at {min(starts)[0]:.2f} mi" if starts else "median offset",
+                       "agreement_ft": round(float(np.percentile(np.abs(d - ch0), 95)), 1)})
+    ROUTES.sort(key=lambda x: x["ch_start"])
+    # contiguous coverage: each route runs until the next one starts
+    for a_, b_ in zip(ROUTES, ROUTES[1:]):  # hand over at the next route's 0+00
+        a_["ch_end"] = b_["ch_start"] = round(b_["ch0"], 1)
+    if ROUTES:
+        ROUTES[0]["ch_start"], ROUTES[-1]["ch_end"] = -1e9, 1e9
+    for r in prof:
+        r.pop("_route", None)
+        r.pop("_idot_ft", None)
+        rt = route_at(r["chainage_ft"])
+        r["route"] = rt["key"] if rt else None
+        r["station"] = route_sta(r["chainage_ft"])
+
+
+def route_at(ch):
+    return next((r for r in ROUTES if r["ch_start"] <= ch < r["ch_end"]), None)
+
+
+def route_sta(ch):
+    rt = route_at(ch)
+    return sta(ch - rt["ch0"]) if rt else sta(ch)
+
+
 def sta(ft):
     """Engineering station notation: 2381.8 ft -> 23+82."""
     ft = int(round(ft))
-    return f"{ft // 100}+{ft % 100:02d}"
+    sign, ft = ("-" if ft < 0 else ""), abs(ft)
+    return f"{sign}{ft // 100}+{ft % 100:02d}"
 
 
 def verdict(margin, tol, ok, bad):
@@ -660,6 +724,7 @@ def main():
             "panos": panos(path, a), "imagery": {"representative": bool(a.imagery_from), "from": a.imagery_from or a.slug},
             "corrections": corrections,
             "cross_streets": xs,
+            "routes": ROUTES,
             "quality": json.load(open(Path(a.raw) / "quality.json")) if (Path(a.raw) / "quality.json").exists() else None,
             "survey": {"source": a.source,
                        "faces": len(ann["images"]), "faces_reviewed": n_rev, "camera_height_ft": CAM_H, "review": {k: rv[k] for k in ("reviewed_on", "method") if k in rv}, "z_shift_ft": a.z_shift,

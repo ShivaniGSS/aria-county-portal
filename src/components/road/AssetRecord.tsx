@@ -97,7 +97,7 @@ export function AssetRecord({ road, asset: a, findings, onClose, onStep }: Props
         </div>
         <div style={{ fontSize: 12, color: 'var(--text-secondary)', display: 'flex', gap: 10, flexWrap: 'wrap' }}>
           <span style={{ fontFamily: 'ui-monospace, Menlo, monospace' }}>{a.id}</span>
-          <span>Sta. {String(a.attrs.station?.value ?? (a.attrs.start_chainage_ft ? `${Math.round(ft)} ft` : ''))}</span>
+          <span>Sta. {String(a.attrs.station?.value ?? (a.attrs.start_chainage_ft ? `${Math.round(ft)} ft` : ''))}{a.attrs.route ? ` · ${String(a.attrs.route.value).replace('IDOT route', 'route')}` : ''}</span>
           <span style={{ textTransform: 'capitalize' }}>{String(a.attrs.side?.value ?? '')} side</span>
         </div>
         <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>

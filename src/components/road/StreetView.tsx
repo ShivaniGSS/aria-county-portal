@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import * as THREE from 'three'
 import { IconSvg } from '../../lib/assetStyle'
-import { num, panoUrl, type Road, type RoadAsset } from '../../lib/roadTypes'
+import { num, panoUrl, roadStation, routeAt, type Road, type RoadAsset } from '../../lib/roadTypes'
 import { fillGaps, markingsSeen } from '../../lib/roadChecks'
 
 /**
@@ -376,7 +376,8 @@ export function StreetView(p: Props) {
   })
 
   if (!pano) return <div style={{ padding: 20 }}>No panoramas for this road.</div>
-  const sta = `${Math.floor(pano.ch / 100)}+${String(Math.round(pano.ch % 100)).padStart(2, '0')}`
+  const sta = roadStation(p.road, pano.ch)
+  const route = routeAt(p.road, pano.ch)
 
   return (
     <div style={{ position: 'absolute', inset: 0, overflow: 'hidden', background: '#20262b', userSelect: 'none' }}>
@@ -406,7 +407,7 @@ export function StreetView(p: Props) {
 
       <div style={{ position: 'absolute', top: 12, left: 12, display: 'grid', gap: 6, maxWidth: 'calc(100% - 120px)' }}>
         <div style={chip}>
-          <b>Sta. {sta}</b>
+          <b>Sta. {sta}</b>{route && !p.compact && <span style={{ opacity: 0.8 }}>route {route.key}</span>}
           <span style={{ opacity: 0.8 }}>looking {compass(heading)}{p.compact ? '' : ` · stop ${p.index + 1} of ${p.road.panos.length}`}</span>
         </div>
         {p.road.imagery.representative && (
