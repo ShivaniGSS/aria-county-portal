@@ -1,0 +1,162 @@
+{
+ "contract": "aria/1",
+ "generated_at": "2026-12-01T02:48:34+00:00",
+ "county": {
+  "id": "boone-il",
+  "name": "Boone County",
+  "state": "IL",
+  "settings": "settings.json"
+ },
+ "roads": [
+  {
+   "id": "beaverton-rd",
+   "name": "Beaverton Rd",
+   "datasets": {
+    "assets": {
+     "path": "roads/beaverton-rd/assets.json",
+     "records": 309,
+     "sha256": "8213a6b5020202940f3915f84464e31ee8e92e37051dd76204dd32ecc1aac1a8",
+     "origin": "measurement",
+     "reviewed": 248,
+     "run_id": "colab-beaverton-2026-11-21",
+     "captured_on": "2023-03",
+     "pending": [
+      "dims.diameter_in",
+      "dims.height_ft",
+      "dims.lean_deg",
+      "dims.length_ft",
+      "dims.mount_height_ft",
+      "dims.offset_from_edge_ft",
+      "dims.sign_size_in",
+      "dims.throat_width_ft",
+      "dims.width_ft"
+     ]
+    },
+    "contours": {
+     "path": "roads/beaverton-rd/contours.json",
+     "records": 11584,
+     "sha256": "bba2e55a042695d66758bf2a302a4b159363ad0905029157734741ff06f4a3da",
+     "origin": "measurement",
+     "reviewed": 0,
+     "run_id": "colab-beaverton-2026-11-21",
+     "captured_on": "2023-03"
+    },
+    "crashes": {
+     "path": "roads/beaverton-rd/crashes.json",
+     "records": 6,
+     "sha256": "299e098294e6d8f65c81666cf264a27553b5613ecfa6257898bd2949fd0be911",
+     "origin": "agency",
+     "reviewed": 0
+    },
+    "distresses": {
+     "path": "roads/beaverton-rd/distresses.json",
+     "records": 643,
+     "sha256": "30d056d8f269c5cfc1f35f8dd54756f9eafe0577921c1b31590a060f4111cf54",
+     "origin": "model",
+     "reviewed": 0,
+     "captured_on": "2023-03"
+    },
+    "drainage": {
+     "path": "roads/beaverton-rd/drainage.json",
+     "records": 142,
+     "sha256": "e582a5143555863ea0b16d366df849344ca492e2ef6a21355a32639a8980adb1",
+     "origin": "measurement",
+     "reviewed": 0,
+     "run_id": "colab-beaverton-2026-11-21",
+     "captured_on": "2023-03"
+    },
+    "geometry": {
+     "path": "roads/beaverton-rd/geometry.json",
+     "records": 29,
+     "sha256": "4e90179556c1a301c368220138aa51f23f78d161da2717c84ab9d170a14971b4",
+     "origin": "measurement",
+     "reviewed": 0,
+     "captured_on": "2023-03"
+    },
+    "markings": {
+     "path": "roads/beaverton-rd/markings.json",
+     "records": 198,
+     "sha256": "ede5e462c95e5c46b8f94fb79bd9b5f17feeb9c0fa96d1dbc860bfc070ea813c",
+     "origin": "measurement",
+     "reviewed": 0,
+     "run_id": "colab-beaverton-2026-11-21",
+     "captured_on": "2023-03"
+    },
+    "photo_stations": {
+     "path": "roads/beaverton-rd/photo_stations.json",
+     "records": 426,
+     "sha256": "d65c18358e4d764c3fb569afea61eacb27eb068c8c58edd29dccbe4a68e56182",
+     "origin": "survey",
+     "reviewed": 0
+    },
+    "pointcloud": {
+     "path": "roads/beaverton-rd/pointcloud.json",
+     "records": 2,
+     "sha256": "248f724cc8654a0a9e030473a341e56e2598383e59322c693d9d81f1202a7153",
+     "origin": "measurement",
+     "reviewed": 0,
+     "run_id": "colab-beaverton-web-2026-11-23",
+     "captured_on": "2023-03"
+    },
+    "profile": {
+     "path": "roads/beaverton-rd/profile.json",
+     "records": 916,
+     "sha256": "8e89748e1dd1aa5db57c3aadf84fe91047c6d7840475a111e3cb33972b9a7a6a",
+     "origin": "measurement",
+     "reviewed": 0,
+     "run_id": "colab-beaverton-2026-11-21",
+     "captured_on": "2023-03"
+    },
+    "ratings": {
+     "path": "roads/beaverton-rd/ratings.json",
+     "records": 34,
+     "sha256": "07fa6245ea02be65ee1b26cf273cabee4ddcc850744bb6f8b5a1bc7842fb89a2",
+     "origin": "model",
+     "reviewed": 0,
+     "captured_on": "2023-03"
+    },
+    "road": {
+     "path": "roads/beaverton-rd/road.json",
+     "records": 1,
+     "sha256": "27c07c5d10095f3028c5601db237b24826ee2fe0137e75b66ef3b0dfe55b951e",
+     "origin": "measurement",
+     "reviewed": 0
+    },
+    "roughness": {
+     "path": "roads/beaverton-rd/roughness.json",
+     "records": 1608,
+     "sha256": "0f080dcb3c14ef8047ba9a3e69f86f00c8c05745e8348b69c2457d43059a67a4",
+     "origin": "measurement",
+     "reviewed": 0,
+     "run_id": "colab-beaverton-2026-11-21",
+     "captured_on": "2023-03"
+    },
+    "sections": {
+     "path": "roads/beaverton-rd/sections.json",
+     "records": 918,
+     "sha256": "a56e160e591b7bf90f2e4981234b6ed7d44423dc283a43078e002b74db2d2a0a",
+     "origin": "measurement",
+     "reviewed": 0,
+     "run_id": "colab-beaverton-2026-11-21",
+     "captured_on": "2023-03"
+    },
+    "sight": {
+     "path": "roads/beaverton-rd/sight.json",
+     "records": 168,
+     "sha256": "796944e157d3d4d0bcd839624266ff538726dccbeb305843c27e629d947eb39d",
+     "origin": "measurement",
+     "reviewed": 0,
+     "captured_on": "2023-03"
+    },
+    "terrain": {
+     "path": "roads/beaverton-rd/terrain.json",
+     "records": 915,
+     "sha256": "f0210dae69343004eb4a8a32f70964c16c8cccefcf5ed1cf73c320063ad2ff70",
+     "origin": "agency",
+     "reviewed": 0
+    }
+   },
+   "length_ft": 22958.2
+  }
+ ]
+}
