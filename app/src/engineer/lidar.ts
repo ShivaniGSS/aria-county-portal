@@ -64,7 +64,7 @@ export function loadImage(url: string): Promise<HTMLImageElement> {
   return p
 }
 
-interface Tile3D { k: number; lon: number; lat: number; zRef: number; obj?: THREE.Object3D; busy?: boolean; dead?: boolean }
+interface Tile3D { k: number; lon: number; lat: number; zRef: number; obj?: THREE.Object3D; busy?: boolean; dead?: boolean; failed?: boolean }
 
 /** Tiles near the view in the engineer's 3D scene, loaded lazily and dropped when far. Each tile's geometry is built
  * once around its own anchor (a path row) and only moved when the scene's frame moves, so stepping along the road
@@ -93,8 +93,12 @@ export class LidarLayer {
     this.group.traverse(o => { const m = (o as THREE.Mesh).material as THREE.Material | undefined; if (m) { m.clippingPlanes = planes; m.needsUpdate = true } })
   }
 
-  /** keep the tiles within `rImage` / `rPoints` ft of (x, y) in the scene's frame; 0 turns that kind off */
-  update(x: number, y: number, rImage: number, rPoints: number) {
+  /** point tiles still downloading (a failed tile is a gap, not a wait) */
+  get loadingPoints() { let n = 0; for (const t of this.points.values()) if (!t.obj && !t.failed) n++; return n }
+
+  /** keep the tiles within `rImage` / `rPoints` ft of (x, y) in the scene's frame; 0 turns that kind off.
+   * `fetchPoints` false keeps the point tiles already in range but starts no new download (the view is moving). */
+  update(x: number, y: number, rImage: number, rPoints: number, fetchPoints = true) {
     const f = this.f
     if (!f) return
     const near = (lon: number, lat: number) => { const [a, b] = f.toLocal(lon, lat); return Math.hypot(a - x, b - y) }
@@ -107,7 +111,7 @@ export class LidarLayer {
     this.tiles.points?.tiles.forEach((t, k) => {
       const b = t.bbox_lonlat, lon = (b[0]! + b[2]!) / 2, lat = (b[1]! + b[3]!) / 2
       const d = rPoints ? near(lon, lat) : Infinity
-      if (d < rPoints + 125 && !this.points.has(k)) this.addPoints(k, t, lon, lat)
+      if (d < rPoints + 125 && !this.points.has(k)) { if (fetchPoints) this.addPoints(k, t, lon, lat) }
       else if (d > rPoints + 300 && this.points.has(k)) this.drop(this.points, k)
     })
   }
@@ -214,7 +218,8 @@ export class LidarLayer {
     this.points.set(k, t)
     const im = this.tiles.image?.tiles.find(x => x.chain_from === tile.chain_from)
     fetch(this.tiles.points!.base + tile.file).then(r => { if (!r.ok) throw new Error(String(r.status)); return r.arrayBuffer() }).then(buf => {
-      if (t.dead || !im) return
+      if (t.dead) return
+      if (!im) { t.failed = true; this.redraw(); return }
       const n = new DataView(buf).getUint32(8, true)
       const xyz = new Int16Array(buf, 40, 3 * n), rgb = new Uint8Array(buf, 40 + 6 * n, 3 * n)
       // anchor on the image tile's middle row (same chain range): grid -> the tile's frame
@@ -239,6 +244,6 @@ export class LidarLayer {
       const pts = new THREE.Points(g, mat)
       pts.userData.lidar = 'points'
       this.show(this.points, t, pts)
-    }).catch(() => { /* a missing tile leaves a gap */ })
+    }).catch(() => { t.failed = true; this.redraw() /* a missing tile leaves a gap */ })
   }
 }

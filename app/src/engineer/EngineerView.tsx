@@ -62,6 +62,7 @@ interface Chip { key: string; x: number; y: number; kind: 'asset' | 'station' | 
 
 const AHEAD = 650, BEHIND = 250                      // ft of road built around the station
 const DRAPE_FT = 650, POINTS_FT = 330                // LiDAR image / point tiles kept within this of where the camera looks
+const WARM_MS = 1200                                 // 3D view still this long: fetch the point tiles nearby, so Point cloud opens at once
 const clipTo = (o: THREE.Object3D, plane: THREE.Plane | null) => {
   const m = (o as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined
   for (const x of Array.isArray(m) ? m : m ? [m] : []) { x.clippingPlanes = plane ? [plane] : null; x.needsUpdate = true }
@@ -131,6 +132,8 @@ export function EngineerView(p: Props) {
   latest.current = p
   const frame = useRef(0)
   const lidar = useRef<LidarLayer | null>(null)
+  const warmT = useRef(0)
+  const [loadingPts, setLoadingPts] = useState(false)
 
   // labels follow the camera: project anchors after every render
   const relabel = () => {
@@ -196,13 +199,20 @@ export function EngineerView(p: Props) {
     } else setScale(null)
   }
 
-  const render = () => {
+  const render = (warm?: unknown) => {
     cancelAnimationFrame(frame.current)
+    const idle = warm === true                 // also an event listener, so anything but true is a normal render
+    if (!idle) { clearTimeout(warmT.current); warmT.current = window.setTimeout(() => render(true), WARM_MS) }
     frame.current = requestAnimationFrame(() => {
       const t = three.current, v = view.current
       if (!t || !v) return
       const l = lidar.current
-      if (l) { const q = v.controls.target; const pts = !!latest.current.points; l.update(q.x, -q.z, DRAPE_FT, pts ? POINTS_FT : 0) }
+      if (l) {
+        const q = v.controls.target, pts = !!latest.current.points, d3 = latest.current.mode === '3d'
+        // points shown: fetch at once. 3D without them: fetch quietly once the view is still, and keep what is loaded
+        l.update(q.x, -q.z, DRAPE_FT, pts || d3 ? POINTS_FT : 0, pts || idle)
+        setLoadingPts(pts && l.loadingPoints > 0)
+      }
       t.renderer.render(t.scene, v.camera)
       relabel()
     })
@@ -292,6 +302,7 @@ export function EngineerView(p: Props) {
       view.current?.controls.dispose()
       renderer.dispose()
       renderer.domElement.remove()
+      clearTimeout(warmT.current)
       three.current = null
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -969,6 +980,7 @@ export function EngineerView(p: Props) {
           <span style={{ width: scale.px }} /><em>{scale.ft} ft</em>
         </div>
       )}
+      {loadingPts && <div className="ev__loading" role="status">Loading points…</div>}
       {(!table?.length || !sections?.length) && <div className="ev__empty">Loading the LiDAR model…</div>}
     </div>
   )

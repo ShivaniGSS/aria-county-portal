@@ -52,6 +52,7 @@ body { background: var(--bg); color: var(--text); font-variant-numeric: tabular-
 .ev__dim { height: 22px; padding: 0 8px; border-radius: 11px; background: var(--accent); color: #fff; font-size: var(--fs-sm); font-weight: var(--fw-semibold); box-shadow: none; }
 .ev__note { height: 22px; padding: 0 8px; border-radius: 11px; background: #fff; color: var(--text); font-size: var(--fs-xs); font-weight: var(--fw-medium); box-shadow: var(--shadow-chip); }
 .ev__note.is-alert { color: var(--alert-text); }
+.ev__loading { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); height: 26px; display: inline-flex; align-items: center; padding: 0 12px; border-radius: 13px; background: rgba(255,255,255,.92); color: var(--text-2); font-size: var(--fs-xs); font-weight: var(--fw-medium); box-shadow: var(--shadow-chip); pointer-events: none; }
 .ev__scale { top: auto; bottom: 14px; left: 16px; display: flex; align-items: center; gap: 12px; padding: 6px 10px; border-radius: var(--r-md); background: rgba(255,255,255,.92); font-size: var(--fs-xs); color: var(--text-2); box-shadow: none; }
 .ev__measure { display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 6px 0 14px; border-radius: 20px; background: #fff; box-shadow: var(--shadow-pop); font-size: var(--fs-md); }
 .ev__key { height: 30px; border: 0; border-radius: var(--r-md); background: #fff; box-shadow: var(--shadow-ctl); font-size: var(--fs-sm); left: 16px; bottom: 16px; }
