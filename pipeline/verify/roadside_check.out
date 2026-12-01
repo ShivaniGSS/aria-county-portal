@@ -1,0 +1,21 @@
+1. Beaverton paved sections with measured edges: 723 sections, 1446 edges
+   published drop-off, in      median +2.24, IQR +1.85 to +2.60;  at or over 2 in: 66%
+   same window from sections   median +2.22, IQR +1.80 to +2.58  (reproduces the published value: r = 0.87)
+   step alone (two lines), in  median +0.41, IQR -0.19 to +1.08;  at or over 2 in: 7%;  under 0.5 in: 39%
+   published minus step, in    median +1.77, IQR +1.19 to +2.30
+   shoulder falls away at      median +21.80, IQR +17.20 to +25.80 %
+2. Edge moved 0.5 ft (in / out): change in the value, median absolute, in
+   window  in 0.36   out 0.42   share of edges crossing 2 in either way: 48%
+   step    in 0.61   out 0.78   share of edges crossing 2 in either way: 27%
+3. Repeat passes, same edge, 25-ft sections: 96 section-edges in 4 pairs
+   window: pass-to-pass difference median 0.02 in, 90% under 0.20 in; values median +0.67 in
+   step  : pass-to-pass difference median 0.06 in, 90% under 0.85 in; values median +0.00 in
+   Caledonia 2 vs 1       n  12  window diff 0.01  step diff 0.18
+   Caledonia 2 vs 3       n  36  window diff 0.02  step diff 0.05
+   Garden Prairie 3 vs 2  n  22  window diff 0.02  step diff 0.15
+   Garden Prairie 3 vs 4  n  26  window diff 0.06  step diff 0.09
+4. Photo-check sample: 32 edges written to verify/roadside_photo_sample.csv
+5. USGS 3DEP 1-m DEM at 29 sections (57 sides; 15 of the deepest ditches)
+   ditch depth below the edge: LiDAR minus DEM median +0.20, IQR +0.08 to +0.35 ft; |diff| under 0.5 ft: 91%; r = 0.99
+   ditch position across: LiDAR minus DEM median +0.0 ft, |diff| under 3 ft: 82%
+   foreslope edge-to-ditch, 1V:nH: LiDAR median 5.8, DEM median 6.8; same class (steeper than 1:3 or not) at 100% of 56 sides

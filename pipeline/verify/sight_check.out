@@ -1,0 +1,70 @@
+Beaverton Rd geometry and sight distance: independent checks
+
+1. Horizontal alignment: deflection of each bend from three independent lines
+   sources: painted centre line (road.json, 1-ft), van path (426 photo stops), IDOT LRS (21 vertices)
+               bend  painted      van     IDOT   (deg; tangents 600 ft long, 100 ft clear of the bend)
+      1310-   2646    -1.60    -1.45    -1.69   radius (painted, lower bound) 30,203 ft
+     12058-  12487    +1.86    +1.53    +1.77   radius (painted, lower bound) 8,713 ft
+     22560-  22952  n/a: the road ends 110 ft past Hunter Rd, so there is no tangent beyond this jog
+   painted : largest deflection between 500-ft tangents anywhere on the road 1.76 deg
+   van     : largest deflection between 500-ft tangents anywhere on the road 2.24 deg
+   IDOT    : largest deflection between 500-ft tangents anywhere on the road 1.77 deg
+   radius at which a 55-mph advisory would start to be needed (e = -3 %, f = 0.13): 2,017 ft
+
+2. Vertical curves: formula on the 1-ft profile vs 3D sight lines over the point tiles
+          crest    A %  L ft    K formula SSD LOS min SB LOS min NB
+     636-  736  -1.95   100   51         604        800        670
+    4771- 4821  -5.18    50   10         233        210        190   stop-controlled end
+    5501- 5591  -3.76    90   24         332        360        390
+    6246- 6426  -4.66   180   39         322        320        310
+    8451- 8961  -2.62   510  194         666        610        660
+   12006-12056  -2.43    50   21         469        460        450
+   15656-16256  -3.34   600  180         623        530        580
+   22821-22841  -2.28    20    9         483        120        800   stop-controlled end
+   away from the stop-controlled ends: LOS minus formula, median -8 ft, range -93 to +196 ft (the formula assumes a symmetric parabola and level eye/object; the LOS uses the real surface)
+   point-tile ground at the centre line minus profile.json crown (n 917): median +0.009 ft, IQR +0.002 to +0.015, 99th pct |dz| 0.117 ft
+
+3. Line-of-sight code on synthetic crest curves (straight road, symmetric parabola), eye 3.5 ft
+   L  400 ft, A 4.0 %, object 2.0 ft: shortest sight distance    468 ft, Green Book    470 ft, error    -2 ft (-0.4 %)
+   L  800 ft, A 3.0 %, object 2.0 ft: shortest sight distance    758 ft, Green Book    759 ft, error    -1 ft (-0.1 %)
+   L  100 ft, A 4.0 %, object 2.0 ft: shortest sight distance    318 ft, Green Book    320 ft, error    -2 ft (-0.6 %)
+   L  200 ft, A 6.0 %, object 2.0 ft: shortest sight distance    280 ft, Green Book    280 ft, error    +0 ft (+0.1 %)
+   L  400 ft, A 4.0 %, object 3.5 ft: shortest sight distance    550 ft, Green Book    550 ft, error    +0 ft (+0.0 %)
+   L 1000 ft, A 2.0 %, object 3.5 ft: shortest sight distance   1198 ft, Green Book   1200 ft, error    -2 ft (-0.2 %)
+
+4. Photo spot checks (raw panoramas, ~/aria-data/beaverton_raw; face 3 looks south = up-station, face 1 north)
+   photo blue_t4_1350 (6055, looking S): camera-height LOS: pavement hidden from 375 ft to 835 ft. Photo: road climbs to a crest; the pavement beyond is out of sight, trees and poles beyond it are visible.
+   photo blue_t4_1362 (6702, looking N): camera-height LOS: pavement hidden from 440 ft on. Photo: the road rises to a crest about 400 ft ahead; the pavement beyond the crest is not visible.
+   photo blue_t4_1334 (5192, looking S): camera-height LOS: pavement hidden from 410 ft to 615 ft. Photo: slight crest ahead; the far pavement drops out of view and reappears further on.
+   photo blue_t4_1456 (11759, looking S): camera-height LOS: pavement in view to 1200 ft. Photo: gentle crest toward Randall Rd; the pavement stays in view.
+   photo blue_t4_1329 (4923, looking N): camera-height LOS: pavement hidden from 190 ft to 300 ft. Photo: stop sign at Manchester Rd; the gravel road beyond the crossing drops out of view and reappears.
+   photo blue_t4_1466 (12299, looking N): camera-height LOS: pavement in view to 1200 ft. Photo: the pavement stays in view to the horizon.
+   (4 of 4 predicted hidden stretches show in the photos; 2 of 2 predicted clear views are clear. The camera is 7.78 ft up,
+    so it sees over crests that hide a 2-ft object from a 3.5-ft eye: this checks the surface and the code, not the SSD itself.)
+   Overhead: photo 6271 face 3 shows a single cable crossing just ahead (LiDAR: wire at 62+86, 16.0 ft); photo 19766 face 3 a wire
+    crossing ahead (LiDAR: 198+08, 17.0 ft); photo 4385 face 3 and 4439 face 0 a shrub row overhanging the west edge of the gravel
+    (LiDAR: 44+25-44+66, 9.3-10.9 ft); photo 20954 face 3 shows nothing over the road at 209+83 (LiDAR: 25 points at 8.9 ft:
+    a stray return or a bird; objects under 30 points are now left out).
+   Randall Rd NW corner: photo 12191 face 3 shows a large, partly dead tree beside the fence at the NW corner (LiDAR object
+    122+30-122+70, 20-36 ft right, ground to 32 ft), the object that cuts the W-leg view to the north at 380 ft.
+
+5. Passing direction read on the photos vs passing sight distance (shares nothing with the photo read)
+      6375-   7138 photo: passing SB    PSD adequate: SB 100.0 % of the stretch, NB  23.7 %   -> consistent
+      7751-   8568 photo: passing NB    PSD adequate: SB  70.4 % of the stretch, NB 100.0 %   -> consistent
+      8777-   9700 photo: passing SB    PSD adequate: SB 100.0 % of the stretch, NB  74.2 %   -> consistent
+      9700-  10140 photo: passing both  PSD adequate: SB 100.0 % of the stretch, NB 100.0 %
+     10491-  10572 photo: passing both  PSD adequate: SB 100.0 % of the stretch, NB 100.0 %
+     11256-  11782 photo: passing NB    PSD adequate: SB  20.8 % of the stretch, NB 100.0 %   -> consistent
+     12432-  13000 photo: passing SB    PSD adequate: SB 100.0 % of the stretch, NB  43.9 %   -> consistent
+     16502-  17380 photo: passing SB    PSD adequate: SB 100.0 % of the stretch, NB  96.6 %   -> consistent
+     18656-  18756 photo: passing both  PSD adequate: SB 100.0 % of the stretch, NB 100.0 %
+   one-way stretches where the photo direction is the direction with the sight distance: 6 of 6
+
+6. Speed zone
+   IDOT SP_LIM 45 from 15155 to 17187; R2-1 signs at 15273 (facing SB) and 17152 (facing NB) used as the ends; R2-1 in assets.json: [(15273.0, 21.36, 'sign: R2-1 speed limit'), (17151.5, -23.31, 'R2-1 speed limit 45')]
+   Statute: 625 ILCS 5/11-601(d-1): 55 mph outside an urban district on highways other than interstates and 4-lane divided
+   highways (FindLaw text current to 2025-01-01, checked 2026-11-27; ilga.gov refused the request).
+
+7. Sign offset from the edge: assets.json vs the sign's offset minus the sections.json pavement edge (nearest section)
+   58 signs: assets.json minus sections edge, median -0.32 ft, IQR -0.48 to -0.10, 90 % within 2.38 ft
+   traffic signs and plaques: 35 with an offset; under 12 ft: 14; under 6 ft: 2; under 2 ft: 0

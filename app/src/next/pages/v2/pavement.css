@@ -1,0 +1,3 @@
+.pave-dl { width: min(400px, 100%); justify-self: start; align-self: start; margin-top: 40px; }
+.pave-dl dt { text-align: left; }
+.pave-dl__note { margin: 0; font-size: var(--fs-sm); color: var(--muted); }

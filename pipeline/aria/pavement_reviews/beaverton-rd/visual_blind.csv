@@ -1,0 +1,31 @@
+code,stop,station_ft,T,L,A,B,E,P,H,paser,note
+b000,Blue_T4_1589,18902.2,0,cw,,,,,,5,branching cracks both lanes; centre crack
+b001,Blue_T4_1359,6540.5,0,cw,,,,,,6,centre ravel; faint cracks
+b002,Blue_T4_1539,16203.4,0,cw,,,,,,5,side road; shadow; cracks right
+b003,Blue_T4_1660,22741.0,1,c,,,,,,6,approach to crossing; transverse
+b004,Blue_T4_1375,7404.8,0,cw,,,,,,6,centre crack; short crack right
+b005,Blue_T4_1654,22411.5,0,cw,,,,,,6,centre crack; longit left
+b006,Blue_T4_1410,9276.4,0,w,,,,,,5,branching cracks right wp
+b010,Blue_T4_1330,4977.0,2,w,,,,,,6,transverse 2; meandering longit left
+b011,Blue_T4_1514,14871.7,0,cw,,,,,,5,branching both lanes; centre crack
+b012,Blue_T4_1394,8412.3,1,cw,,,,,,6,transverse 30ft; cracks left
+b013,Blue_T4_1621,20629.7,0,c,,,,,,6,side road; centre crack
+b014,Blue_T4_1591,19010.3,1,cw,,,,,,5,branching both lanes; centre crack
+b015,Blue_T4_1620,20575.8,0,cw,1.0,,,,,4,interconnected/sealed cracks full width 25-40ft
+b016,Blue_T4_1527,15573.6,1,w,,,,,,5,shadow; branching cracks left lane
+b020,Blue_T4_1597,19334.0,0,cw,1.0,,,,,4,driveway left; interconnected cracks left lane
+b021,Blue_T4_1605,19766.5,0,cw,1.0,,,,,4,interconnected cracks left lane 25-50ft
+b022,Blue_T4_1574,18092.6,0,cw,1.0,,,,,4,interconnected cracks left lane
+b023,Blue_T4_1372,7242.6,1,c,,,,,,6,transverse; centre crack; shadow far
+b024,Blue_T4_1542,16365.2,0,c,,,,1.0,,5,shadow; dark patch centre 33ft
+b025,Blue_T4_1606,19820.2,0,cw,,,,,,5,branching cracks both lanes
+b026,Blue_T4_1566,17661.0,0,cw,,,,,,5,car ahead; branching right lane
+b030,Blue_T4_1451,11488.8,1,cw,,,,,,6,centre crack; transverse; cracks right
+b031,Blue_T4_1357,6432.5,0,cw,1.0,,,,,4,shadow; interconnected cracks right lane
+b032,Blue_T4_1556,17121.1,1,c,,,,,,7,transverse; faint
+b033,Blue_T4_1342,5623.3,1,,,,,,,7,transverse 33ft
+b034,Blue_T4_1338,5408.1,0,w,,,,,,6,longit right outer
+b035,Blue_T4_1588,18848.5,0,cw,1.0,,,,,4,interconnected cracks left lane
+b036,Blue_T4_1457,11812.7,0,c,,,,,,7,clean
+b040,Blue_T4_1358,6486.9,1,cw,,,,,,6,transverse 33ft; faint longit left
+b041,Blue_T4_1449,11380.8,0,cw,1.0,,,,,5,interconnected cracks right lane

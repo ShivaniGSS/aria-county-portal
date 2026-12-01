@@ -1,0 +1,109 @@
+asphalt chain 4755-22805 (stations 4775-22824); 8,523,553 ground points from the point tiles
+
+== A. Does the 1-ft method smooth out roughness? (0.1-mi segments, per wheel path)
+127 segment x wheel paths. Medians (in/mi):
+run         113.0
+run_corr    107.1
+fine_raw    148.8
+fine_sig    111.0
+one_raw     138.2
+one_sig     103.6
+noise-removed IRI, 0.25-ft ASTM profile / 1-ft profile: median 1.066 (IQR 1.054-1.079, range 0.989-1.121)
+lane MRI medians: {'run': 113.5, 'run_corr': 106.8, 'fine_raw': 149.9, 'fine_sig': 110.5, 'one_raw': 140.1, 'one_sig': 103.5}
+share of lane segments over 170 in/mi: {'run': 0.047, 'run_corr': 0.047, 'fine_raw': 0.094, 'fine_sig': 0.0, 'one_raw': 0.031, 'one_sig': 0.0}
+best estimate of the paved lane MRI: run's noise-corrected median 107 x 1.066 = 114 in/mi
+
+== B. Localized roughness: 25-ft running lane IRI (noise removed), asphalt only
+  share of length fine_L_over_170: 0.079
+  share of length fine_L_over_250: 0.008
+  share of length fine_R_over_170: 0.091
+  share of length fine_R_over_250: 0.009
+  share of length 1ft_L_over_170: 0.054
+  share of length 1ft_L_over_250: 0.007
+  share of length 1ft_R_over_170: 0.061
+  share of length 1ft_R_over_250: 0.008
+ chain_from  chain_to  chain_peak  L_fine  R_fine  L_1ft  R_1ft  se10_L_outer_in  se10_L_inner_in  se10_R_inner_in  se10_R_outer_in  station_peak
+     4755.4    4842.6      4769.4  584.39  847.35 554.16 808.13             0.36             0.46             0.62             0.61        4789.0
+     4990.6    5049.1      5015.6  203.23  433.49 183.90 408.03             0.34             0.22             0.35             0.39        5036.0
+    10582.6   10609.1     10595.4  250.41  204.67 241.72 205.25             0.13             0.18             0.13             0.20       10614.6
+    13110.9   13136.1     13123.6  250.71  196.07 239.51 179.17             0.17             0.19             0.14             0.17       13143.5
+    15495.1   15537.1     15511.4  220.49  264.18 198.13 249.10             0.35             0.22             0.30             0.54       15530.7
+    16209.6   16251.6     16234.9  283.15  140.03 268.32 135.14             0.21             0.35             0.20             0.23       16254.6
+    17458.4   17490.1     17472.4  110.25  277.89  99.82 257.46             0.10             0.11             0.14             0.45       17491.7
+    17638.1   17690.4     17664.4  538.36  156.22 538.84 156.38            15.06             0.37             0.19             0.27       17683.6
+    21147.9   21173.9     21160.9  253.29  163.29 243.10 175.56             0.38             0.13             0.16             0.23       21180.4
+    22735.6   22804.6     22788.4  603.53  542.68 593.11 520.45             0.43             0.36             0.36             0.60       22807.3
+stretches over 170 in/mi: 122 (one every 148 ft on average)
+
+== C. The 100-ft spikes at 89+20 and 212+19: where the run put its wheel paths
+run centre line vs painted centre line, asphalt: median |diff| 0.12 ft; 188 ft of 18050 more than 1 ft off
+  chain 4755-4774 (stations 4775-4794): run centre up to +31.4 ft from the paint
+  chain 4775-4790 (stations 4795-4810): run centre up to -1.3 ft from the paint
+  chain 8953-8998 (stations 8973-9018): run centre up to -4.6 ft from the paint
+  chain 17630-17634 (stations 17650-17654): run centre up to -1.0 ft from the paint
+  chain 21229-21272 (stations 21248-21291): run centre up to -3.6 ft from the paint
+  chain 22743-22805 (stations 22762-22824): run centre up to -8.7 ft from the paint
+  0.1 mi 7940-8468: run (noise-corrected) L 87 R 99 | point tiles, run's centre L 92 R 89 | point tiles, painted centre L 89 R 89
+  0.1 mi 8468-8996: run (noise-corrected) L 165 R 112 | point tiles, run's centre L 178 R 126 | point tiles, painted centre L 113 R 117
+  0.1 mi 8996-9524: run (noise-corrected) L 192 R 111 | point tiles, run's centre L 223 R 128 | point tiles, painted centre L 119 R 108
+  0.1 mi 9524-10052: run (noise-corrected) L 110 R 93 | point tiles, run's centre L 101 R 109 | point tiles, painted centre L 102 R 102
+  0.1 mi 20611-21139: run (noise-corrected) L 109 R 1466 | point tiles, run's centre L 102 R 48 | point tiles, painted centre L 101 R 49
+  0.1 mi 21139-21667: run (noise-corrected) L 213 R 104 | point tiles, run's centre L 205 R 108 | point tiles, painted centre L 112 R 97
+  0.1 mi 21667-22195: run (noise-corrected) L 104 R 106 | point tiles, run's centre L 97 R 112 | point tiles, painted centre L 100 R 111
+
+== D. Distresses from the photos
+336 asphalt photo stops, 319 judged (17 in heavy tree shadow)
+  transverse cracks: 150 at 139 stops
+  longitudinal: centre joint at 266 stops, wheel path / lane at 182 stops
+  alligator (interconnected) at 26 stops; edge cracking 7; patches 13; potholes 2
+  RDD2022 YOLO26s (conf>=0.15) D10_transverse: by eye 139, detector 75, precision 0.69, recall 0.37
+  RDD2022 YOLO26s (conf>=0.15) D00_longitudinal: by eye 182, detector 91, precision 0.86, recall 0.43
+  RDD2022 YOLO26s (conf>=0.15) D20_alligator: by eye 26, detector 0, precision 0.00, recall 0.00
+  RDD2022 YOLO26s (conf>=0.15) Repair_patch: by eye 12, detector 0, precision 0.00, recall 0.00
+  blind repeat (30 stops): transverse presence agrees 0.80, alligator 0.83
+
+== E. PASER
+stop ratings: {4.0: 13, 5.0: 97, 6.0: 159, 7.0: 50}
+blind repeat: exact 0.60, within 1 1.00, mean change -0.13, weighted kappa 0.79
+paser_2  4  5  6  7
+paser_1            
+4.0      4  2  0  0
+5.0      2  6  1  0
+6.0      0  2  6  1
+7.0      0  0  4  2
+segments: 34; values {4: 3, 5: 6, 6: 23, 7: 2}; 21 hold a re-rated stop, 0 change with the blind ratings []
+      4772-  5300  PASER 6  stops 11 T 10 wp  2 A 0 P 1  IRI {'L': 217.0, 'R': 228.0}  (median of 11 photo stops 6)
+      5300-  5828  PASER 6  stops  9 T  6 wp  6 A 1 P 0  IRI {'L': 85.0, 'R': 104.0}  (median of 9 photo stops 6)
+      5828-  6356  PASER 5  stops 10 T  6 wp  8 A 2 P 1  IRI {'L': 95.0, 'R': 110.0}  (median of 10 photo stops 5)
+      6356-  6884  PASER 6  stops  9 T  5 wp  6 A 0 P 0  IRI {'L': 97.0, 'R': 111.0}  (median of 9 photo stops 6)
+      6884-  7412  PASER 6  stops 10 T  9 wp  3 A 0 P 0  IRI {'L': 85.0, 'R': 99.0}  (median of 10 photo stops 6)
+      7412-  7940  PASER 6  stops  9 T  5 wp  4 A 0 P 0  IRI {'L': 107.0, 'R': 110.0}  (median of 9 photo stops 6)
+      7940-  8468  PASER 6  stops 10 T  6 wp  2 A 0 P 0  IRI {'L': 87.0, 'R': 99.0}  (median of 10 photo stops 6)
+      8468-  8996  PASER 6  stops  9 T  2 wp  4 A 2 P 0  IRI {'L': 165.0, 'R': 112.0}  (median of 9 photo stops 6)
+      8996-  9524  PASER 6  stops 10 T  7 wp  5 A 1 P 0  IRI {'L': 192.0, 'R': 111.0}  (median of 10 photo stops 6)
+      9524- 10052  PASER 6  stops 10 T  5 wp  8 A 2 P 0  IRI {'L': 110.0, 'R': 93.0}  (median of 10 photo stops 6)
+     10052- 10580  PASER 6  stops 10 T  4 wp  6 A 0 P 2  IRI {'L': 98.0, 'R': 89.0}  (median of 10 photo stops 6)
+     10580- 11108  PASER 6  stops  9 T  2 wp  5 A 0 P 0  IRI {'L': 113.0, 'R': 91.0}  (median of 9 photo stops 6)
+     11108- 11636  PASER 5  stops 10 T  3 wp  9 A 2 P 0  IRI {'L': 111.0, 'R': 111.0}  (median of 10 photo stops 5)
+     11636- 12164  PASER 6  stops 10 T  3 wp  4 A 0 P 0  IRI {'L': 107.0, 'R': 116.0}  (median of 10 photo stops 6.5)
+     12164- 12691  PASER 6  stops 10 T  5 wp  2 A 0 P 1  IRI {'L': 118.0, 'R': 111.0}  (median of 10 photo stops 6.5)
+     12691- 13220  PASER 6  stops 10 T  4 wp  7 A 1 P 0  IRI {'L': 121.0}  (median of 10 photo stops 6)
+     13220- 13748  PASER 6  stops  6 T  3 wp  3 A 0 P 0  IRI {'L': 99.0, 'R': 91.0}  (median of 6 photo stops 6)
+     13748- 14276  PASER 6  stops 10 T  5 wp  3 A 1 P 0  IRI {'L': 119.0, 'R': 110.0}  (median of 10 photo stops 6)
+     14276- 14804  PASER 5  stops  9 T  5 wp  9 A 0 P 0  IRI {'L': 108.0, 'R': 87.0}  (median of 9 photo stops 5)
+     14804- 15332  PASER 6  stops 10 T  4 wp  6 A 0 P 0  IRI {'L': 121.0, 'R': 124.0}  (median of 10 photo stops 6)
+     15332- 15860  PASER 5  stops 10 T  4 wp  8 A 2 P 1  IRI {'L': 99.0, 'R': 99.0}  (median of 10 photo stops 5)
+     15860- 16388  PASER 6  stops  8 T  1 wp  3 A 0 P 1  IRI {'L': 110.0, 'R': 95.0}  (median of 8 photo stops 6)
+     16388- 16916  PASER 6  stops  8 T  0 wp  4 A 1 P 1  IRI {'L': 80.0, 'R': 107.0}  (median of 8 photo stops 6)
+     16916- 17444  PASER 7  stops 10 T  4 wp  3 A 0 P 2  IRI {'L': 111.0, 'R': 123.0}  (median of 10 photo stops 7)
+     17444- 17972  PASER 6  stops  9 T  2 wp  7 A 0 P 0  IRI {}  (median of 9 photo stops 6)
+     17972- 18500  PASER 4  stops  9 T  4 wp  8 A 3 P 0  IRI {'L': 103.0, 'R': 125.0}  (median of 9 photo stops 5; interconnected cracking at 33% of stops caps it at 4)
+     18500- 19028  PASER 4  stops 10 T  6 wp 10 A 4 P 0  IRI {'L': 97.0, 'R': 126.0}  (median of 10 photo stops 5; interconnected cracking at 40% of stops caps it at 4)
+     19028- 19556  PASER 5  stops 10 T  3 wp  8 A 0 P 0  IRI {'L': 110.0, 'R': 115.0}  (median of 10 photo stops 5)
+     19556- 20084  PASER 4  stops  8 T  2 wp  8 A 3 P 1  IRI {'L': 97.0, 'R': 93.0}  (median of 8 photo stops 5; interconnected cracking at 38% of stops caps it at 4)
+     20084- 20611  PASER 6  stops  4 T  1 wp  2 A 0 P 0  IRI {'L': 99.0, 'R': 102.0}  (median of 4 photo stops 6)
+     20611- 21139  PASER 5  stops 10 T  6 wp  6 A 1 P 2  IRI {'L': 109.0, 'R': None}  (median of 10 photo stops 5)
+     21139- 21667  PASER 6  stops 10 T  3 wp  7 A 0 P 0  IRI {'L': 213.0, 'R': 104.0}  (median of 10 photo stops 6)
+     21667- 22195  PASER 7  stops 10 T  7 wp  2 A 0 P 0  IRI {'L': 104.0, 'R': 106.0}  (median of 10 photo stops 7)
+     22195- 22723  PASER 6  stops  9 T  6 wp  3 A 0 P 0  IRI {'L': 106.0, 'R': 100.0}  (median of 9 photo stops 6)
+Caledonia Rd sample: 14 stops, PASER median 6 (mean 5.4); IDOT CRS 7.2 (2015), IDOT IRI 72

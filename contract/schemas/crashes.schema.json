@@ -1,0 +1,249 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aria.example/contract/crashes.schema.json",
+  "title": "Crashes",
+  "description": "Police-reported crashes on or at the road, from the agency's public crash records. Location-level only: no names, plates, report numbers or other personal details.",
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/Envelope"
+    }
+  ],
+  "properties": {
+    "dataset": {
+      "const": "crashes"
+    },
+    "coverage": {
+      "description": "What was searched, so a short list can be told apart from a missing one.",
+      "type": "object",
+      "required": [
+        "years",
+        "search_ft"
+      ],
+      "properties": {
+        "years": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          },
+          "description": "Calendar years searched (complete years only)"
+        },
+        "search_ft": {
+          "type": "number",
+          "description": "Crashes within this distance of the centre line are kept; farther ones are on other roads"
+        },
+        "by_year": {
+          "type": "array",
+          "description": "Per year: the source's county total, how many of those had no location, and how many were found near this road",
+          "items": {
+            "type": "object",
+            "required": [
+              "year",
+              "county_total",
+              "county_unlocated",
+              "kept"
+            ],
+            "properties": {
+              "year": {
+                "type": "integer"
+              },
+              "layer": {
+                "type": "string"
+              },
+              "county_total": {
+                "type": "integer"
+              },
+              "county_unlocated": {
+                "type": "integer"
+              },
+              "kept": {
+                "type": "integer"
+              },
+              "nearby_other_roads": {
+                "type": "integer",
+                "description": "Crashes in the search box but farther than search_ft from the centre line"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "exposure": {
+      "description": "Traffic volume (AADT) along the road, for crash rates per vehicle-mile.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "from_ft",
+          "to_ft",
+          "aadt",
+          "aadt_year",
+          "source"
+        ],
+        "properties": {
+          "from_ft": {
+            "type": "number"
+          },
+          "to_ft": {
+            "type": "number"
+          },
+          "aadt": {
+            "type": "number",
+            "minimum": 0
+          },
+          "aadt_year": {
+            "type": "integer"
+          },
+          "route": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "ref",
+          "date",
+          "severity"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/Id"
+          },
+          "ref": {
+            "$ref": "common.schema.json#/$defs/LinearRef"
+          },
+          "geometry": {
+            "$ref": "common.schema.json#/$defs/Geometry"
+          },
+          "date": {
+            "$ref": "common.schema.json#/$defs/Date"
+          },
+          "severity": {
+            "enum": [
+              "K",
+              "A",
+              "B",
+              "C",
+              "O"
+            ],
+            "description": "KABCO: K fatal, A incapacitating injury, B non-incapacitating, C possible injury, O property damage only"
+          },
+          "type": {
+            "type": "string",
+            "description": "The agency's type of first crash, as recorded (e.g. 'Animal', 'Fixed Object')"
+          },
+          "category": {
+            "enum": [
+              "animal",
+              "single_vehicle_object",
+              "angle_turning",
+              "rear_end",
+              "head_on_sideswipe",
+              "parked_vehicle",
+              "pedestrian_cyclist",
+              "other"
+            ],
+            "description": "Grouping of type for analysis. single_vehicle_object = fixed object, other object, overturned or other non-collision: the closest public proxy for run-off-road"
+          },
+          "source_id": {
+            "type": "string",
+            "description": "The agency's crash ID (not the police report number)"
+          },
+          "conditions": {
+            "type": "object",
+            "properties": {
+              "surface": {
+                "type": "string"
+              },
+              "light": {
+                "type": "string"
+              },
+              "weather": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          },
+          "intersection_related": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "As coded on the report"
+          },
+          "assigned_to": {
+            "enum": [
+              "this_road",
+              "cross_street",
+              "unknown"
+            ],
+            "description": "Which road the crash belongs to. cross_street = on another road, though placed at or near this one"
+          },
+          "street": {
+            "type": "string",
+            "description": "The road the crash is attributed to"
+          },
+          "basis": {
+            "type": "string",
+            "description": "Why it was attributed that way, in plain words"
+          },
+          "at": {
+            "type": "string",
+            "description": "Intersection (within 250 ft of a cross street) or the segment between cross streets"
+          },
+          "located_by": {
+            "enum": [
+              "route_milestation",
+              "reported_coordinates",
+              "geocoded"
+            ],
+            "description": "route_milestation = placed by the agency on its route network by key route and mile; reported_coordinates = latitude/longitude rounded to 0.0001 deg as reported, which can be a reference intersection rather than the crash spot; geocoded = placed by the agency on a local road, method not published"
+          },
+          "reported": {
+            "description": "Location fields as the source gives them",
+            "type": "object",
+            "properties": {
+              "route": {
+                "type": "string"
+              },
+              "mile": {
+                "type": "number"
+              },
+              "street": {
+                "type": "string"
+              },
+              "from_reference": {
+                "type": "string",
+                "description": "Distance and direction from the reference point, e.g. '0.10 mi E'"
+              },
+              "functional_class": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          },
+          "quality": {
+            "$ref": "common.schema.json#/$defs/Quality"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "records"
+  ]
+}

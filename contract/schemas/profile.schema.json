@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aria.example/contract/profile.schema.json",
+  "title": "Profile",
+  "description": "Ground along the road: crown and ditch bottoms at a fixed interval.",
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/Envelope"
+    }
+  ],
+  "properties": {
+    "dataset": {
+      "const": "profile"
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "station_ft",
+          "crown_z_ft"
+        ],
+        "properties": {
+          "station_ft": {
+            "type": "number"
+          },
+          "crown_z_ft": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "grade_pct": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "ditch_left_z_ft": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "ditch_right_z_ft": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "ditch_left_offset_ft": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "ditch_right_offset_ft": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "noise_ft": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Estimated vertical noise at this station"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "interval_ft": {
+      "type": "number"
+    }
+  },
+  "required": [
+    "records"
+  ]
+}

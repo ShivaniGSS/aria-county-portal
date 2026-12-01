@@ -1,0 +1,105 @@
+dataset /private/tmp/claude-1444741583/-Users-sgshukla-coltrain-billing/223df71d-0d70-4df0-9fba-369c02d8d3c2/scratchpad/agent_crash/data/boone-il/roads/beaverton-rd/crashes.json; cache fetched 2026-11-27T17:09:31+00:00; 6 records
+
+1. counts against IDOT's live layers
+ok   2014 Crashes_2014_SDMExtract: Boone County total live 911, cached 911
+ok   2014: crashes in the search box live 0, downloaded 0
+ok   2014: kept 0 + on other roads 0 + unlocated 0 = downloaded 0
+ok   2015 Crashes_2015_SDMExtract: Boone County total live 921, cached 921
+ok   2015: crashes in the search box live 1, downloaded 1
+ok   2015: kept 0 + on other roads 1 + unlocated 0 = downloaded 1
+ok   2016 Crashes_2016_SDMExtract: Boone County total live 911, cached 911
+ok   2016: crashes in the search box live 1, downloaded 1
+ok   2016: kept 0 + on other roads 1 + unlocated 0 = downloaded 1
+ok   2017 Crashes_2017_SDMExtract: Boone County total live 828, cached 828
+ok   2017: crashes in the search box live 1, downloaded 1
+ok   2017: kept 0 + on other roads 1 + unlocated 0 = downloaded 1
+ok   2018 Crashes_2018_SDMExtract: Boone County total live 998, cached 998
+ok   2018: crashes in the search box live 0, downloaded 0
+ok   2018: kept 0 + on other roads 0 + unlocated 0 = downloaded 0
+ok   2019 Crashes2019: Boone County total live 859, cached 859
+ok   2019: crashes in the search box live 2, downloaded 2
+ok   2019: kept 1 + on other roads 1 + unlocated 0 = downloaded 2
+ok   2020 Crashes_2020: Boone County total live 688, cached 688
+ok   2020: crashes in the search box live 0, downloaded 0
+ok   2020: kept 0 + on other roads 0 + unlocated 0 = downloaded 0
+ok   2021 CRASHES2021: Boone County total live 765, cached 765
+ok   2021: crashes in the search box live 1, downloaded 1
+ok   2021: kept 1 + on other roads 0 + unlocated 0 = downloaded 1
+ok   2022 CRASHES_2022: Boone County total live 776, cached 776
+ok   2022: crashes in the search box live 2, downloaded 2
+ok   2022: kept 1 + on other roads 1 + unlocated 0 = downloaded 2
+ok   2023 CRASHES_2023: Boone County total live 793, cached 793
+ok   2023: crashes in the search box live 1, downloaded 1
+ok   2023: kept 0 + on other roads 1 + unlocated 0 = downloaded 1
+ok   2024 CRASHES__2024: Boone County total live 787, cached 787
+ok   2024: crashes in the search box live 3, downloaded 3
+ok   2024: kept 1 + on other roads 2 + unlocated 0 = downloaded 3
+ok   2025 CRASHES___2025: Boone County total live 917, cached 917
+ok   2025: crashes in the search box live 2, downloaded 2
+ok   2025: kept 2 + on other roads 0 + unlocated 0 = downloaded 2
+
+2. every kept crash on or at the road
+ok   idot-2019-10547957: 208 ft from the centre line (limit 250), station 22840, cross_street (Hunter Rd)
+ok   idot-2021-11368269: 22 ft from the centre line (limit 250), station 4773, unknown (Beaverton Rd or Manchester Rd)
+ok   idot-2022-11916820: 19 ft from the centre line (limit 250), station 22851, unknown (Beaverton Rd or Hunter Rd)
+ok   idot-2024-12862574: 3 ft from the centre line (limit 75), station 16239, this_road (Beaverton Rd)
+ok   idot-2025-12960871: 19 ft from the centre line (limit 250), station 22851, cross_street (Hunter Rd)
+ok   idot-2025-13295911: 13 ft from the centre line (limit 250), station 32, cross_street (State Line Rd)
+
+3. dates
+ok   2015 crash 8740131: 2015-12-29 from month/day, 2015-12-29 from CrashDate
+ok   2016 crash 9217223: 2016-11-16 from month/day, 2016-11-16 from CrashDate
+ok   2017 crash 9304449: 2017-01-09 from month/day, 2017-01-09 from CrashDate
+ok   2019 crash 10547957: 2019-07-04 from month/day, 2019-07-04 from CrashDate
+ok   2019 crash 10833921: 2019-11-04 from month/day, 2019-11-04 from CrashDate
+ok   2021 crash 11368269: 2021-07-14 from month/day, 2021-07-14 from CrashDate
+ok   2022 crash 11916820: 2022-10-10 from month/day, 2022-10-10 from CrashDate
+ok   2022 crash 12013824: 2022-12-13 from month/day, 2022-12-13 from CrashDate
+ok   2023 crash 12462737: 2023-12-09 from month/day, 2023-12-09 from CrashDate
+ok   2024 crash 12862574: 2024-11-05 from month/day, 2024-11-05 from CrashDate
+ok   2024 crash 12575292: 2024-03-29 from month/day, 2024-03-29 from CrashDate
+ok   2024 crash 12614580: 2024-04-23 from month/day, 2024-04-23 from CrashDate
+ok   2025 crash 12960871: 2025-01-26 from month/day, 2025-01-26 from CrashDate
+ok   2025 crash 13295911: 2025-10-14 from month/day, 2025-10-14 from CrashDate
+
+4. privacy: only allowlisted fields stored
+ok   cache fields: ['AtIntersectionWith', 'CountyCode', 'CrashDate', 'CrashDay', 'CrashID', 'CrashInjurySeverity', 'CrashMonth', 'CrashYear', 'CrashYr', 'HighwayorStreetName', 'IntersectionRelated', 'LightingCond', 'MileStation', 'Milestation', 'NonIntersectionDirection', 'NonIntersectionDistance', 'NonIntersectionUnits', 'RoadSurfaceCond', 'RoadwayFunctionalClass', 'RouteNumber', 'TSCrashLatitude', 'TSCrashLongitude', 'TypeOfFirstCrash', 'WeatherCond']
+ok   record fields: ['assigned_to', 'at', 'basis', 'category', 'conditions', 'date', 'geometry', 'id', 'intersection_related', 'located_by', 'quality', 'ref', 'reported', 'severity', 'source_id', 'street', 'type']
+
+5. IDOT mileage of route-located crashes vs road.json ties
+ok   idot-2024-12862574: mile 2.15 on 5-0009 = station 16236 by the ties; the point projects to 16239
+
+6. functional-class clue, tested on 2025 Boone County crashes whose report names the street
+     where the named road and the nearest other road differ in class: the crash's class picks the named road 96 times, the other road 49 times (66%)
+ok   clue too weak to decide; records decided by it: none
+
+7. NHTSA FARS fatal crashes, Boone County (state 17, county 7)
+     2014: 6 fatal crashes in Boone County; nearest 25962 ft from the road
+     2015: 4 fatal crashes in Boone County; nearest 34499 ft from the road
+     2016: 3 fatal crashes in Boone County; nearest 55471 ft from the road
+     2017: 7 fatal crashes in Boone County; nearest 15771 ft from the road
+     2018: 8 fatal crashes in Boone County; nearest 18019 ft from the road
+     2019: 1 fatal crashes in Boone County; nearest 58545 ft from the road
+     2020: 5 fatal crashes in Boone County; nearest 33795 ft from the road
+     2021: 10 fatal crashes in Boone County; nearest 35642 ft from the road
+     2022: 8 fatal crashes in Boone County; nearest 20878 ft from the road
+     2023: 10 fatal crashes in Boone County; nearest 12587 ft from the road
+     2024: 6 fatal crashes in Boone County; nearest 12376 ft from the road
+ok   FARS nearest fatal crash 12376 ft from the road; IDOT fatal crashes kept: 0
+
+8. analysis
+     years 2014-2025 (12); kept within 250 ft: 6; attributed to this road: 1; to cross streets: 3; undecided: 2
+     by year (this road / all kept): 2014 0/0, 2015 0/0, 2016 0/0, 2017 0/0, 2018 0/0, 2019 0/1, 2020 0/0, 2021 0/1, 2022 0/1, 2023 0/0, 2024 1/1, 2025 0/2
+     severity on this road: K 0, A 0, B 0, C 0, O 1
+     types on this road: parked_vehicle 1
+     by location (this road / cross street / unknown): Blaine Rd intersection: 1/0/0; Hunter Rd intersection: 0/2/1; Manchester Rd intersection: 0/0/1; State Line Rd intersection: 0/1/0
+     per mile on this road: 1 in 12 yr over 4.35 mi = 0.019 crashes/mi/yr
+     exposure 3.34 million vehicle-miles (12 yr at the AADT listed); rate 0.30 per MVM (95% interval 0.01-1.67)
+     if the 2 undecided intersection crashes were on this road: 3 crashes, 0.057/mi/yr, 0.90 per MVM (95% interval 0.19-2.62)
+     AADT 50 (2013, 7-0086) 0-4738 ft: IDOT roadway inventory 2017 (D2_Roads_2017)
+     AADT 200 (2023, 5-0009) 4738-16212 ft: ADT_COMP_2020Dissolved
+     AADT 225 (2023, 5-0009) 16212-22838 ft: ADT_COMP_2020Dissolved
+     AADT 50 (2013, 7-0088) 22838-22958 ft: IDOT roadway inventory 2017 (D2_Roads_2017)
+     crashes coded to Beaverton Rd by street name (2025), anywhere in the county: 0
+
+ALL CHECKS PASSED

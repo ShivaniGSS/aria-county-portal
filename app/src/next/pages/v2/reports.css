@@ -1,0 +1,48 @@
+/* Reports page */
+.rp-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 12px; align-items: start; }
+.rp-start { align-self: flex-start; }
+.rp-h3 { margin: 6px 0 0; font-size: var(--fs-md); font-weight: var(--fw-semibold); }
+.rp-num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rp-dim { color: var(--text-3); }
+.rp-note { margin: 0; padding: 8px 10px; border-radius: var(--r-md); background: var(--surface-sunken); color: var(--text-2); line-height: 1.45; }
+
+/* downloads */
+.rp-dl { list-style: none; margin: 0; padding: 0; display: grid; }
+.rp-dl li { display: grid; grid-template-columns: 150px minmax(0, 1fr) auto; gap: 12px; align-items: baseline; padding: 6px 0; border-top: 1px solid var(--hairline); font-size: var(--fs-md); }
+.rp-dl li:first-child { border-top: 0; }
+.rp-dl__name { font-weight: var(--fw-medium); }
+.rp-dl__what { color: var(--text-3); }
+.rp-dl__files { display: flex; gap: 12px; justify-content: flex-end; }
+
+/* tables */
+.rp-scroll { max-height: 560px; overflow: auto; border-top: 1px solid var(--hairline); }
+.rp-table { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
+.rp-table th { position: sticky; top: 0; background: var(--surface); text-align: left; font-weight: var(--fw-semibold); color: var(--text-2); padding: 0; border-bottom: 1px solid var(--border); z-index: 1; }
+.rp-table th button { all: unset; cursor: pointer; display: block; padding: 8px 10px 8px 0; width: 100%; box-sizing: border-box; }
+.rp-table th button:focus-visible { box-shadow: var(--focus-ring); }
+.rp-sort { display: inline-block; width: 1em; margin-left: 4px; font-size: 9px; color: var(--accent); }
+.rp-table td { padding: 7px 10px 7px 0; border-bottom: 1px solid var(--hairline); vertical-align: top; line-height: 1.4; }
+.rp-table tbody tr:hover td { background: var(--surface-2); }
+.rp-table--plain th { position: static; padding: 6px 10px 6px 0; }
+.rp-table--rates td:first-child, .rp-table td.rp-nw { white-space: nowrap; }
+
+/* field checks */
+.rp-checklist { margin: 0; padding-left: 20px; display: grid; gap: 8px; font-size: var(--fs-md); }
+.rp-checklist li > span { margin-right: 8px; }
+.rp-checklist__what { font-weight: var(--fw-medium); }
+.rp-print-title { display: none; }
+
+@media (max-width: 1000px) { .rp-grid { grid-template-columns: 1fr; } }
+@media (max-width: 640px) {
+  .rp-dl li { grid-template-columns: 1fr auto; }
+  .rp-dl__what { grid-column: 1 / -1; grid-row: 2; }
+}
+
+/* Print: only the field-check list */
+@media print {
+  body.rp-printing * { visibility: hidden; }
+  body.rp-printing .rp-checks, body.rp-printing .rp-checks * { visibility: visible; }
+  body.rp-printing .rp-checks { position: absolute; inset: 0 auto auto 0; width: 100%; background: #fff; color: #000; }
+  body.rp-printing .rp-checks .nx-card__head { display: none; }
+  body.rp-printing .rp-print-title { display: block; margin: 0; font-size: 16pt; font-weight: 600; }
+}

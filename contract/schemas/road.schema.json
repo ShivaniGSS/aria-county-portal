@@ -1,0 +1,175 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aria.example/contract/road.schema.json",
+  "title": "Road",
+  "description": "The road itself: centre line, station origin and the agency segments it crosses. One record.",
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/Envelope"
+    }
+  ],
+  "properties": {
+    "dataset": {
+      "const": "road"
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "length_ft",
+          "geometry",
+          "stations"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/Id"
+          },
+          "quality": {
+            "$ref": "common.schema.json#/$defs/Quality"
+          },
+          "provenance": {
+            "$ref": "common.schema.json#/$defs/Provenance"
+          },
+          "name": {
+            "type": "string"
+          },
+          "county": {
+            "type": "string"
+          },
+          "length_ft": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "station_origin": {
+            "type": "string",
+            "description": "What 0+00 is, e.g. 'Manchester Rd intersection'"
+          },
+          "geometry": {
+            "$ref": "common.schema.json#/$defs/Geometry"
+          },
+          "stations": {
+            "type": "array",
+            "description": "Centre-line vertices with their station, for linear referencing",
+            "items": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "minItems": 3,
+              "maxItems": 3,
+              "description": "[station_ft, lon, lat]"
+            }
+          },
+          "surface": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "from_ft",
+                "to_ft",
+                "type"
+              ],
+              "properties": {
+                "from_ft": {
+                  "type": "number"
+                },
+                "to_ft": {
+                  "type": "number"
+                },
+                "type": {
+                  "enum": [
+                    "asphalt",
+                    "concrete",
+                    "chip seal",
+                    "gravel",
+                    "unknown"
+                  ]
+                }
+              }
+            }
+          },
+          "agency_segments": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "key",
+                "from_ft",
+                "to_ft"
+              ],
+              "properties": {
+                "key": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "from_ft": {
+                  "type": "number"
+                },
+                "to_ft": {
+                  "type": "number"
+                },
+                "route_type": {
+                  "type": "string",
+                  "description": "IDOT key-route type in words, e.g. County highway"
+                },
+                "from_mile": {
+                  "type": "number",
+                  "description": "IDOT key-route mileage at from_ft"
+                },
+                "to_mile": {
+                  "type": "number",
+                  "description": "IDOT key-route mileage at to_ft"
+                },
+                "ties": {
+                  "type": "array",
+                  "description": "[station_ft, IDOT mile] at each IDOT segment boundary; mileage between ties is interpolated",
+                  "items": {
+                    "type": "array",
+                    "prefixItems": [{ "type": "number" }, { "type": "number" }],
+                    "minItems": 2,
+                    "maxItems": 2
+                  }
+                }
+              }
+            }
+          },
+          "cross_streets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "name",
+                "station_ft"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "station_ft": {
+                  "type": "number"
+                }
+              }
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "records"
+  ]
+}

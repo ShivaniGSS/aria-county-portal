@@ -1,0 +1,337 @@
+code,stop,station_ft,T,L,A,B,E,P,H,paser,note
+p000,Blue_T4_1325,4722.0,1.0,,,,,1.0,1.0,4.0,intersection Manchester; cold-patched potholes centre ~40ft; ravelled
+p001,Blue_T4_1326,4765.9,0.0,,,,,,,6.0,intersection stop bar; shadow
+p002,Blue_T4_1327,4817.2,2.0,e,,,1.0,,,5.0,two transverse full width; longit + edge cracks right
+p003,Blue_T4_1328,4870.1,1.0,,,,,,,6.0,transverse ~27ft; light stain left lane
+p004,Blue_T4_1329,4923.4,2.0,,,,,,,6.0,transverse full width 45ft and right lane 30ft
+p005,Blue_T4_1330,4977.0,2.0,w,,,,,,6.0,transverse x2; meandering longit left lane
+p006,Blue_T4_1331,5031.0,1.0,,,,,,,6.0,transverse ~27ft
+p010,Blue_T4_1332,5084.4,0.0,,,,,,,7.0,few faint
+p011,Blue_T4_1333,5138.2,0.0,w,,,,,,6.0,meandering longit right wheel path with branches
+p012,Blue_T4_1334,5191.8,0.0,,,,,,,7.0,clean
+p013,Blue_T4_1335,5245.9,1.0,,,,,,,6.0,transverse full width 37ft; diagonal left
+p014,Blue_T4_1336,5300.0,1.0,,,,,,,6.0,transverse full width 45ft
+p015,Blue_T4_1337,5354.2,1.0,w,,,,,,6.0,branching longit right wheel path 25-40ft (early fatigue?)
+p016,Blue_T4_1338,5408.1,0.0,,,,,,,7.0,faint crack bottom right
+p020,Blue_T4_1339,5462.4,0.0,w,,,,,,6.0,longit right inner wheel path faint
+p021,Blue_T4_1340,5515.8,1.0,w,,,,,,5.0,branching longit cracks right wheel path and left lane
+p022,Blue_T4_1341,5569.6,0.0,w,1.0,,,,,5.0,dark branching crack right wheel path 25-45ft (early fatigue)
+p023,Blue_T4_1342,5623.3,1.0,,,,,,,6.0,transverse full width 33ft
+p024,Blue_T4_1343,5677.3,1.0,w,,,,,,5.0,transverse 30ft; meandering longit right wheel path
+p025,Blue_T4_1344,5731.4,1.0,w,,,,,,5.0,meandering longit right lane; transverse 35ft
+p026,Blue_T4_1345,5785.4,1.0,w,,,,,,6.0,transverse 25ft; faint longit right
+p030,Blue_T4_1346,5839.5,0.0,w,1.0,,,,,5.0,interconnected cracks right outer wheel path 25-50ft
+p031,Blue_T4_1347,5893.1,1.0,w,,,,,,5.0,transverse full 33ft; branching longit right wheel path
+p032,Blue_T4_1348,5947.2,1.0,w,,,,,,5.0,transverse full 28ft; longit right wp; dark sealed blob left 50ft
+p033,Blue_T4_1349,6001.0,1.0,cw,,,,,,5.0,transverse full 37ft; open centre joint; longit right
+p034,Blue_T4_1350,6055.1,1.0,cw,1.0,,,,,5.0,transverse full 28ft; map cracking right wp 30-50ft; centre joint
+p035,Blue_T4_1351,6108.9,0.0,c,,,,,,6.0,tree shadow; centre joint crack
+p036,Blue_T4_1352,6163.0,0.0,c,,,,,,6.0,shadow; centre joint crack
+p040,Blue_T4_1353,6217.4,1.0,w,,,,,,5.0,side road left; branching longit right wp; partial transverse
+p041,Blue_T4_1354,6271.0,0.0,w,,,,1.0,,5.0,side road apron left; dark patch near centre 32ft; branching cracks
+p042,Blue_T4_1355,6324.9,,,,,,,,,heavy tree shadow - not judged
+p043,Blue_T4_1356,6378.7,0.0,c,,,,,,6.0,tree shadow left; centre crack
+p044,Blue_T4_1357,6432.5,1.0,w,,,,,,5.0,shadow; branching crack right lane 30-45ft
+p045,Blue_T4_1358,6486.9,0.0,c,,,,,,7.0,centre joint crack only
+p046,Blue_T4_1359,6540.5,0.0,c,,,,,,7.0,centre crack faint
+p050,Blue_T4_1360,6594.4,1.0,cw,,,,,,6.0,dark longit left wp; centre joint ravel; faint transverse
+p051,Blue_T4_1361,6648.5,0.0,w,,,,,,6.0,shadow; dark longit left wp
+p052,Blue_T4_1362,6702.5,1.0,w,,,,,,5.0,long longit left wp; transverse full 28ft; right lane cracks
+p053,Blue_T4_1363,6756.8,2.0,w,,,,,,5.0,transverse full 33 and 47ft; longit left wp
+p054,Blue_T4_1364,6810.6,0.0,cw,,,,,,5.0,centre joint ravelled/spalled; right lane cracks
+p055,Blue_T4_1365,6864.5,0.0,cw,,,,,,5.0,centre joint deteriorated; longit left wp; right lane cracks
+p056,Blue_T4_1366,6918.6,1.0,c,,,,,,5.0,side road left (Coon Trail); centre joint ravel; transverse
+p060,Blue_T4_1367,6972.6,0.0,,,,,,,6.0,side road left; faint cracks
+p061,Blue_T4_1368,7026.6,0.0,w,,,,,,6.0,meandering longit right lane
+p062,Blue_T4_1369,7080.5,2.0,,,,,,,6.0,transverse full 27ft; partial 40ft
+p063,Blue_T4_1370,7134.6,1.0,c,,,,,,6.0,transverse full 33ft; open centre joint
+p064,Blue_T4_1371,7188.6,1.0,cw,,,,,,6.0,transverse full 28ft; centre crack; branching right 45ft
+p065,Blue_T4_1372,7242.6,2.0,c,,,,,,5.0,transverse full 33 and 27ft; centre crack
+p066,Blue_T4_1373,7296.5,1.0,c,,,,,,5.0,transverse 37ft; left lane cracks; centre crack
+p070,Blue_T4_1374,7350.4,1.0,c,,,,,,6.0,transverse full 33ft; centre crack
+p071,Blue_T4_1375,7404.8,1.0,cw,,,,,,6.0,transverse 30ft; centre; short wp crack right 45-50ft
+p072,Blue_T4_1376,7458.3,1.0,c,,,,,,6.0,transverse full 28ft; centre crack
+p073,Blue_T4_1377,7512.4,1.0,c,,,,,,6.0,transverse full 33ft; centre; left lane crack
+p074,Blue_T4_1378,7566.1,1.0,c,,,,,,6.0,transverse 45ft; centre; diagonal cracks
+p075,Blue_T4_1379,7620.1,1.0,cw,,,,,,6.0,transverse 37ft; centre; short wp crack right
+p076,Blue_T4_1380,7674.1,0.0,c,,,,,,6.0,centre crack
+p080,Blue_T4_1381,7728.2,0.0,cw,,,,,,6.0,centre crack; meandering longit left wp
+p081,Blue_T4_1382,7782.4,0.0,c,,,,,,7.0,centre crack only
+p082,Blue_T4_1383,7836.2,0.0,cw,,,,,,6.0,centre crack; branching crack right 37ft
+p083,Blue_T4_1384,7890.2,0.0,cw,,,,,,6.0,long longit left wp; centre crack
+p084,Blue_T4_1385,7944.2,1.0,c,,,,,,6.0,centre crack; faint transverse
+p085,Blue_T4_1386,7998.3,0.0,c,,,,,,6.0,centre crack; faint right
+p086,Blue_T4_1387,8053.0,0.0,cw,,,,,,6.0,longit left wp; centre crack
+p090,Blue_T4_1388,8106.4,1.0,c,,,,,,6.0,centre crack; partial transverse 37ft
+p091,Blue_T4_1389,8160.4,0.0,c,,,,,,6.0,open centre crack; short crack left
+p092,Blue_T4_1390,8214.3,0.0,c,,,,,,6.0,driveway right; open centre crack; right lane cracks
+p093,Blue_T4_1392,8304.3,1.0,c,,,,,,6.0,wide centre crack; transverse 40ft
+p094,Blue_T4_1393,8358.3,2.0,c,,,,,,6.0,transverse 30 and 40ft; centre crack
+p095,Blue_T4_1394,8412.3,1.0,c,,,,,,6.0,transverse full 30ft; branching left; centre crack
+p096,Blue_T4_1395,8466.9,0.0,c,,,,,,7.0,centre crack only
+p100,Blue_T4_1396,8520.2,0.0,c,,,,,,6.0,open centre crack; faint right
+p101,Blue_T4_1397,8574.3,0.0,cw,,,,,,6.0,centre crack; branching crack right outer wp 25-35ft
+p102,Blue_T4_1398,8628.3,0.0,c,,,,,,7.0,centre crack only
+p103,Blue_T4_1399,8682.3,1.0,cw,1.0,,,,,5.0,transverse full 32ft; interconnected cracks left lane 30-45ft
+p104,Blue_T4_1400,8736.6,0.0,c,,,,,,7.0,centre crack only
+p105,Blue_T4_1401,8790.2,1.0,w,1.0,,,,,5.0,interconnected cracks right wp 25-45ft; transverse 27ft
+p106,Blue_T4_1402,8844.0,0.0,,,,,,,7.0,clean
+p110,Blue_T4_1403,8898.0,0.0,cw,,,,,,6.0,meandering longit right outer wp; left lane crack
+p111,Blue_T4_1404,8952.0,1.0,w,,,,,,5.0,branching longit left wp 25-40ft; transverse 37ft
+p112,Blue_T4_1405,9006.5,1.0,c,,,,,,6.0,transverse 45ft; centre crack
+p113,Blue_T4_1406,9060.0,1.0,,,,,,,6.0,transverse full 27ft
+p114,Blue_T4_1407,9114.0,2.0,c,,,,,,6.0,transverse full 30 and 45ft; shadow far
+p115,Blue_T4_1408,9168.0,0.0,w,,,,,,6.0,shadow; longit right outer wp
+p116,Blue_T4_1409,9221.9,0.0,c,,,,,,7.0,centre crack only
+p120,Blue_T4_1410,9276.4,0.0,cw,1.0,,,,,5.0,interconnected cracks right lane 25-50ft; centre crack
+p121,Blue_T4_1411,9329.8,1.0,c,,,,,,6.0,transverse full 32ft; centre crack
+p122,Blue_T4_1412,9384.0,0.0,cw,,,,,,6.0,longit right outer wp; centre crack
+p123,Blue_T4_1413,9437.9,1.0,cw,,,,,,5.0,transverse full 30ft; branching longit right lane
+p124,Blue_T4_1414,9491.9,0.0,cw,1.0,,,,,5.0,interconnected cracks right wp 30-50ft
+p125,Blue_T4_1415,9545.9,0.0,w,,,,,,6.0,branching cracks left lane
+p126,Blue_T4_1416,9599.8,0.0,c,,,,,,6.0,shadow far; centre crack
+p130,Blue_T4_1417,9654.0,1.0,cw,,,,,,6.0,transverse 45ft; centre crack; cracks right lane
+p131,Blue_T4_1418,9707.7,1.0,cw,1.0,,,,,5.0,transverse full 32ft; interconnected cracks right wp 25-35ft
+p132,Blue_T4_1419,9761.6,0.0,c,,,,,,6.0,centre crack; short crack left
+p133,Blue_T4_1420,9815.6,1.0,cw,,,,,,5.0,transverse full 33ft; branching crack right lane
+p134,Blue_T4_1421,9869.6,1.0,cw,,,,,,6.0,transverse full 28ft; centre; longit left lane
+p135,Blue_T4_1422,9923.9,1.0,cw,,,,,,5.0,longit left wp long; branching right lane; transverse 40ft
+p136,Blue_T4_1423,9977.6,0.0,cw,,,,,,6.0,centre crack; branching right lane
+p140,Blue_T4_1424,10031.6,1.0,c,,,,1.0,,6.0,centre crack; small dark patch left lane 30ft; faint transverse
+p141,Blue_T4_1425,10085.4,0.0,cw,,,,,,6.0,centre crack; branching right outer wp
+p142,Blue_T4_1426,10139.5,1.0,c,,,,1.0,,5.0,transverse full 30ft; centre crack; small dark patch left 25ft
+p143,Blue_T4_1427,10193.4,0.0,cw,,,,,,5.0,branching longit right outer wp
+p144,Blue_T4_1428,10247.4,0.0,cw,,,1.0,,,5.0,branching longit right outer wp near edge
+p145,Blue_T4_1429,10301.4,0.0,cw,,,,,,5.0,long longit right wp; centre crack
+p146,Blue_T4_1430,10355.4,0.0,cw,,,,,,6.0,centre crack; longit right lane
+p150,Blue_T4_1431,10409.3,1.0,c,,,,,,6.0,transverse full 28ft; open centre crack
+p151,Blue_T4_1432,10463.3,1.0,c,,,,,,6.0,transverse full 33ft; centre crack
+p152,Blue_T4_1433,10517.3,0.0,cw,,,,,,6.0,centre crack; short cracks both lanes
+p153,Blue_T4_1434,10571.2,0.0,c,,,,,,6.0,centre crack; faint right
+p154,Blue_T4_1435,10625.1,0.0,cw,,,1.0,,,6.0,centre crack; branching near right edge 30ft
+p155,Blue_T4_1436,10679.3,0.0,c,,,,,,6.0,centre crack
+p156,Blue_T4_1437,10733.1,0.0,c,,,,,,7.0,centre crack only
+p160,Blue_T4_1438,10787.0,1.0,cw,,,,,,6.0,transverse full 30ft; centre crack; faint right wp
+p161,Blue_T4_1439,10840.9,0.0,cw,,,,,,6.0,open centre crack; branching right outer wp
+p162,Blue_T4_1440,10894.9,1.0,cw,,,,,,6.0,driveways both sides; centre crack; cracks right lane
+p163,Blue_T4_1441,10949.4,0.0,c,,,,,,6.0,centre crack; short dark cracks left 45ft
+p164,Blue_T4_1442,11002.9,0.0,cw,,,,,,5.0,centre crack; branching longit right wp
+p165,Blue_T4_1443,11057.0,0.0,cw,,,,,,5.0,centre crack; longit both lanes wp
+p166,Blue_T4_1444,11111.0,1.0,cw,,,,,,5.0,transverse 35ft; branching right lane; centre crack
+p170,Blue_T4_1445,11165.0,0.0,cw,1.0,,,,,5.0,interconnected cracks right wp 25-40ft; centre crack
+p171,Blue_T4_1446,11218.9,0.0,cw,,,,,,5.0,branching cracks both lanes; centre crack
+p172,Blue_T4_1447,11272.9,0.0,cw,,,,,,6.0,centre crack; faint cracks right
+p173,Blue_T4_1448,11327.0,1.0,cw,,,,,,6.0,centre crack; transverse 27ft; faint right lane
+p174,Blue_T4_1449,11380.8,0.0,cw,1.0,,,,,5.0,interconnected cracks right lane 25-35ft
+p175,Blue_T4_1450,11434.7,0.0,cw,,,,,,5.0,longit right wp; short cracks left; centre crack
+p176,Blue_T4_1451,11488.8,0.0,c,,,,,,7.0,centre crack only
+p180,Blue_T4_1452,11542.7,1.0,cw,,,,,,6.0,transverse 30ft; centre crack; longit right lane
+p181,Blue_T4_1453,11597.4,1.0,c,,,,,,6.0,transverse 33ft; centre crack; faint right
+p182,Blue_T4_1454,11650.8,0.0,cw,,,,,,5.0,branching cracks both lanes; centre crack
+p183,Blue_T4_1455,11704.9,0.0,c,,,,,,7.0,centre crack only
+p184,Blue_T4_1456,11758.9,1.0,c,,,,,,7.0,transverse 30ft; centre crack
+p185,Blue_T4_1457,11812.7,0.0,c,,,,,,7.0,centre crack only
+p186,Blue_T4_1458,11866.7,0.0,cw,,,,,,6.0,centre crack; branching longit right inner wp 25-35ft
+p190,Blue_T4_1459,11920.7,0.0,c,,,,,,7.0,faint centre crack
+p191,Blue_T4_1460,11975.2,0.0,cw,,,,,,6.0,longit left lane near centre
+p192,Blue_T4_1461,12028.6,0.0,w,,,,,,6.0,longit right outer wp
+p193,Blue_T4_1462,12082.6,1.0,,,,,,,7.0,transverse right lane 27ft
+p194,Blue_T4_1463,12136.6,0.0,w,,,,,,6.0,branching longit right wp 25-45ft
+p195,Blue_T4_1464,12190.7,0.0,c,,,,,,6.0,side road both sides; centre crack ravelled
+p196,Blue_T4_1465,12244.8,1.0,c,,,,1.0,,6.0,Randall Rd crossing; dark patch/stain centre 45ft; transverse
+p200,Blue_T4_1466,12298.8,1.0,c,,,,,,6.0,past Randall; transverse 37ft; centre crack
+p201,Blue_T4_1467,12352.7,0.0,c,,,,,,7.0,centre crack only
+p202,Blue_T4_1468,12406.7,0.0,c,,,,,,7.0,pole shadow 50ft; centre crack
+p203,Blue_T4_1469,12460.7,1.0,c,,,,,,7.0,transverse right lane 37ft; centre crack
+p204,Blue_T4_1470,12514.8,1.0,c,,,,,,7.0,transverse full 27ft; centre crack
+p205,Blue_T4_1471,12568.7,1.0,cw,,,,,,6.0,transverse 50ft; branching left lane 25-35ft
+p206,Blue_T4_1472,12622.8,0.0,c,,,,,,7.0,centre crack only
+p210,Blue_T4_1473,12676.8,0.0,cw,,,,,,5.0,branching longit left wp 25-45ft; cracks right
+p211,Blue_T4_1474,12730.8,1.0,cw,,,,,,6.0,longit left lane; transverse 45ft
+p212,Blue_T4_1475,12785.2,0.0,cw,,,,,,5.0,pole shadow; branching cracks left lane 30-45ft
+p213,Blue_T4_1476,12838.9,1.0,cw,,,,,,6.0,transverse 32ft; cracks left lane; centre crack
+p214,Blue_T4_1477,12892.9,1.0,c,,,,,,6.0,transverse 30ft; centre crack
+p215,Blue_T4_1478,12946.9,0.0,cw,,,,,,6.0,centre crack; branching left lane
+p216,Blue_T4_1479,13000.8,0.0,c,,,,,,6.0,centre crack ravelled; faint right
+p220,Blue_T4_1480,13054.8,0.0,cw,1.0,,,,,5.0,interconnected cracks left lane 30-50ft; centre crack
+p221,Blue_T4_1481,13108.6,1.0,c,,,,,,6.0,transverse 45ft; centre crack
+p222,Blue_T4_1482,13162.8,0.0,cw,,,,,,6.0,pole shadow; centre crack; cracks left lane
+p223,Blue_T4_1483,13216.1,0.0,cw,,,,,,5.0,branching cracks left lane 25-40ft; centre crack
+p224,Blue_T4_1484,13270.1,1.0,cw,,,,,,5.0,transverse full 28ft; branching left lane; centre crack
+p225,Blue_T4_1485,13324.0,1.0,cw,,,,,,6.0,transverse 55ft; centre crack; faint left
+p226,Blue_T4_1486,13378.0,0.0,c,,,,,,6.0,centre crack; faint left
+p230,Blue_T4_1487,13432.1,1.0,c,,,,,,7.0,centre crack; transverse right 45ft
+p231,Blue_T4_1488,13485.9,0.0,c,,,,,,7.0,centre crack only
+p232,Blue_T4_1489,13539.9,,,,,,,,,tree shadow - not judged
+p233,Blue_T4_1490,13593.8,,c,,,,,,,tree shadow; driveway left - not judged
+p234,Blue_T4_1491,13647.8,,,,,,,,,tree shadow - not judged
+p235,Blue_T4_1492,13701.9,,c,,,,,,,tree shadow - not judged
+p236,Blue_T4_1493,13755.8,0.0,c,,,,,,7.0,centre crack only
+p240,Blue_T4_1494,13810.0,1.0,c,,,,,,6.0,centre crack; transverse faint 37ft
+p241,Blue_T4_1495,13863.9,1.0,c,,,,,,6.0,transverse 60ft; centre crack
+p242,Blue_T4_1496,13917.9,0.0,c,,,,,,6.0,centre crack; light stains left lane (field entrance)
+p243,Blue_T4_1497,13971.8,0.0,cw,,,,,,6.0,centre crack; short cracks both lanes
+p244,Blue_T4_1498,14025.7,1.0,c,,,,,,6.0,transverse full 30ft; centre crack
+p245,Blue_T4_1499,14080.1,0.0,c,,,,,,7.0,pole shadow; centre crack
+p246,Blue_T4_1500,14133.8,1.0,c,,,,,,7.0,centre crack; faint transverse 30ft
+p250,Blue_T4_1501,14187.9,1.0,cw,1.0,,,,,5.0,transverse 35ft; interconnected cracks right wp 30-55ft; branching left
+p251,Blue_T4_1502,14223.9,0.0,cw,,,,,,5.0,wide branching longit right wp 25-35ft; cracks left
+p252,Blue_T4_1503,14277.8,0.0,cw,,,,,,5.0,pole shadow; centre crack; cracks left lane
+p253,Blue_T4_1504,14331.8,1.0,cw,,,,,,6.0,transverse faint 45ft; centre crack; longit left lane
+p254,Blue_T4_1505,14385.8,0.0,cw,,,,,,6.0,centre crack; short cracks left lane
+p255,Blue_T4_1506,14439.7,1.0,cw,,,,,,5.0,pole shadow; branching cracks both lanes; centre crack
+p256,Blue_T4_1507,14493.8,0.0,cw,,,,,,6.0,centre crack; cracks both lanes faint
+p260,Blue_T4_1508,14547.6,0.0,cw,,,,,,5.0,centre crack; branching both lanes; longit right outer wp
+p261,Blue_T4_1509,14601.7,1.0,cw,,,,,,5.0,transverse 55ft; branching cracks both lanes; centre crack
+p262,Blue_T4_1510,14655.6,1.0,cw,,,,,,6.0,transverse full 30ft; centre crack; cracks left
+p263,Blue_T4_1511,14709.7,1.0,cw,,,,,,5.0,transverse full 27ft; branching left lane wp; centre crack
+p264,Blue_T4_1512,14764.2,0.0,cw,,,,,,6.0,centre crack; cracks left lane
+p265,Blue_T4_1513,14817.7,1.0,cw,,,,,,6.0,pole shadow; transverse 30ft; centre crack; short cracks left
+p266,Blue_T4_1514,14871.7,0.0,cw,,,,,,6.0,centre crack; longit right near edge
+p270,Blue_T4_1515,14925.8,1.0,cw,,,,,,6.0,transverse 33ft; centre crack; short cracks left
+p271,Blue_T4_1516,14979.8,0.0,c,,,,,,6.0,pole shadow; centre crack
+p272,Blue_T4_1517,15033.8,0.0,c,,,,,,7.0,centre crack only
+p273,Blue_T4_1518,15087.8,1.0,cw,,,,,,6.0,transverse full 28ft; branching left lane; centre crack
+p274,Blue_T4_1519,15141.9,1.0,c,,,,,,6.0,transverse 60ft; centre crack; faint left
+p275,Blue_T4_1520,15195.7,0.0,c,,,,,,7.0,centre crack only
+p276,Blue_T4_1521,15249.7,0.0,cw,,,,,,6.0,branching cracks left lane; centre crack
+p280,Blue_T4_1522,15303.7,1.0,cw,1.0,,,,,4.0,transverse full 30ft; interconnected cracks left lane 30-55ft; centre crack
+p281,Blue_T4_1523,15357.6,0.0,cw,,,,,,5.0,pole shadow; branching cracks left lane 25-35ft; right edge cracks
+p282,Blue_T4_1524,15411.9,1.0,cw,,,1.0,,,5.0,transverse full 30ft; longit right near edge; branching
+p283,Blue_T4_1525,15465.5,1.0,cw,,,,,,5.0,side road left; transverse 27ft; cracks both lanes
+p284,Blue_T4_1526,15519.6,0.0,w,1.0,,,,,5.0,interconnected cracks left lane 25-40ft; shadow
+p285,Blue_T4_1527,15573.6,1.0,w,,,,,,5.0,shadow; branching cracks left lane; transverse 30ft
+p286,Blue_T4_1528,15627.5,0.0,cw,,,1.0,1.0,,5.0,side road left; dark patch left edge 30ft; edge cracking right
+p290,Blue_T4_1529,15681.8,0.0,w,,,,,,5.0,driveway right; branching longit right wp 25-45ft
+p291,Blue_T4_1530,15735.4,0.0,,,,,,,6.0,shadow; driveways; faint
+p292,Blue_T4_1531,15789.5,0.0,,,,,,,6.0,field entrance left; faint right lane crack
+p293,Blue_T4_1532,15843.3,1.0,,,,,,,6.0,transverse 33ft
+p294,Blue_T4_1533,15897.4,0.0,w,,,,,,6.0,driveway right; cracks left lane
+p295,Blue_T4_1534,15951.3,0.0,,,,,,,6.0,driveways both sides; shadow far
+p296,Blue_T4_1535,16005.2,0.0,,,,,,,6.0,side road left (Blaine); faint
+p300,Blue_T4_1536,16059.7,,,,,,,,,tree shadow; driveways - not judged
+p301,Blue_T4_1537,16095.4,0.0,cw,,,,,,6.0,driveways; cracks left lane; centre joint ravel
+p302,Blue_T4_1538,16149.3,0.0,c,,,,,,6.0,Blaine Rd crossing; centre joint ravel
+p303,Blue_T4_1539,16203.4,0.0,w,,,,,,5.0,shadow; side road right with cracks; longit right lane
+p304,Blue_T4_1540,16257.7,0.0,c,,,,1.0,,5.0,shadow; centre joint ravelled with dark patch 35ft
+p305,Blue_T4_1541,16311.2,,,,,,,,,tree shadow - not judged
+p306,Blue_T4_1542,16365.2,0.0,c,,,,,1.0,6.0,shadow; small dark hole/patch right of centre 33ft
+p310,Blue_T4_1543,16419.3,,,,,,,,,tree shadow - not judged
+p311,Blue_T4_1544,16473.3,0.0,cw,,,,,,6.0,shadow; centre crack; cracks left lane
+p312,Blue_T4_1545,16527.8,0.0,c,,,,,,6.0,building shadow; open centre crack
+p313,Blue_T4_1546,16581.3,,,,,,,,,tree shadow - not judged
+p314,Blue_T4_1547,16635.2,0.0,cw,1.0,,,,,5.0,shadow; interconnected cracks left lane 35-55ft
+p315,Blue_T4_1548,16689.2,0.0,c,,,,,,7.0,shadow; centre crack only
+p316,Blue_T4_1549,16743.2,0.0,c,,,,,,7.0,shadow; centre crack only
+p320,Blue_T4_1550,16797.2,0.0,cw,,,,,,6.0,shadow; centre crack; cracks right lane
+p321,Blue_T4_1551,16851.1,0.0,cw,,,,1.0,,5.0,dark patched area right lane 50-60ft; cracks right lane
+p322,Blue_T4_1552,16905.3,0.0,cw,,,,2.0,,5.0,dark patches both lanes ~30ft and right 40ft
+p323,Blue_T4_1553,16959.1,0.0,c,,,,,,6.0,centre crack ravelled; faint
+p324,Blue_T4_1554,17013.1,0.0,cw,,,,,,6.0,branching cracks left lane
+p325,Blue_T4_1555,17067.2,0.0,c,,,,,,7.0,centre crack only
+p326,Blue_T4_1556,17121.1,0.0,c,,,,,,7.0,centre crack only
+p330,Blue_T4_1557,17175.7,1.0,c,,,,,,7.0,pole shadow; transverse 40ft; centre crack
+p331,Blue_T4_1558,17229.0,1.0,c,,,,,,7.0,transverse faint 40ft; centre crack
+p332,Blue_T4_1559,17283.0,0.0,c,,,,,,7.0,centre crack only
+p333,Blue_T4_1560,17336.8,1.0,c,,,,,,7.0,pole shadow; transverse 33ft; centre crack
+p334,Blue_T4_1561,17390.9,1.0,cw,,,,,,6.0,transverse full 27ft; branching longit left lane
+p335,Blue_T4_1562,17444.9,1.0,c,,,,,,7.0,transverse 37ft; centre crack
+p336,Blue_T4_1563,17498.9,0.0,cw,,,,,,6.0,branching cracks left lane; centre crack
+p340,Blue_T4_1564,17553.3,0.0,cw,,,,,,6.0,centre crack; longit right lane
+p341,Blue_T4_1565,17607.0,0.0,cw,,,,,,6.0,centre crack; longit right lane and left lane cracks
+p342,Blue_T4_1566,17661.0,0.0,cw,,,,,,5.0,oncoming car left lane 60ft; branching longit right wp 25-50ft
+p343,Blue_T4_1567,17714.8,1.0,cw,,,,,,6.0,pole shadow; transverse 35ft; crack right
+p344,Blue_T4_1568,17768.9,0.0,cw,,,,,,5.0,longit right wp long; centre crack
+p345,Blue_T4_1569,17822.9,0.0,cw,,,,,,5.0,branching longit right wp; centre crack; cracks left
+p346,Blue_T4_1570,17876.8,0.0,c,,,,,,6.0,shadow far; centre crack; faint left
+p350,Blue_T4_1571,17931.0,,c,,,,,,,tree shadow - not judged
+p351,Blue_T4_1572,17984.7,0.0,cw,,,,,,5.0,shadow; centre crack; cracks both lanes
+p352,Blue_T4_1573,18038.7,1.0,cw,1.0,,,,,4.0,shadow; transverse 50ft; interconnected cracks both lanes 25-45ft
+p353,Blue_T4_1574,18092.6,0.0,cw,1.0,,,,,4.0,interconnected cracks left lane 25-50ft; cracks right
+p354,Blue_T4_1575,18146.6,0.0,c,,,,,,6.0,centre crack; faint
+p355,Blue_T4_1576,18200.8,1.0,cw,,,,,,5.0,transverse 40ft; branching cracks both lanes
+p356,Blue_T4_1577,18254.4,1.0,cw,,,,,,5.0,pole shadow; transverse 30ft; branching cracks right lane
+p360,Blue_T4_1578,18308.4,1.0,cw,,,,,,6.0,transverse full 37ft; centre crack; branching right
+p361,Blue_T4_1579,18362.4,0.0,cw,1.0,,,,,4.0,interconnected cracks left lane 25-45ft; centre crack
+p362,Blue_T4_1580,18416.4,0.0,cw,,,,,,5.0,branching longit both lanes; centre crack
+p363,Blue_T4_1581,18470.4,1.0,cw,,,,,,5.0,transverse full 27ft; branching left lane wp; cracks right
+p364,Blue_T4_1582,18524.3,1.0,cw,,,,,,5.0,transverse full 30ft; branching both lanes; centre crack
+p365,Blue_T4_1583,18578.5,1.0,cw,,,,,,5.0,branching cracks left lane; transverse 35ft
+p366,Blue_T4_1584,18632.4,0.0,cw,1.0,,,,,4.0,pole shadow; interconnected cracks both lanes 25-45ft
+p370,Blue_T4_1585,18686.4,1.0,cw,,,,,,5.0,transverse full 25ft; centre crack; branching both lanes
+p371,Blue_T4_1586,18740.3,0.0,cw,1.0,,,,,4.0,interconnected longit/branching cracks left lane 25-50ft; right lane cracks
+p372,Blue_T4_1587,18794.3,0.0,cw,,,,,,5.0,pole shadow; branching cracks both lanes
+p373,Blue_T4_1588,18848.5,1.0,cw,1.0,,,,,4.0,branching/interconnected left lane 30-55ft; transverse 35ft; right lane cracks
+p374,Blue_T4_1589,18902.2,0.0,cw,1.0,,,,,4.0,interconnected cracks both lanes 25-45ft
+p375,Blue_T4_1590,18956.2,1.0,cw,,,,,,5.0,transverse full 35ft; branching both lanes
+p376,Blue_T4_1591,19010.3,1.0,cw,,,,,,5.0,transverse 40ft; branching cracks both lanes
+p380,Blue_T4_1592,19064.3,0.0,c,,,,,,6.0,open centre crack; faint left
+p381,Blue_T4_1593,19118.2,1.0,cw,,,,,,6.0,transverse 45ft; centre crack; short cracks left
+p382,Blue_T4_1594,19172.0,0.0,cw,,,,,,6.0,pole shadow; centre crack; cracks both lanes
+p383,Blue_T4_1595,19226.1,1.0,cw,,,,,,5.0,transverse 37ft; branching cracks left lane; centre crack
+p384,Blue_T4_1596,19280.1,0.0,c,,,,,,6.0,driveways; open centre crack
+p385,Blue_T4_1597,19334.0,0.0,cw,,,,,,5.0,driveway left; branching longit left lane; centre crack
+p386,Blue_T4_1598,19388.0,0.0,cw,,,,,,5.0,branching cracks left lane; centre crack
+p390,Blue_T4_1599,19442.1,0.0,cw,,,,,,5.0,centre crack; branching cracks right lane
+p391,Blue_T4_1600,19496.5,0.0,cw,,,,,,5.0,driveway left; branching cracks both lanes; centre crack
+p392,Blue_T4_1601,19550.2,0.0,cw,,,,,,5.0,branching cracks both lanes; centre crack
+p393,Blue_T4_1602,19604.2,0.0,cw,,,,,,5.0,driveway left; branching cracks both lanes; centre crack
+p394,Blue_T4_1603,19658.2,1.0,cw,1.0,,,,,4.0,shadow; centre crack wide; interconnected cracks right lane; transverse
+p395,Blue_T4_1604,19712.2,,cw,,,,,,,tree shadow; driveway right - not judged
+p396,Blue_T4_1605,19766.5,0.0,cw,1.0,,,,,4.0,interconnected cracks left lane 25-45ft; centre crack
+p400,Blue_T4_1606,19820.2,0.0,cw,1.0,,,,,4.0,interconnected cracks both lanes 25-55ft; centre crack
+p401,Blue_T4_1607,19874.2,0.0,cw,,,,1.0,,5.0,driveway right; dark patch right lane 60ft; branching cracks
+p402,Blue_T4_1608,19928.2,1.0,cw,,,,,,5.0,transverse 30ft; branching both lanes; centre crack
+p403,Blue_T4_1609,19982.1,0.0,cw,,,,,,5.0,centre crack ravelled; branching cracks right lane
+p404,Blue_T4_1610,20036.4,1.0,c,,,,,,6.0,pole shadow; transverse 33ft; centre crack
+p405,Blue_T4_1611,20090.0,0.0,c,,,,,,6.0,open centre crack
+p406,Blue_T4_1612,20144.1,0.0,cw,,,,,,6.0,centre crack; short cracks both lanes
+p410,Blue_T4_1613,20198.1,0.0,cw,,,,,,6.0,centre crack; cracks right lane
+p411,Blue_T4_1614,20252.0,,c,,,,,,,tree shadow - not judged
+p412,Blue_T4_1615,20305.8,,c,,,,,,,tree shadow; driveway - not judged
+p413,Blue_T4_1616,20359.7,,c,,,,,,,tree shadow; driveway - not judged
+p414,Blue_T4_1617,20413.9,,c,,,,,,,tree shadow - not judged
+p415,Blue_T4_1618,20467.8,,c,,,,,,,tree shadow - not judged
+p416,Blue_T4_1619,20521.8,,c,,,,,,,tree shadow - not judged
+p420,Blue_T4_1620,20575.8,0.0,cw,1.0,,,1.0,,4.0,dark sealed/patched area full width 25-40ft with interconnected cracks
+p421,Blue_T4_1621,20629.7,0.0,c,,,,,,6.0,side road left; centre crack
+p422,Blue_T4_1622,20684.0,1.0,cw,,,,,,5.0,transverse full 30ft; branching both lanes; centre crack
+p423,Blue_T4_1623,20737.7,0.0,cw,,,,1.0,,5.0,dark sealed area full width 45-55ft; branching left
+p424,Blue_T4_1624,20791.6,1.0,cw,,,,,,5.0,transverse with dark seal 27ft; centre crack; cracks right
+p425,Blue_T4_1625,20845.5,2.0,c,,,,,,6.0,transverse full 27 and 50ft; centre crack
+p426,Blue_T4_1626,20899.6,0.0,cw,,,,,,5.0,branching cracks left lane; centre crack
+p430,Blue_T4_1627,20953.6,1.0,c,,,,,,6.0,transverse 55ft; centre crack; faint left
+p431,Blue_T4_1628,21007.6,1.0,cw,,,,,,5.0,transverse 30ft; branching cracks right lane; centre crack
+p432,Blue_T4_1629,21061.7,0.0,c,,,,,,6.0,centre crack
+p433,Blue_T4_1630,21115.5,0.0,cw,,,,,,5.0,branching longit left wp; centre crack
+p434,Blue_T4_1631,21169.5,0.0,cw,,,,,,6.0,centre crack; longit left lane
+p435,Blue_T4_1632,21223.5,0.0,cw,,,,,,5.0,long longit left wp; centre crack; transverse faint
+p436,Blue_T4_1633,21277.6,0.0,cw,,,,,,6.0,centre crack; faint left
+p440,Blue_T4_1634,21332.0,0.0,cw,,,,,,5.0,branching cracks left lane; centre crack
+p441,Blue_T4_1635,21385.5,1.0,cw,,,,,,6.0,transverse 25ft; branching left; centre crack
+p442,Blue_T4_1636,21439.5,0.0,c,,,,,,6.0,field entrance left; centre crack
+p443,Blue_T4_1637,21493.5,1.0,cw,,,,,,6.0,transverse 60ft; centre crack; faint left
+p444,Blue_T4_1638,21547.5,0.0,c,,,,,,6.0,pole shadow; centre crack
+p445,Blue_T4_1639,21601.9,1.0,c,,,,,,6.0,transverse 37ft; open centre crack
+p446,Blue_T4_1640,21655.4,1.0,cw,,,,,,6.0,transverse 33ft; centre crack; branching right
+p450,Blue_T4_1641,21709.4,1.0,c,,,,,,7.0,transverse 55ft; open centre crack
+p451,Blue_T4_1642,21763.4,1.0,c,,,,,,7.0,transverse full 33ft; open centre crack
+p452,Blue_T4_1643,21817.4,1.0,c,,,,,,7.0,transverse faint 40ft; open centre crack
+p453,Blue_T4_1644,21871.5,0.0,cw,,,,,,6.0,open centre crack; short crack right 45ft
+p454,Blue_T4_1645,21925.4,1.0,c,,,,,,7.0,faint transverse 40ft; open centre crack
+p455,Blue_T4_1646,21979.6,1.0,c,,,,,,7.0,transverse 30ft; open centre crack
+p456,Blue_T4_1647,22033.6,0.0,c,,,,,,7.0,open centre crack only
+p460,Blue_T4_1648,22087.6,0.0,c,,,,,,7.0,pole shadow; open centre crack
+p461,Blue_T4_1649,22141.5,1.0,c,,,,,,7.0,transverse full 30ft; centre crack
+p462,Blue_T4_1650,22195.5,0.0,c,,,,,,7.0,open centre crack only
+p463,Blue_T4_1651,22249.8,2.0,c,,,,,,6.0,transverse full 27 and 40ft; centre crack
+p464,Blue_T4_1652,22303.4,2.0,cw,,,,,,6.0,transverse full 27 and 45ft; short cracks left; centre crack
+p465,Blue_T4_1653,22357.4,1.0,c,,,,,,7.0,transverse 40ft; open centre crack
+p466,Blue_T4_1654,22411.5,0.0,c,,,,,,6.0,open centre crack meandering
+p470,Blue_T4_1655,22465.5,0.0,cw,,,,,,6.0,centre crack; short crack right
+p471,Blue_T4_1656,22520.1,0.0,c,,,,,,6.0,tyre marks; centre crack
+p472,Blue_T4_1657,22574.7,1.0,cw,,,1.0,,,6.0,transverse 30ft; edge cracks right; tyre marks
+p473,Blue_T4_1658,22629.5,0.0,c,,,,,,7.0,tyre marks; shadow; centre crack
+p474,Blue_T4_1659,22684.4,0.0,cw,,,1.0,,,6.0,edge break right 45ft; centre crack; faint transverse
+p475,Blue_T4_1660,22741.0,1.0,c,,,,,,6.0,approach to Hunter Rd; transverse 25ft; dark spots centre
+p476,Blue_T4_1661,22803.7,1.0,,,,,,,6.0,Hunter Rd crossing pavement; cracks

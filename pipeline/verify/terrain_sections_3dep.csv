@@ -1,0 +1,57 @@
+station,side,lidar_ratio,lidar_height,dem_ratio,dem_height,lidar_src,lidar_rec,dem_rec,lidar_limit
+5870.0,L,29.6,0.3,99.67851424911943,0.3812255859375,": run over rise, 1V:nH (LiDAR)",12.1,28.11,ditch
+5870.0,R,12.1,0.33,,,": run over rise, 1V:nH (LiDAR)",31.5,44.09,ditch
+5895.0,L,15.2,0.43,107.10052295177222,0.420166015625,": run over rise, 1V:nH (LiDAR)",12.1,17.060000000000002,ditch
+5895.0,R,,,,,,0.0,0.120000000000001,slope steeper than 1V:4H
+5920.1,L,122.0,0.37,159.04133891213388,0.36468505859375," edge, then USGS 3DEP 1-m DEM)",44.6,37.15,ditch
+5920.1,R,,,,,,0.0,0.009999999999999787,slope steeper than 1V:4H
+5945.1,L,38.1,0.35,73.2154915590864,0.3687744140625,": run over rise, 1V:nH (LiDAR)",18.1,19.16,ditch
+5945.1,R,,,,,e ditch rises less than 0.3 ft,15.5,0.9700000000000006,fixed object
+5970.0,L,15.2,0.4,120.70303455534116,0.34796142578125,": run over rise, 1V:nH (LiDAR)",12.1,16.35,ditch
+5970.0,R,,,,,e ditch rises less than 0.3 ft,49.5,0.7599999999999998,ditch
+5995.0,L,14.6,0.44,106.25544946856422,0.33880615234375,": run over rise, 1V:nH (LiDAR)",12.0,15.32,ditch
+5995.0,R,,,,,,1.2,0.9499999999999993,slope steeper than 1V:4H
+6020.1,L,10.4,0.48,122.20026104792095,0.32733154296875,": run over rise, 1V:nH (LiDAR)",0.4,15.209999999999999,foreslope steeper than 1V:4H
+6020.1,R,,,,,e ditch rises less than 0.3 ft,49.5,0.7900000000000009,ditch
+6045.0,L,13.2,0.61,99.19432959243946,0.413330078125,": run over rise, 1V:nH (LiDAR)",0.4,15.16,foreslope steeper than 1V:4H
+6045.0,R,,,,,e ditch rises less than 0.3 ft,49.5,0.8499999999999996,ditch
+7170.0,L,8.7,0.8,17.690916452962615,0.45220947265625,": run over rise, 1V:nH (LiDAR)",11.3,14.04,ditch
+7170.0,R,,,,,,50.1,49.93,end of the LiDAR
+8369.9,L,,,,,,48.6,50.03,end of the LiDAR
+8369.9,R,6.2,1.13,13.668520578420468,0.658447265625,": run over rise, 1V:nH (LiDAR)",8.1,5.18,ditch
+9569.7,L,,,,,,0.4,1.200000000000001,slope steeper than 1V:4H
+9569.7,R,6.5,0.7,82.45194805194805,0.3759765625,": run over rise, 1V:nH (LiDAR)",12.4,11.6,ditch
+10044.6,L,28.2,0.3,16.751451187335093,3.701171875,": run over rise, 1V:nH (LiDAR)",38.0,42.1,ditch
+10044.6,R,2.4,0.41,7.026589878691337,1.992431640625,": run over rise, 1V:nH (LiDAR)",25.5,22.91,ditch
+10069.6,L,2.0,1.71,7.503377527420943,2.66546630859375,": run over rise, 1V:nH (LiDAR)",23.5,25.13,ditch
+10069.6,R,3.5,0.57,16.16213792484979,0.68060302734375,": run over rise, 1V:nH (LiDAR)",14.2,23.86,fixed object
+10094.7,L,4.2,2.16,9.105901374292644,1.2080078125,": run over rise, 1V:nH (LiDAR)",22.1,22.07,ditch
+10094.7,R,5.3,0.67,,,": run over rise, 1V:nH (LiDAR)",13.5,2.91,fixed object
+10769.6,L,5.6,2.5,7.136717388779185,2.101806640625,": run over rise, 1V:nH (LiDAR)",15.0,17.08,ditch
+10769.6,R,5.4,0.65,9.465049104563835,0.84521484375,": run over rise, 1V:nH (LiDAR)",9.3,7.75,ditch
+11969.4,L,3.6,3.22,4.944907482645741,2.62896728515625,": run over rise, 1V:nH (LiDAR)",8.2,9.99,ditch
+11969.4,R,,,,,,16.2,50.0,fixed object
+13169.5,L,,,,,e ditch rises less than 0.3 ft,43.4,50.34,ditch
+13169.5,R,9.2,0.65,20.38535371489513,0.3433837890625,": run over rise, 1V:nH (LiDAR)",11.6,11.66,ditch
+14369.6,L,,,,,e ditch rises less than 0.3 ft,41.9,41.19,ditch
+14369.6,R,6.7,1.12,,,": run over rise, 1V:nH (LiDAR)",8.6,49.82,ditch
+15569.7,L,,,,,,45.2,50.38,end of the LiDAR
+15569.7,R,7.8,0.89,15.850370848113512,0.56781005859375,": run over rise, 1V:nH (LiDAR)",9.4,6.809999999999999,ditch
+16769.6,L,10.2,0.93,,,": run over rise, 1V:nH (LiDAR)",13.1,50.519999999999996,ditch
+16769.6,R,,,,,,0.3,49.43,slope steeper than 1V:4H
+17969.6,L,37.4,0.6,8.112564472869817,1.47918701171875,": run over rise, 1V:nH (LiDAR)",12.3,15.0,fixed object
+17969.6,R,6.7,1.2,13.091965712625308,0.8402099609375,": run over rise, 1V:nH (LiDAR)",0.4,8.030000000000001,foreslope steeper than 1V:4H
+19169.5,L,10.9,0.46,29.928151004668155,0.30072021484375,": run over rise, 1V:nH (LiDAR)",10.2,13.110000000000001,ditch
+19169.5,R,6.3,1.03,13.178363161069777,0.6070556640625,": run over rise, 1V:nH (LiDAR)",0.4,9.83,foreslope steeper than 1V:4H
+20369.5,L,15.7,0.45,16.097816593886463,0.55908203125,": run over rise, 1V:nH (LiDAR)",11.0,16.21,ditch
+20369.5,R,5.1,1.66,7.362392254585563,1.49407958984375,": run over rise, 1V:nH (LiDAR)",11.6,9.899999999999999,ditch
+21569.3,L,9.0,0.45,10.974613168999934,0.91119384765625,": run over rise, 1V:nH (LiDAR)",10.7,13.32,ditch
+21569.3,R,4.4,1.94,7.145224596598343,1.3995361328125,": run over rise, 1V:nH (LiDAR)",12.0,9.959999999999999,ditch
+22019.2,L,31.3,0.3,136.96133751306166,0.3504638671875,": run over rise, 1V:nH (LiDAR)",33.7,38.07,ditch
+22019.2,R,8.1,0.8,16.89246314052995,0.59197998046875,": run over rise, 1V:nH (LiDAR)",13.4,11.01,ditch
+22569.3,L,,,,,,1.3,3.6999999999999993,slope steeper than 1V:4H
+22569.3,R,5.6,1.08,13.045740069008227,0.68988037109375,": run over rise, 1V:nH (LiDAR)",13.2,9.31,ditch
+22594.3,L,,,,,,1.2,2.530000000000001,slope steeper than 1V:4H
+22594.3,R,4.8,0.83,12.432004046876317,0.72393798828125,": run over rise, 1V:nH (LiDAR)",13.3,9.45,ditch
+22619.3,L,,,,,,1.1,3.3900000000000006,slope steeper than 1V:4H
+22619.3,R,11.2,0.49,20.48512128032008,0.4881591796875,": run over rise, 1V:nH (LiDAR)",10.9,8.61,ditch

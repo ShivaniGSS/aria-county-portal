@@ -1,0 +1,12 @@
+beaverton-rd: 230 check points; tie +3.12 to +3.40 ft over 231 rows every 100 ft (window +-660 ft, at least 5 points); rows using the nearest-5 rule: 0
+DEM - LiDAR crown, half-mile medians: 0: +3.18, 2640: +3.31, 5280: +3.25, 7920: +3.16, 10560: +3.33, 13200: +3.19, 15840: +3.30, 18480: +3.18, 21120: +3.15
+
+block cross-validation, held-out median abs error (ft):
+block_ft                 1000   2000
+tie                                 
+1320-ft running median  0.039  0.046
+2640-ft running median  0.043  0.058
+5280-ft running median  0.070  0.082
+constant                0.076  0.075
+
+largest change of the tie between 100-ft rows: 0.061 ft

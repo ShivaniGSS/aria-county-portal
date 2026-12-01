@@ -1,0 +1,58 @@
+/Users/sgshukla/aria-county-portal/pipeline/verify/iri_diagnose.py:62: RuntimeWarning: All-NaN slice encountered
+  r = np.nanmedian(v, axis=1)
+/Users/sgshukla/aria-county-portal/pipeline/verify/iri_diagnose.py:62: RuntimeWarning: All-NaN slice encountered
+  r = np.nanmedian(v, axis=1)
+/Users/sgshukla/aria-county-portal/pipeline/verify/iri_diagnose.py:62: RuntimeWarning: All-NaN slice encountered
+  r = np.nanmedian(v, axis=1)
+A. Caledonia rated section, drive 2: 51 segments of 0.1 mi x 4 wheel paths
+   IRI as measured 131, white-noise floor 43, noise removed 124 (lane L 122, R 126); noise sigma median 0.015 in
+   wavelength ft | IRI of this band alone | of white noise alone | lane-to-lane coherence
+      2-4         |     62               |     13              |  0.62
+      4-8         |    259               |     36              |  0.83
+      8-16        |    285               |     19              |  0.92
+     16-32        |    244               |      6              |  0.97
+     32-64        |    230               |      2              |  0.98
+     64-128       |    161               |      0              |  0.99
+    128-          |     44               |      0              |  1.00
+
+B. Repeat passes over the same pavement: per band, RMS height (in) of the road as both drives see it, one drive's error, and their ratio
+
+   Caledonia, drives 2 and 1 (opposite directions): 300 ft x 19 lines (every 1 ft across the road); along-track shift +0 ft
+   IRI drive A 147, drive B 152; IRI of one drive's error alone 53; road IRI after removing that error 139
+     wavelength ft | road RMS in | error RMS in | error/road | IRI of band | IRI of error in band
+        2-4         |    0.008    |    0.012     |   1.43     |     22      |     14
+        4-8         |    0.017    |    0.009     |   0.56     |     90      |     42
+        8-16        |    0.037    |    0.008     |   0.21     |    103      |     27
+       16-32        |    0.097    |    0.007     |   0.07     |    105      |     10
+       32-64        |    0.204    |    0.010     |   0.05     |    124      |      8
+       64-128       |    0.820    |    0.013     |   0.02     |    102      |      6
+
+   Caledonia, drives 2 and 3 (opposite directions): 453 ft x 19 lines (every 1 ft across the road); along-track shift +0 ft
+   IRI drive A 183, drive B 170; IRI of one drive's error alone 65; road IRI after removing that error 163
+     wavelength ft | road RMS in | error RMS in | error/road | IRI of band | IRI of error in band
+        2-4         |    0.028    |    0.013     |   0.46     |     71      |     15
+        4-8         |    0.056    |    0.013     |   0.23     |    292      |     55
+        8-16        |    0.116    |    0.014     |   0.12     |    341      |     37
+       16-32        |    0.204    |    0.012     |   0.06     |    273      |     13
+       32-64        |    0.420    |    0.012     |   0.03     |    295      |      9
+       64-128       |    1.273    |    0.028     |   0.02     |    221      |      5
+
+   Garden Prairie, drives 3 and 2 (same direction): 293 ft x 19 lines (every 1 ft across the road); along-track shift +0 ft
+   IRI drive A 233, drive B 231; IRI of one drive's error alone 54; road IRI after removing that error 226
+     wavelength ft | road RMS in | error RMS in | error/road | IRI of band | IRI of error in band
+        2-4         |    0.017    |    0.010     |   0.60     |     32      |     12
+        4-8         |    0.028    |    0.009     |   0.33     |    135      |     44
+        8-16        |    0.043    |    0.008     |   0.18     |    136      |     27
+       16-32        |    0.126    |    0.008     |   0.07     |    156      |     11
+       32-64        |    0.268    |    0.008     |   0.03     |    205      |      6
+       64-128       |    0.620    |    0.016     |   0.03     |    107      |      3
+
+   Garden Prairie, drives 3 and 4 (opposite directions): 326 ft x 19 lines (every 1 ft across the road); along-track shift +0 ft
+   IRI drive A 185, drive B 166; IRI of one drive's error alone 76; road IRI after removing that error 156
+     wavelength ft | road RMS in | error RMS in | error/road | IRI of band | IRI of error in band
+        2-4         |    0.007    |    0.016     |   2.38     |     22      |     16
+        4-8         |    0.015    |    0.014     |   0.96     |     93      |     56
+        8-16        |    0.029    |    0.017     |   0.58     |     94      |     44
+       16-32        |    0.057    |    0.023     |   0.41     |     76      |     29
+       32-64        |    0.157    |    0.032     |   0.20     |    106      |     26
+       64-128       |    0.703    |    0.058     |   0.08     |     99      |      9

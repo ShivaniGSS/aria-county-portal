@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aria.example/contract/ratings.schema.json",
+  "title": "Condition ratings",
+  "description": "Condition per interval in one or more rating systems. Each system is computed by its own method; values are never converted between systems.",
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/Envelope"
+    }
+  ],
+  "properties": {
+    "dataset": {
+      "const": "ratings"
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "ref",
+          "system",
+          "value",
+          "quality"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/Id"
+          },
+          "quality": {
+            "$ref": "common.schema.json#/$defs/Quality"
+          },
+          "provenance": {
+            "$ref": "common.schema.json#/$defs/Provenance"
+          },
+          "ref": {
+            "$ref": "common.schema.json#/$defs/LinearRef"
+          },
+          "system": {
+            "enum": [
+              "PCI",
+              "PASER",
+              "CRS"
+            ]
+          },
+          "value": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "category": {
+            "enum": [
+              "good",
+              "satisfactory",
+              "fair",
+              "poor",
+              "very poor",
+              "serious",
+              "failed"
+            ]
+          },
+          "breakdown": {
+            "type": "object",
+            "description": "System-specific detail, e.g. PCI deducts",
+            "additionalProperties": true
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "records"
+  ]
+}

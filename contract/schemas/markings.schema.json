@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aria.example/contract/markings.schema.json",
+  "title": "Pavement markings",
+  "description": "Lines on the pavement, observed: where the paint is, what it is, and how much of it is left.",
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/Envelope"
+    }
+  ],
+  "properties": {
+    "dataset": {
+      "const": "markings"
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "type",
+          "ref",
+          "quality"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/Id"
+          },
+          "quality": {
+            "$ref": "common.schema.json#/$defs/Quality"
+          },
+          "provenance": {
+            "$ref": "common.schema.json#/$defs/Provenance"
+          },
+          "ref": {
+            "$ref": "common.schema.json#/$defs/LinearRef"
+          },
+          "geometry": {
+            "$ref": "common.schema.json#/$defs/Geometry"
+          },
+          "type": {
+            "description": "centre = a centre line whose passing-zone type is not confirmed (paint pattern and photo label disagree, or the paint is too worn to read).",
+            "enum": [
+              "centre_no_passing",
+              "centre_passing",
+              "centre_one_way_passing",
+              "centre",
+              "edge",
+              "lane",
+              "stop_bar",
+              "other"
+            ]
+          },
+          "width_in": {
+            "$ref": "common.schema.json#/$defs/Measure"
+          },
+          "paint_remaining_pct": {
+            "$ref": "common.schema.json#/$defs/Measure"
+          },
+          "colour": {
+            "enum": [
+              "yellow",
+              "white"
+            ]
+          },
+          "pattern": {
+            "description": "What the paint itself shows along the line.",
+            "enum": [
+              "solid",
+              "dashed",
+              "mixed"
+            ]
+          },
+          "seen_in": {
+            "description": "Where the line falls in each survey photo: a polyline in pixels of a 2048-px cube face, from the line's measured position and the camera's.",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "photo_station",
+                "face",
+                "line"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "photo_station": {
+                  "$ref": "common.schema.json#/$defs/Id"
+                },
+                "face": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 5
+                },
+                "line": {
+                  "type": "array",
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    },
+                    "minItems": 2,
+                    "maxItems": 2
+                  },
+                  "minItems": 2
+                }
+              }
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "records"
+  ]
+}

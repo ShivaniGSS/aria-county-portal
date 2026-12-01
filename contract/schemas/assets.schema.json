@@ -1,0 +1,161 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aria.example/contract/assets.schema.json",
+  "title": "Roadside assets",
+  "description": "Every identified object. Dimensions stay null until they have been measured.",
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/Envelope"
+    }
+  ],
+  "properties": {
+    "dataset": {
+      "const": "assets"
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "class",
+          "ref",
+          "quality"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/Id"
+          },
+          "quality": {
+            "$ref": "common.schema.json#/$defs/Quality"
+          },
+          "provenance": {
+            "$ref": "common.schema.json#/$defs/Provenance"
+          },
+          "ref": {
+            "$ref": "common.schema.json#/$defs/LinearRef"
+          },
+          "geometry": {
+            "$ref": "common.schema.json#/$defs/Geometry"
+          },
+          "class": {
+            "enum": [
+              "sign",
+              "utility_pole",
+              "light_pole",
+              "mailbox",
+              "driveway",
+              "turnout",
+              "culvert",
+              "guardrail",
+              "delineator",
+              "tree",
+              "fence",
+              "other"
+            ]
+          },
+          "subclass": {
+            "type": "string",
+            "description": "e.g. MUTCD code 'R1-1'"
+          },
+          "label": {
+            "type": "string"
+          },
+          "dims": {
+            "type": "object",
+            "description": "Any measured dimension. A value that failed a physical, MUTCD or photo check is null with the flag 'dim-withheld:<name>' and the reason in its method. mount_height_ft is to the near edge of the pavement (MUTCD 2A.15) when the method says so.",
+            "properties": {
+              "height_ft": {
+                "$ref": "common.schema.json#/$defs/Measure"
+              },
+              "width_ft": {
+                "$ref": "common.schema.json#/$defs/Measure"
+              },
+              "length_ft": {
+                "$ref": "common.schema.json#/$defs/Measure"
+              },
+              "diameter_in": {
+                "$ref": "common.schema.json#/$defs/Measure"
+              },
+              "offset_from_edge_ft": {
+                "$ref": "common.schema.json#/$defs/Measure"
+              },
+              "mount_height_ft": {
+                "$ref": "common.schema.json#/$defs/Measure"
+              },
+              "sign_size_in": {
+                "$ref": "common.schema.json#/$defs/Measure"
+              },
+              "throat_width_ft": {
+                "$ref": "common.schema.json#/$defs/Measure"
+              },
+              "lean_deg": {
+                "$ref": "common.schema.json#/$defs/Measure"
+              }
+            },
+            "additionalProperties": false
+          },
+          "condition": {
+            "type": "object",
+            "properties": {
+              "rating": {
+                "enum": [
+                  "good",
+                  "fair",
+                  "poor",
+                  "unknown"
+                ]
+              },
+              "notes": {
+                "type": "string"
+              }
+            }
+          },
+          "seen_in": {
+            "type": "array",
+            "description": "Photo detections this asset was built from",
+            "items": {
+              "type": "object",
+              "required": [
+                "photo_station",
+                "face"
+              ],
+              "properties": {
+                "photo_station": {
+                  "$ref": "common.schema.json#/$defs/Id"
+                },
+                "face": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 5
+                },
+                "bbox": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 4,
+                  "maxItems": 4
+                },
+                "mask": {
+                  "type": "string",
+                  "description": "Pointer to the mask, e.g. 'road_objects.json#ann=123'"
+                },
+                "score": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "records"
+  ]
+}

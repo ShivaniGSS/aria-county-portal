@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aria.example/contract/work.schema.json",
+  "title": "Recommended work",
+  "description": "Treatments the portal recommends, with costs from the county price list.",
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/Envelope"
+    }
+  ],
+  "properties": {
+    "dataset": {
+      "const": "work"
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "ref",
+          "treatment",
+          "cost",
+          "status",
+          "quality"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/Id"
+          },
+          "quality": {
+            "$ref": "common.schema.json#/$defs/Quality"
+          },
+          "provenance": {
+            "$ref": "common.schema.json#/$defs/Provenance"
+          },
+          "ref": {
+            "$ref": "common.schema.json#/$defs/LinearRef"
+          },
+          "treatment": {
+            "type": "string"
+          },
+          "category": {
+            "enum": [
+              "pavement",
+              "drainage",
+              "safety",
+              "signs",
+              "markings",
+              "other"
+            ]
+          },
+          "quantity": {
+            "$ref": "common.schema.json#/$defs/Measure"
+          },
+          "unit_cost": {
+            "$ref": "common.schema.json#/$defs/Measure"
+          },
+          "cost": {
+            "$ref": "common.schema.json#/$defs/Measure"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "because_of": {
+            "type": "array",
+            "items": {
+              "$ref": "common.schema.json#/$defs/Id"
+            }
+          },
+          "priority": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "program_year": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "status": {
+            "enum": [
+              "recommended",
+              "programmed",
+              "done",
+              "dismissed"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "records"
+  ]
+}

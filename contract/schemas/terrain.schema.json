@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aria.example/contract/terrain.schema.json",
+  "title": "Wider terrain (USGS 3DEP)",
+  "description": "Whole-foot ground contours beyond the LiDAR, from the USGS 3DEP 1-m DEM (public bare-earth DEM, NAVD88): the corridor from the edge of the LiDAR (60 ft from the drive) out to about 500 ft. Not our LiDAR: coarser (1-m cells, smoothed ditches) and of a different date. The LiDAR contours (contours dataset) cover the band inside; validation reports how the two meet at the boundary.",
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/Envelope"
+    }
+  ],
+  "properties": {
+    "dataset": {
+      "const": "terrain"
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "geometry",
+          "z_ft",
+          "source"
+        ],
+        "properties": {
+          "geometry": {
+            "$ref": "common.schema.json#/$defs/Geometry"
+          },
+          "z_ft": {
+            "type": "number"
+          },
+          "index": {
+            "type": "boolean",
+            "description": "Index (labelled) contour"
+          },
+          "source": {
+            "const": "usgs-3dep-1m",
+            "description": "Where the contour comes from: the USGS 3DEP 1-m DEM, not the LiDAR"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "interval_ft": {
+      "type": "number"
+    },
+    "index_every_ft": {
+      "type": "number"
+    },
+    "corridor_ft": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "[inner, outer] distance from the drive covered by these contours, ft"
+    }
+  },
+  "required": [
+    "records"
+  ]
+}

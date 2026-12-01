@@ -1,0 +1,31 @@
+station_ft,side,type,verdict,note
+6952.9,R,tree,not a fixed object,orange marker post in the grass
+10079.6,R,tree,not a fixed object,shrubs on the ditch bank
+10834.9,R,tree,tree,trunk 3-5 ft from the mark
+15512.6,L,tree,not a fixed object,small object by a driveway; no tree
+8052.0,R,tree,not a fixed object,fence line with shrubs
+19741.9,R,tree,tree,tree row beside a mailbox
+10682.3,R,tree,tree,tree and brush line
+16072.0,R,tree,tree,trunk at the mark
+11483.7,R,tree,tree,large tree
+6193.4,R,tree,not a fixed object,empty grass
+19789.4,L,tree,other fixed object,utility pole with transformer (not in assets.json)
+10084.4,R,tree,not a fixed object,shrubs on the ditch bank
+17983.8,L,tree,tree,large tree
+16391.8,L,tree,unclear,conifer edge beside a guy wire
+20313.9,R,tree,tree,large tree
+10748.4,R,tree,tree,thicket of small trees
+17981.5,L,tree,tree,large tree (second trunk)
+10609.3,R,tree,unclear,brush beside a utility pole
+7865.8,R,utility pole,confirmed,
+16390.7,L,utility pole,confirmed,
+18857.7,L,utility pole,confirmed,
+11707.8,R,utility pole,confirmed,
+11151.8,R,utility pole,confirmed,
+14210.3,R,sign,confirmed,45 mph advisory
+12916.6,R,sign,confirmed,
+15273.0,R,sign,confirmed,Blaine / 45
+19898.1,R,sign,other fixed object,a mailbox at the sign's position (assets.json also lists the mailbox)
+19746.6,R,sign,other fixed object,a mailbox at the sign's position (assets.json also lists the mailbox)
+16047.5,R,tree (before the lean rule),not a fixed object,guy wire to a pole anchor; removed by the lean rule
+15794.7,L,tree (before the lean rule),not a fixed object,guy wire to a pole anchor; removed by the lean rule

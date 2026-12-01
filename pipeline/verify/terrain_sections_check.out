@@ -1,0 +1,57 @@
+1. POINT-TILE SEAMS (per-point tie)
+   before (one tie per tile): |step| at 91 joins median 0.008 ft, p90 0.058, max 0.118 (excluding 47+50); step vs the change of the tile tie r = 0.95
+   after  (tie per point):    |step| median 0.003 ft, p90 0.008, max 0.021 (excluding 47+50, a gravel-to-asphalt change: -0.087 after)
+   tie carried by each point vs its own station: tiles step at most 0.009 ft (whole centi-ft rounding)
+   .bin header origin height - index origin height: max 0.0000 ft
+   point-tile ground within 1.5 ft of the centre line - profile crown: n 230, median +0.00, IQR -0.01 to +0.01 ft
+   contours: 11584 lines after, 11584 before; identical geometry and levels: True
+
+2. USGS 3DEP TERRAIN BEYOND THE LIDAR
+   raster (exportImage, 1 m) - getSamples at 60 random corridor points: n 60, median +0.026, IQR -0.030 to +0.066 ft
+   terrain.json: 915 lines, 0.83 MB, levels 940-1005 ft, whole feet True, source {'usgs-3dep-1m'}
+   USGS 3DEP DEM minus LiDAR ground at the edge of the LiDAR, median ft (left side, 57-60 ft from the drive): 0.1; 4540 points every 5 ft; IQR +0.00 to +0.19 ft, 90% within 0.26 ft
+   USGS 3DEP DEM minus LiDAR ground at the edge of the LiDAR, median ft (right side, 57-60 ft from the drive): 0.01; 4485 points every 5 ft; IQR -0.07 to +0.08 ft, 90% within 0.19 ft
+   LiDAR contour end at the +-60-ft boundary to the nearest USGS 3DEP contour of the same level, median ft (contour join at the edge of the LiDAR): 9.4; 1653 LiDAR contour ends; 27% within 5 ft, 71% within 20 ft, 0% with no 3DEP line of that level near the boundary (flat ground: a 1-ft level can wander far)
+
+3. DRAINAGE ALONG THE DITCHES
+   97 ditch reaches: {'down-station': 34, 'up-station': 42, 'flat': 21}
+   flow direction vs the 3DEP DEM along the same ditch line (reaches where both grades are 0.1% or more): 73 of 73 agree (100% by length); 3 reaches flat in the DEM
+   11 low points; the DEM ditch line's lowest point is within 25 ft at 7, within 100 ft at 10
+         5995 L: 3.37 ft below the lower rim; DEM low 50 ft away; DEM path leaves the corridor; crosses the road (a cross culvert is likely); passes a closed hollow 2.3 ft deep in the DEM (ponding, or a pipe the DEM does not show)
+        11020 L: 0.33 ft below the lower rim; DEM low 25 ft away; DEM path leaves the corridor; passes a closed hollow 1.8 ft deep in the DEM (ponding, or a pipe the DEM does not show)
+        13170 L: 2.45 ft below the lower rim; DEM low 25 ft away; DEM path leaves the corridor
+        13870 L: 6.46 ft below the lower rim; DEM low 25 ft away; DEM path leaves the corridor
+        18570 L: 0.59 ft below the lower rim; DEM low 0 ft away; DEM path leaves the corridor; passes a closed hollow 0.9 ft deep in the DEM (ponding, or a pipe the DEM does not show)
+        17695 R: 1.32 ft below the lower rim; DEM low 25 ft away; DEM path leaves the corridor; passes a closed hollow 0.9 ft deep in the DEM (ponding, or a pipe the DEM does not show)
+        17895 R: 0.80 ft below the lower rim; DEM low 125 ft away; DEM path leaves the corridor
+        19170 R: 1.03 ft below the lower rim; DEM low 75 ft away; DEM path leaves the corridor; passes a closed hollow 0.6 ft deep in the DEM (ponding, or a pipe the DEM does not show)
+        19470 R: 0.92 ft below the lower rim; DEM low 25 ft away; DEM path leaves the corridor; passes a closed hollow 0.5 ft deep in the DEM (ponding, or a pipe the DEM does not show)
+        22444 R: 2.18 ft below the lower rim; DEM low 100 ft away; DEM path leaves the corridor; crosses the road (a cross culvert is likely); passes a closed hollow 1.5 ft deep in the DEM (ponding, or a pipe the DEM does not show)
+        22669 R: 2.51 ft below the lower rim; DEM low 25 ft away; DEM path leaves the corridor; crosses the road (a cross culvert is likely); passes a closed hollow 2.0 ft deep in the DEM (ponding, or a pipe the DEM does not show)
+
+4. PAVEMENT EDGE = PAINT + 0.45 FT (before: paint + the photos' asphalt width, local median)
+   before: 721 paved sections; step median +0.10 in (IQR -0.40 to +0.60), at or over 2 in: 35; edge fall median 22%, steeper than 1V:4H at 23%; foreslopes 1095: steeper than 1:3 0, steeper than 1:4 54; edge-to-edge width median 21.54 ft
+   after : 721 paved sections; step median -0.10 in (IQR -0.50 to +0.30), at or over 2 in: 7; edge fall median 20%, steeper than 1V:4H at 14%; foreslopes 1098: steeper than 1:3 0, steeper than 1:4 48; edge-to-edge width median 20.87 ft
+   edges at 2 in or more after: 6970 L +5.1 in (no paint: junction); 10395 L +2.8 in; 12269 R +2.9 in (no paint: junction); 18170 L +2.0 in; 21494 L +2.1 in; 22494 R +2.7 in; 22669 L +2.7 in
+   step uncertainty (edge moved 0.17 ft either way): median 0.4 in, 90% under 1.4 in
+   89+20 to 90+20 (photo-mask edge pulls in to 6-7 ft): left edge -10.18 to -10.14 ft, steps +0.1 to +0.7 in
+   212+19 to 213+19 (photo-mask edge pulls in to 6-7 ft): left edge -10.30 to -10.28 ft, steps -0.8 to +0.1 in
+
+5. BACKSLOPE AGAINST USGS 3DEP (the 3DEP check sections of roadside_check.py)
+   56 sides; backslope found by both 34, LiDAR only 4, DEM only 0
+   height LiDAR - DEM: n 34, median +0.13, IQR -0.07 to +0.34 ft; r = 0.51; within 0.5 ft 79%
+   steepness LiDAR median 1V:8.4H, DEM 1V:16.1H; same class (<1:3, 1:3-1:4, 1:4-1:6, flatter) at 68%; LiDAR steeper by 7.8H (median)
+   recoverable width where it ends at a ditch or a steep foreslope (40 sides): LiDAR - DEM n 40, median -1.7, IQR -5.0 to +2.3 ft
+
+6. CLEAR ZONE (RDG 2011 Table 3-1, 55 mph, under 750 vpd)
+   slope_class: foreslope 1V:6H or flatter 612, foreslope 1V:5H to 1V:4H 438, flat: no foreslope or ditch 0.3 ft deep 342, foreslope 1V:3H (steeper than 1V:4H): not recoverable 48, backslope 1V:6H or flatter (cut) 2
+   status: short 776, meets 521, within-range 97, non-recoverable-slope 48
+   limit: ditch 990, end of the LiDAR 246, fixed object 100, slope steeper than 1V:4H 58, foreslope steeper than 1V:4H 48
+   recoverable width from the traveled way: median 11.8 ft (10-90% 7.6 to 49.3)
+
+7. FIXED OBJECTS INSIDE THE CLEAR ZONE
+   sign 36, utility pole 29, tree 24, mailbox 13, pole-like column (not in assets) 1; inside the low end: 46 of 103
+   photo check, sign: confirmed 3, other fixed object 2
+   photo check, tree: tree 9, not a fixed object 6, unclear 2, other fixed object 1
+   photo check, tree (before the lean rule): not a fixed object 2
+   photo check, utility pole: confirmed 5

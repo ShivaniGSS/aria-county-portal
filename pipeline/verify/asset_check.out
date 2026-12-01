@@ -1,0 +1,228 @@
+assets 309 | not rejected 265 | with a LiDAR source 265
+
+1. station/offset vs own coordinates: |dst| max 0.05 ft, |doff| max 0.00 ft
+
+2. offset vs the LiDAR run's offset from the drive path
+   coordinates vs run x/y: max 0.02 ft
+   offset difference (portal - run): median 0.95 ft, 95th pct |d| 13.25, max |d| 33.70
+   side disagreements: 0
+                   id          cls     review      st    off  run_signed   doff
+beaverton-rd-v7-00247         sign  confirmed    35.3 -13.35      -18.40   5.05
+beaverton-rd-v7-00003     driveway  confirmed   631.8 -34.66      -43.29   8.63
+beaverton-rd-v7-00249        other  corrected   736.5  29.89       36.06  -6.17
+beaverton-rd-v7-00252        other  corrected  3000.9  23.69       30.99  -7.30
+beaverton-rd-v7-00253        other  corrected  4345.1  21.29       25.87  -4.58
+beaverton-rd-v7-00254         sign  confirmed  4739.6  15.55       24.70  -9.15
+beaverton-rd-v7-00095 utility_pole  confirmed  4746.8  19.19       27.39  -8.20
+beaverton-rd-v7-00004     driveway unreviewed  4789.0 -20.26      -30.42  10.16
+beaverton-rd-v7-00258         sign  confirmed  4814.1 -20.01      -23.44   3.43
+beaverton-rd-v7-00259         sign  corrected  4814.2 -19.98      -23.40   3.42
+beaverton-rd-v7-00096 utility_pole  confirmed  4826.2 -30.35      -34.79   4.44
+beaverton-rd-v7-00005     driveway unreviewed  4863.9 -18.57      -23.61   5.04
+beaverton-rd-v7-00097 utility_pole  confirmed  4897.5  22.30       31.22  -8.92
+beaverton-rd-v7-00098 utility_pole  confirmed  4898.6  26.20       32.75  -6.55
+beaverton-rd-v7-00006      turnout unreviewed  4911.3 -11.79      -20.52   8.73
+beaverton-rd-v7-00264        other  corrected  5006.2  25.76       32.57  -6.81
+beaverton-rd-v7-00100 utility_pole  confirmed  5185.4  25.24       21.77   3.47
+beaverton-rd-v7-00101 utility_pole  confirmed  5360.7  25.67       22.24   3.43
+beaverton-rd-v7-00269         sign  confirmed  5521.6 -22.88      -27.06   4.18
+beaverton-rd-v7-00102 utility_pole  confirmed  5548.3  25.55       30.71  -5.16
+beaverton-rd-v7-00104 utility_pole  confirmed  5920.9  26.92       36.86  -9.94
+beaverton-rd-v7-00271         sign  confirmed  6197.8  22.80       27.07  -4.27
+beaverton-rd-v7-00272         sign  corrected  6197.8  22.85       27.09  -4.24
+beaverton-rd-v7-00008      turnout  confirmed  6254.3  12.39       18.40  -6.01
+beaverton-rd-v7-00078      mailbox  confirmed  6267.5  16.71       12.74   3.97
+beaverton-rd-v7-00273      mailbox  corrected  6267.6  16.41       12.43   3.98
+beaverton-rd-v7-00077      mailbox  confirmed  6270.5  17.08       12.64   4.44
+beaverton-rd-v7-00007     driveway  confirmed  6271.6 -21.13      -25.59   4.46
+beaverton-rd-v7-00275         sign  corrected  6283.3 -24.95      -31.93   6.98
+beaverton-rd-v7-00009      turnout  confirmed  6288.4  12.41       19.22  -6.81
+beaverton-rd-v7-00108 utility_pole  confirmed  6293.2  25.43       30.57  -5.14
+beaverton-rd-v7-00277         sign unreviewed  6301.9  20.51       28.41  -7.90
+beaverton-rd-v7-00110 utility_pole  confirmed  6624.4  24.89       34.58  -9.69
+beaverton-rd-v7-00281        other  corrected  6952.6  25.09       31.31  -6.22
+beaverton-rd-v7-00283        other  corrected  6953.1  25.10       31.02  -5.92
+beaverton-rd-v7-00278        other  corrected  6954.6 -36.29      -41.39   5.10
+beaverton-rd-v7-00282        other  corrected  6959.5 -36.37      -39.57   3.20
+beaverton-rd-v7-00279         sign  confirmed  6991.4  23.63       29.48  -5.85
+beaverton-rd-v7-00112 utility_pole  confirmed  6992.7  24.26       30.79  -6.53
+beaverton-rd-v7-00280         sign  confirmed  7002.1  24.92       34.09  -9.17
+beaverton-rd-v7-00079        other  corrected  7208.5  25.92       32.30  -6.38
+beaverton-rd-v7-00285         sign unreviewed  7209.0  26.58       33.12  -6.54
+beaverton-rd-v7-00114 utility_pole  confirmed  7308.3  24.54       27.87  -3.33
+beaverton-rd-v7-00115 utility_pole  confirmed  7493.9  25.28       30.99  -5.71
+beaverton-rd-v7-00286         sign  corrected  7751.8 -23.02      -33.44  10.42
+beaverton-rd-v7-00117 utility_pole  confirmed  7865.8  24.00       33.57  -9.57
+beaverton-rd-v7-00014      turnout  confirmed  8261.6 -10.82      -44.52  33.70
+beaverton-rd-v7-00013     driveway unreviewed  8263.2  10.67       42.09 -31.42
+beaverton-rd-v7-00287         sign  confirmed  8263.3  31.02       50.39 -19.37
+beaverton-rd-v7-00288         sign unreviewed  8267.8  38.63       52.04 -13.41
+beaverton-rd-v7-00080      mailbox  confirmed  8294.7 -16.07      -20.16   4.09
+beaverton-rd-v7-00017      turnout unreviewed  8319.6 -12.18      -20.61   8.43
+beaverton-rd-v7-00120 utility_pole unreviewed  8383.9  52.51       57.28  -4.77
+beaverton-rd-v7-00123 utility_pole  confirmed  8762.4  26.18       35.63  -9.45
+beaverton-rd-v7-00125 utility_pole  confirmed  9135.4  27.04       33.83  -6.79
+beaverton-rd-v7-00020      turnout unreviewed  9472.0 -11.17      -23.55  12.38
+beaverton-rd-v7-00021      turnout unreviewed  9630.4  12.55       26.35 -13.80
+beaverton-rd-v7-00128 utility_pole  confirmed  9676.8  26.33       34.07  -7.74
+beaverton-rd-v7-00293         sign unreviewed 10664.7  26.84       30.41  -3.57
+beaverton-rd-v7-00023     driveway  confirmed 10929.0  17.03       26.58  -9.55
+beaverton-rd-v7-00149 utility_pole  confirmed 10968.5  25.15       31.46  -6.31
+beaverton-rd-v7-00294         sign  corrected 11235.8 -22.77      -28.46   5.69
+beaverton-rd-v7-00151 utility_pole  confirmed 11524.2  24.32       30.34  -6.02
+beaverton-rd-v7-00296         sign  corrected 11575.9  20.74       29.35  -8.61
+beaverton-rd-v7-00295         sign  confirmed 11576.0  20.52       29.16  -8.64
+beaverton-rd-v7-00152 utility_pole  confirmed 11707.8  25.40       21.79   3.61
+beaverton-rd-v7-00153 utility_pole  confirmed 11891.7  24.83       32.67  -7.84
+beaverton-rd-v7-00302        other  corrected 12263.7  31.03       35.22  -4.19
+beaverton-rd-v7-00158 utility_pole  confirmed 12319.9 -29.66      -37.21   7.55
+beaverton-rd-v7-00300         sign  confirmed 12334.8  30.04       33.76  -3.72
+beaverton-rd-v7-00299         sign  confirmed 12335.3  26.26       30.36  -4.10
+beaverton-rd-v7-00303         sign unreviewed 12370.9  15.43       23.01  -7.58
+beaverton-rd-v7-00159 utility_pole  confirmed 12485.3 -27.26      -37.55  10.29
+beaverton-rd-v7-00160 utility_pole  confirmed 12662.1 -26.20      -31.00   4.80
+beaverton-rd-v7-00161 utility_pole  confirmed 12847.3 -26.08      -29.32   3.24
+beaverton-rd-v7-00304         sign  corrected 12916.6  22.81       31.34  -8.53
+beaverton-rd-v7-00162 utility_pole  confirmed 13034.9 -25.80      -34.96   9.16
+beaverton-rd-v7-00163 utility_pole  confirmed 13219.5 -26.49      -29.70   3.21
+beaverton-rd-v7-00306         sign  confirmed 13264.3 -24.92      -29.08   4.16
+beaverton-rd-v7-00307         sign  corrected 13264.6 -24.52      -28.63   4.11
+beaverton-rd-v7-00164 utility_pole  confirmed 13406.8 -26.77      -39.61  12.84
+beaverton-rd-v7-00165 utility_pole  confirmed 13611.1 -35.40      -41.95   6.55
+beaverton-rd-v7-00027      turnout unreviewed 13635.2  11.80       15.76  -3.96
+beaverton-rd-v7-00026     driveway unreviewed 13641.4  -9.76      -13.70   3.94
+beaverton-rd-v7-00028     driveway  confirmed 13659.5 -23.77      -28.62   4.85
+beaverton-rd-v7-00029      turnout unreviewed 13666.7  11.96       21.11  -9.15
+beaverton-rd-v7-00168 utility_pole unreviewed 13772.5 -31.97      -39.58   7.61
+beaverton-rd-v7-00169 utility_pole  confirmed 13957.7 -27.49      -33.65   6.16
+beaverton-rd-v7-00030      turnout unreviewed 13960.2 -10.69      -18.00   7.31
+beaverton-rd-v7-00031      turnout unreviewed 13988.6 -11.64      -22.30  10.66
+beaverton-rd-v7-00170 utility_pole  confirmed 14138.0 -26.20      -30.08   3.88
+beaverton-rd-v7-00172 utility_pole  confirmed 14506.2 -24.49      -28.43   3.94
+beaverton-rd-v7-00174 utility_pole  confirmed 14861.1 -24.22      -28.59   4.37
+beaverton-rd-v7-00175 utility_pole  confirmed 15046.5 -24.07      -28.61   4.54
+beaverton-rd-v7-00176 utility_pole  confirmed 15231.7 -24.31      -31.56   7.25
+beaverton-rd-v7-00312         sign  confirmed 15273.0  21.36       30.57  -9.21
+beaverton-rd-v7-00314         sign  corrected 15273.1  21.20       30.52  -9.32
+beaverton-rd-v7-00313         sign  confirmed 15284.4 -21.77      -30.98   9.21
+beaverton-rd-v7-00177 utility_pole  confirmed 15418.9 -25.09      -30.07   4.98
+beaverton-rd-v7-00317         sign  corrected 15482.4  19.47       22.55  -3.08
+beaverton-rd-v7-00315         sign  confirmed 15482.5  19.33       22.55  -3.22
+beaverton-rd-v7-00033     driveway unreviewed 15495.3 -24.18      -37.72  13.54
+beaverton-rd-v7-00316         sign unreviewed 15536.9 -71.08      -77.82   6.74
+beaverton-rd-v7-00178 utility_pole  confirmed 15602.2 -24.19      -38.53  14.34
+beaverton-rd-v7-00035     driveway  confirmed 15670.7 -25.70      -32.60   6.90
+beaverton-rd-v7-00318         sign unreviewed 15684.0 -72.97      -78.01   5.04
+beaverton-rd-v7-00083      mailbox  confirmed 15738.7  25.54       20.73   4.81
+beaverton-rd-v7-00319      mailbox  corrected 15738.7  25.19       20.40   4.79
+beaverton-rd-v7-00036     driveway  confirmed 15742.9  25.26       21.57   3.69
+beaverton-rd-v7-00179 utility_pole  confirmed 15784.4 -24.01      -29.47   5.46
+beaverton-rd-v7-00038      turnout unreviewed 15802.6  10.96       14.45  -3.49
+beaverton-rd-v7-00037     driveway  confirmed 15844.5 -23.58      -28.39   4.81
+beaverton-rd-v7-00180 utility_pole  confirmed 15925.0  24.16       33.10  -8.94
+beaverton-rd-v7-00040      turnout unreviewed 15947.9 -13.28      -17.55   4.27
+beaverton-rd-v7-00042      turnout unreviewed 15985.3 -13.31      -26.17  12.86
+beaverton-rd-v7-00182 utility_pole  confirmed 16061.2  26.12       22.40   3.72
+beaverton-rd-v7-00044     driveway  confirmed 16130.8 -13.53      -25.71  12.18
+beaverton-rd-v7-00045     driveway  confirmed 16146.5  27.63       23.46   4.17
+beaverton-rd-v7-00321         sign  confirmed 16202.0  28.29       23.89   4.40
+beaverton-rd-v7-00183 utility_pole  confirmed 16207.7  28.44       24.39   4.05
+beaverton-rd-v7-00184 utility_pole  confirmed 16215.4 -88.57      -93.79   5.22
+beaverton-rd-v7-00084      mailbox  confirmed 16251.0 103.48       99.65   3.83
+beaverton-rd-v7-00085      mailbox  confirmed 16255.4 -74.05      -78.14   4.09
+beaverton-rd-v7-00322         sign unreviewed 16255.5 -73.99      -78.09   4.10
+beaverton-rd-v7-00324         sign  confirmed 16256.3  33.92       29.89   4.03
+beaverton-rd-v7-00187 utility_pole  confirmed 16267.7 -38.31      -43.54   5.23
+beaverton-rd-v7-00186 utility_pole  confirmed 16279.3 -46.42      -54.84   8.42
+beaverton-rd-v7-00323         sign unreviewed 16280.8  26.37       32.03  -5.66
+beaverton-rd-v7-00190 utility_pole unreviewed 16390.7 -23.08      -36.42  13.34
+beaverton-rd-v7-00051      turnout unreviewed 16603.7 -11.10      -25.17  14.07
+beaverton-rd-v7-00330         sign  corrected 17151.5 -23.31      -36.86  13.55
+beaverton-rd-v7-00329         sign  corrected 17151.6 -23.26      -36.80  13.54
+beaverton-rd-v7-00203 utility_pole  confirmed 17219.9 -26.77      -32.63   5.86
+beaverton-rd-v7-00204 utility_pole  confirmed 17402.8 -27.41      -34.39   6.98
+beaverton-rd-v7-00205 utility_pole  confirmed 17583.8 -28.08      -40.60  12.52
+beaverton-rd-v7-00206 utility_pole  confirmed 17766.9 -28.07      -32.41   4.34
+beaverton-rd-v7-00208 utility_pole  confirmed 17946.9 -28.72      -33.42   4.70
+beaverton-rd-v7-00209 utility_pole  confirmed 18127.0 -28.86      -35.43   6.57
+beaverton-rd-v7-00212 utility_pole  confirmed 18494.8 -28.58      -37.25   8.67
+beaverton-rd-v7-00216 utility_pole  confirmed 19040.6 -26.57      -35.27   8.70
+beaverton-rd-v7-00055     driveway  confirmed 19370.6 -25.52      -31.48   5.96
+beaverton-rd-v7-00218 utility_pole  confirmed 19405.6 -26.54      -32.36   5.82
+beaverton-rd-v7-00057      turnout unreviewed 19406.7  12.13       21.88  -9.75
+beaverton-rd-v7-00219 utility_pole  confirmed 19518.1 -24.85      -33.53   8.68
+beaverton-rd-v7-00062     driveway  confirmed 19684.2 -29.03      -39.40  10.37
+beaverton-rd-v7-00063      turnout unreviewed 19739.4  16.32       31.49 -15.17
+beaverton-rd-v7-00088      mailbox  confirmed 19746.3  16.05       25.63  -9.58
+beaverton-rd-v7-00335         sign unreviewed 19746.6  15.78       25.20  -9.42
+beaverton-rd-v7-00222 utility_pole  confirmed 19784.9 -24.08      -30.43   6.35
+beaverton-rd-v7-00225 utility_pole unreviewed 19836.7  30.49       34.73  -4.24
+beaverton-rd-v7-00064      turnout unreviewed 19864.4  11.03       14.99  -3.96
+beaverton-rd-v7-00089      mailbox unreviewed 19892.5  15.96       24.64  -8.68
+beaverton-rd-v7-00337         sign  corrected 19898.1  16.10       29.06 -12.96
+beaverton-rd-v7-00090      mailbox  confirmed 19898.4  16.58       29.61 -13.03
+beaverton-rd-v7-00065     driveway  confirmed 19915.8  23.97       27.35  -3.38
+beaverton-rd-v7-00229 utility_pole  confirmed 20104.9 -28.02      -31.95   3.93
+beaverton-rd-v7-00067      turnout unreviewed 20215.0  12.08       20.48  -8.40
+beaverton-rd-v7-00068     driveway unreviewed 20387.2 -16.97      -31.63  14.66
+beaverton-rd-v7-00233 utility_pole  confirmed 20938.2 -28.10      -34.80   6.70
+beaverton-rd-v7-00234 utility_pole  confirmed 21042.1 -28.34      -37.12   8.78
+beaverton-rd-v7-00236 utility_pole  confirmed 21409.9 -28.04      -38.04  10.00
+beaverton-rd-v7-00238 utility_pole  confirmed 21783.7 -29.38      -35.60   6.22
+beaverton-rd-v7-00239 utility_pole  confirmed 21961.2 -28.90      -34.74   5.84
+beaverton-rd-v7-00240 utility_pole  confirmed 22154.1 -27.88      -31.01   3.13
+beaverton-rd-v7-00241 utility_pole  confirmed 22339.5 -27.74      -35.68   7.94
+beaverton-rd-v7-00242 utility_pole  confirmed 22524.8 -27.86      -32.65   4.79
+beaverton-rd-v7-00243 utility_pole  confirmed 22709.0 -26.14      -39.35  13.21
+beaverton-rd-v7-00346        other  corrected 22778.0  29.32       37.05  -7.73
+beaverton-rd-v7-00347         sign  confirmed 22869.6 -27.48      -33.14   5.66
+
+3. LiDAR position projected into the photo it was detected in (horizontal only; within 1/4 box width)
+   driveway      assets  27  views   92  in box  70.7%  assets with every view in box  44.4%
+   mailbox       assets  15  views   29  in box 100.0%  assets with every view in box 100.0%
+   other         assets  23  views   29  in box  93.1%  assets with every view in box  91.3%
+   sign          assets  63  views  140  in box  97.1%  assets with every view in box  93.7%
+   turnout       assets  21  views   37  in box  89.2%  assets with every view in box  90.5%
+   utility_pole  assets 106  views  368  in box  99.2%  assets with every view in box  98.1%
+   overall views in box 94.2%
+   assets with a view outside its box: 25
+                   id          cls     review      st    off  n_views  in_box  du_boxes  cam_dist
+beaverton-rd-v7-00007     driveway  confirmed  6271.6 -21.13        6       3    623.13     25.59
+beaverton-rd-v7-00058     driveway  confirmed 19548.1 -29.55        7       3     77.72     30.50
+beaverton-rd-v7-00070     driveway  confirmed 20686.0 -25.17        5       3     15.78     26.79
+beaverton-rd-v7-00035     driveway  confirmed 15670.7 -25.70        5       3      6.18     32.60
+beaverton-rd-v7-00028     driveway  confirmed 13659.5 -23.77        3       2      2.26     28.61
+beaverton-rd-v7-00036     driveway  confirmed 15742.9  25.26        6       3      2.05     21.56
+beaverton-rd-v7-00044     driveway  confirmed 16130.8 -13.53        4       3      1.71     25.72
+beaverton-rd-v7-00311         sign  confirmed 14210.3  23.05        3       2      1.60     29.99
+beaverton-rd-v7-00065     driveway  confirmed 19915.8  23.97        5       4      1.51     27.35
+beaverton-rd-v7-00098 utility_pole  confirmed  4898.6  26.20        4       2      1.43     32.76
+beaverton-rd-v7-00037     driveway  confirmed 15844.5 -23.58        5       3      1.38     28.37
+beaverton-rd-v7-00039     driveway  confirmed 15967.7  29.76        5       3      1.37     30.53
+beaverton-rd-v7-00055     driveway  confirmed 19370.6 -25.52        5       3      0.85     31.47
+beaverton-rd-v7-00062     driveway  confirmed 19684.2 -29.03        4       3      0.78     39.40
+beaverton-rd-v7-00264        other  corrected  5006.2  25.76        2       1      0.76     32.56
+beaverton-rd-v7-00021      turnout unreviewed  9630.4  12.55        3       2      0.63     26.35
+beaverton-rd-v7-00004     driveway unreviewed  4789.0 -20.26        4       3      0.57     30.40
+beaverton-rd-v7-00286         sign  corrected  7751.8 -23.02        3       2      0.56     33.44
+beaverton-rd-v7-00043     driveway  confirmed 16020.8  26.23        3       2      0.55     27.33
+beaverton-rd-v7-00033     driveway unreviewed 15495.3 -24.18        4       3      0.40     37.72
+beaverton-rd-v7-00309         sign unreviewed 13659.7  15.23        3       2      0.40     43.87
+beaverton-rd-v7-00063      turnout unreviewed 19739.4  16.32        8       5      0.38     31.50
+beaverton-rd-v7-00158 utility_pole  confirmed 12319.9 -29.66        5       4      0.30     37.20
+beaverton-rd-v7-00340         sign  corrected 22792.6  20.67        3       2      0.28     21.11
+beaverton-rd-v7-00249        other  corrected   736.5  29.89        2       1      0.26     36.07
+
+   camera-to-asset distance (nearest view), ft: median 33, 95th pct 82, max 126
+
+4. offsets by class (not rejected): |offset| ft
+              count   min   25%   50%   75%    max
+cls                                               
+driveway       27.0   9.8  19.4  25.2  27.8   43.6
+mailbox        18.0  15.3  16.1  16.9  25.5  103.5
+other          23.0  21.3  25.2  26.6  30.5   89.9
+sign           63.0  13.4  21.0  23.4  26.9   77.1
+turnout        21.0  10.7  11.1  12.0  12.4   16.3
+utility_pole  113.0  19.2  25.3  26.8  28.7  110.5
+
+   positions claimed (+-0.1 ft): 0 of 265

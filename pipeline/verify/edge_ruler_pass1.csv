@@ -1,0 +1,834 @@
+station,chain,side,stratum,paint_width_in,view1,code1,s_in1,s_out1,edge1,visible1,note1,stripe_in1,read1_ft,read1_metric_ft,view2,code2,s_in2,s_out2,edge2,visible2,note2,stripe_in2,read2_ft,read2_metric_ft,n_reads,visible,ft,ft_metric
+4820.1,4800.0,L,disagree,3.6,"<bound method Series.view of code                                         A00
+s_in                                       -0.25
+s_out                                       0.18
+edge                                         NaN
+visible                                       no
+note       grey continues past +2.3; no boundary
+sel                                            2
+view                              Blue_T4_1327/2
+Name: 0, dtype: object>",A00,-0.25,0.18,,False,grey continues past +2.3; no boundary,,,,"<bound method Series.view of code                         B43
+s_in                        0.41
+s_out                       0.84
+edge                         NaN
+visible                       no
+note       uniform beyond stripe
+sel                            2
+view              Blue_T4_1328/1
+Name: 92, dtype: object>",B43,0.41,0.84,,False,uniform beyond stripe,,,,0,edge not visible,,
+4920.0,4900.0,L,disagree,3.6,"<bound method Series.view of code                                                     A27
+s_in                                                   -0.23
+s_out                                                   0.15
+edge                                                     NaN
+visible                                                   no
+note       lane-coloured surface continues; dark joint/cr...
+sel                                                       10
+view                                          Blue_T4_1329/2
+Name: 27, dtype: object>",A27,-0.23,0.15,,False,lane-coloured surface continues; dark joint/crack at +1.32 then same surface,,,,"<bound method Series.view of code                      B25
+s_in                    -0.48
+s_out                   -0.06
+edge                     0.18
+visible                   yes
+note       warmth rise ~+0.18
+sel                        10
+view           Blue_T4_1328/3
+Name: 74, dtype: object>",B25,-0.48,-0.06,0.18,True,warmth rise ~+0.18,5.04,0.321,0.45,1,yes,0.321,0.45
+5045.1,5025.0,R,disagree,3.7,"<bound method Series.view of code                                                   A24
+s_in                                                  0.03
+s_out                                                 0.43
+edge                                                  0.62
+visible                                                yes
+note       blurry; lighter band to ~+0.62 then brown-beige
+sel                                                     21
+view                                        Blue_T4_1332/1
+Name: 24, dtype: object>",A24,0.03,0.43,0.62,True,blurry; lighter band to ~+0.62 then brown-beige,4.8,0.301,0.39,"<bound method Series.view of code                                                     B23
+s_in                                                   -0.21
+s_out                                                   0.12
+edge                                                     NaN
+visible                                                   no
+note       uniform beige to 1.7; cannot tell asphalt from...
+sel                                                       21
+view                                          Blue_T4_1330/3
+Name: 72, dtype: object>",B23,-0.21,0.12,,False,uniform beige to 1.7; cannot tell asphalt from soil,,,,1,yes,0.301,0.39
+6220.0,6200.0,L,near2in,3.6,"<bound method Series.view of code                               A10
+s_in                             -0.33
+s_out                             0.05
+edge                              0.22
+visible                            yes
+note       narrow grey band then brown
+sel                                114
+view                    Blue_T4_1353/2
+Name: 10, dtype: object>",A10,-0.33,0.05,0.22,True,narrow grey band then brown,4.56,0.284,0.36,"<bound method Series.view of code                       B15
+s_in                       NaN
+s_out                      NaN
+edge                       NaN
+visible                     no
+note       stripe not resolved
+sel                        114
+view            Blue_T4_1354/1
+Name: 64, dtype: object>",B15,,,,False,stripe not resolved,,,,1,yes,0.284,0.36
+6895.0,6875.0,R,near2in,3.7,"<bound method Series.view of code                                        A26
+s_in                                        0.0
+s_out                                      0.42
+edge                                       0.65
+visible                                     yes
+note       blurry; beige to ~+0.65 then browner
+sel                                         169
+view                             Blue_T4_1366/1
+Name: 26, dtype: object>",A26,0.0,0.42,0.65,True,blurry; beige to ~+0.65 then browner,5.04,0.323,0.44,"<bound method Series.view of code                                B14
+s_in                              -0.27
+s_out                              0.08
+edge                               0.45
+visible                             yes
+note       lighter to ~+0.45 then brown
+sel                                 169
+view                     Blue_T4_1365/3
+Name: 63, dtype: object>",B14,-0.27,0.08,0.45,True,lighter to ~+0.45 then brown,4.2,0.48,0.545,2,yes,0.401,0.493
+7195.0,7175.0,R,near2in,3.7,"<bound method Series.view of code                                       A06
+s_in                                     -0.28
+s_out                                     0.03
+edge                                      0.42
+visible                                    yes
+note       crisp; sharp grey-to-brown boundary
+sel                                        193
+view                            Blue_T4_1371/0
+Name: 6, dtype: object>",A06,-0.28,0.03,0.42,True,crisp; sharp grey-to-brown boundary,3.72,0.542,0.545,"<bound method Series.view of code                                   B40
+s_in                                  0.18
+s_out                                 0.63
+edge                                  0.75
+visible                                yes
+note       low confidence; light to ~+0.75
+sel                                    193
+view                        Blue_T4_1372/1
+Name: 89, dtype: object>",B40,0.18,0.63,0.75,True,low confidence; light to ~+0.75,5.4,0.236,0.345,2,yes,0.389,0.445
+7295.0,7275.0,R,agree,3.7,"<bound method Series.view of code                                        A41
+s_in                                      -0.08
+s_out                                      0.24
+edge                                       0.62
+visible                                     yes
+note       light grey band to ~+0.62 then brown
+sel                                         201
+view                             Blue_T4_1373/0
+Name: 41, dtype: object>",A41,-0.08,0.24,0.62,True,light grey band to ~+0.62 then brown,3.84,0.52,0.54,"<bound method Series.view of code                                B03
+s_in                              -0.39
+s_out                             -0.06
+edge                               0.35
+visible                             yes
+note       greyish to ~+0.35 then brown
+sel                                 201
+view                     Blue_T4_1372/3
+Name: 52, dtype: object>",B03,-0.39,-0.06,0.35,True,greyish to ~+0.35 then brown,3.96,0.537,0.575,2,yes,0.528,0.557
+7569.9,7550.0,L,agree,3.6,"<bound method Series.view of code                                                     A37
+s_in                                                   -0.28
+s_out                                                   0.07
+edge                                                    0.12
+visible                                                  yes
+note       brown speckled soil starts at stripe; rut/turf...
+sel                                                      222
+view                                          Blue_T4_1378/2
+Name: 37, dtype: object>",A37,-0.28,0.07,0.12,True,brown speckled soil starts at stripe; rut/turf 1.6,4.2,0.193,0.225,"<bound method Series.view of code                             B35
+s_in                            0.25
+s_out                           0.73
+edge                            0.86
+visible                          yes
+note       reddish-brown from ~+0.86
+sel                              222
+view                  Blue_T4_1379/1
+Name: 84, dtype: object>",B35,0.25,0.73,0.86,True,reddish-brown from ~+0.86,5.76,0.231,0.37,2,yes,0.212,0.297
+7819.9,7800.0,R,agree,3.7,"<bound method Series.view of code                                             A42
+s_in                                             0.0
+s_out                                           0.36
+edge                                            0.72
+visible                                          yes
+note       light beige to ~+0.72 then brown textured
+sel                                              243
+view                                  Blue_T4_1383/1
+Name: 42, dtype: object>",A42,0.0,0.36,0.72,True,light beige to ~+0.72 then brown textured,4.32,0.462,0.54,"<bound method Series.view of code                                    B08
+s_in                                  -0.26
+s_out                                   0.1
+edge                                    0.4
+visible                                 yes
+note       low confidence; lighter to ~+0.4
+sel                                     243
+view                         Blue_T4_1382/3
+Name: 57, dtype: object>",B08,-0.26,0.1,0.4,True,low confidence; lighter to ~+0.4,4.32,0.411,0.48,2,yes,0.436,0.51
+7919.9,7900.0,R,disagree,3.7,"<bound method Series.view of code                        A46
+s_in                      -0.06
+s_out                      0.27
+edge                       0.74
+visible                     yes
+note       light band to ~+0.74
+sel                         251
+view             Blue_T4_1385/1
+Name: 46, dtype: object>",A46,-0.06,0.27,0.74,True,light band to ~+0.74,3.96,0.593,0.635,"<bound method Series.view of code                          B06
+s_in                        -0.28
+s_out                        0.02
+edge                          NaN
+visible                        no
+note       smeared; several bands
+sel                           251
+view               Blue_T4_1384/3
+Name: 55, dtype: object>",B06,-0.28,0.02,,False,smeared; several bands,,,,1,yes,0.593,0.635
+8119.9,8100.0,R,near2in,3.7,"<bound method Series.view of code                                             A36
+s_in                                            0.08
+s_out                                           0.48
+edge                                            0.68
+visible                                          yes
+note       blurry; light band to ~+0.68 then browner
+sel                                              267
+view                                  Blue_T4_1389/1
+Name: 36, dtype: object>",A36,0.08,0.48,0.68,True,blurry; light band to ~+0.68 then browner,4.8,0.308,0.4,"<bound method Series.view of code                                        B44
+s_in                                      -0.51
+s_out                                     -0.09
+edge                                        0.4
+visible                                     yes
+note       lighter to ~+0.35 then reddish-brown
+sel                                         267
+view                             Blue_T4_1387/3
+Name: 93, dtype: object>",B44,-0.51,-0.09,0.4,True,lighter to ~+0.35 then reddish-brown,5.04,0.514,0.7,2,yes,0.411,0.55
+8244.9,8225.0,R,disagree,3.7,"<bound method Series.view of code                                 A48
+s_in                               -0.22
+s_out                                0.1
+edge                                 NaN
+visible                               no
+note       smeared; no reliable boundary
+sel                                  277
+view                      Blue_T4_1390/3
+Name: 48, dtype: object>",A48,-0.22,0.1,,False,smeared; no reliable boundary,,,,"<bound method Series.view of code                                   B34
+s_in                                  0.29
+s_out                                 0.72
+edge                                  0.85
+visible                                yes
+note       low confidence; beige to ~+0.85
+sel                                    277
+view                        Blue_T4_1392/1
+Name: 83, dtype: object>",B34,0.29,0.72,0.85,True,low confidence; beige to ~+0.85,5.16,0.247,0.345,1,yes,0.247,0.345
+8469.8,8450.0,R,disagree,3.7,"<bound method Series.view of code                                                     A44
+s_in                                                   -0.35
+s_out                                                  -0.03
+edge                                                     NaN
+visible                                                   no
+note       crisp; speckled asphalt continues to ~+2.3 (pa...
+sel                                                      295
+view                                          Blue_T4_1395/0
+Name: 44, dtype: object>",A44,-0.35,-0.03,,False,crisp; speckled asphalt continues to ~+2.3 (paved apron/driveway?) - beyond window,,,,"<bound method Series.view of code                     B41
+s_in                    0.09
+s_out                   0.45
+edge                    0.62
+visible                  yes
+note       lighter to ~+0.62
+sel                      295
+view          Blue_T4_1396/1
+Name: 90, dtype: object>",B41,0.09,0.45,0.62,True,lighter to ~+0.62,4.32,0.3,0.35,1,yes,0.3,0.35
+8844.8,8825.0,L,agree,3.8,"<bound method Series.view of code                                                     A32
+s_in                                                    -0.2
+s_out                                                   0.15
+edge                                                     0.2
+visible                                                  yes
+note       crisp; tan soil strip with tufts starts at str...
+sel                                                      324
+view                                          Blue_T4_1402/2
+Name: 32, dtype: object>",A32,-0.2,0.15,0.2,True,crisp; tan soil strip with tufts starts at stripe; ditch/turf at 1.4,4.2,0.204,0.225,"<bound method Series.view of code                                                     B36
+s_in                                                    0.36
+s_out                                                   0.89
+edge                                                    0.95
+visible                                                  yes
+note       low confidence; 6.4-in blurry stripe; pinkish-...
+sel                                                      324
+view                                          Blue_T4_1403/1
+Name: 85, dtype: object>",B36,0.36,0.89,0.95,True,low confidence; 6.4-in blurry stripe; pinkish-brown from ~+0.95,6.36,0.194,0.325,2,yes,0.199,0.275
+9594.7,9575.0,R,disagree,3.7,"<bound method Series.view of code                                                     A39
+s_in                                                   -0.14
+s_out                                                   0.19
+edge                                                     0.9
+visible                                                  yes
+note       dark grey asphalt to irregular boundary ~+0.9 ...
+sel                                                      385
+view                                          Blue_T4_1416/0
+Name: 39, dtype: object>",A39,-0.14,0.19,0.9,True,dark grey asphalt to irregular boundary ~+0.9 then olive soil,3.96,0.818,0.875,"<bound method Series.view of code                                                  B00
+s_in                                                -0.38
+s_out                                               -0.03
+edge                                                  NaN
+visible                                                no
+note       smeared; alternating bands; no single boundary
+sel                                                   385
+view                                       Blue_T4_1415/3
+Name: 49, dtype: object>",B00,-0.38,-0.03,,False,smeared; alternating bands; no single boundary,,,,1,yes,0.818,0.875
+10044.6,10025.0,R,near2in,3.7,"<bound method Series.view of code                             A45
+s_in                            0.04
+s_out                           0.46
+edge                             0.8
+visible                          yes
+note       beige to ~+0.8 then brown
+sel                              421
+view                  Blue_T4_1425/1
+Name: 45, dtype: object>",A45,0.04,0.46,0.8,True,beige to ~+0.8 then brown,5.04,0.404,0.55,"<bound method Series.view of code                              B24
+s_in                            -0.35
+s_out                            0.03
+edge                              0.1
+visible                           yes
+note       reddish-brown starts ~+0.1
+sel                               421
+view                   Blue_T4_1423/3
+Name: 73, dtype: object>",B24,-0.35,0.03,0.1,True,reddish-brown starts ~+0.1,4.56,0.211,0.26,2,yes,0.307,0.405
+10394.6,10375.0,L,near2in,3.7,"<bound method Series.view of code                                A47
+s_in                                NaN
+s_out                               NaN
+edge                                NaN
+visible                              no
+note       stripe not resolved; smeared
+sel                                 448
+view                     Blue_T4_1430/3
+Name: 47, dtype: object>",A47,,,,False,stripe not resolved; smeared,,,,"<bound method Series.view of code                      B48
+s_in                      NaN
+s_out                     NaN
+edge                      NaN
+visible                    no
+note       no stripe resolved
+sel                       448
+view           Blue_T4_1432/1
+Name: 97, dtype: object>",B48,,,,False,no stripe resolved,,,,0,edge not visible,,
+11944.4,11925.0,L,near2in,3.6,"<bound method Series.view of code                            A43
+s_in                          -0.48
+s_out                         -0.08
+edge                            0.1
+visible                         yes
+note       blurry; brown from ~+0.1
+sel                             572
+view                 Blue_T4_1459/3
+Name: 43, dtype: object>",A43,-0.48,-0.08,0.1,True,blurry; brown from ~+0.1,4.8,0.285,0.38,"<bound method Series.view of code                                                     B02
+s_in                                                    0.27
+s_out                                                   0.81
+edge                                                     1.0
+visible                                                  yes
+note       very blurry (6.5-in stripe); warmth rise 0.85-...
+sel                                                      572
+view                                          Blue_T4_1460/1
+Name: 51, dtype: object>",B02,0.27,0.81,1.0,True,very blurry (6.5-in stripe); warmth rise 0.85-1.15,6.48,0.256,0.46,2,yes,0.27,0.42
+12069.4,12050.0,R,near2in,3.7,"<bound method Series.view of code                               A40
+s_in                             -0.14
+s_out                             0.17
+edge                              0.57
+visible                            yes
+note       blurry; lane tone to ~+0.57
+sel                                583
+view                    Blue_T4_1461/3
+Name: 40, dtype: object>",A40,-0.14,0.17,0.57,True,blurry; lane tone to ~+0.57,3.72,0.552,0.555,"<bound method Series.view of code                                   B20
+s_in                                  0.19
+s_out                                 0.58
+edge                                  0.72
+visible                                yes
+note       low confidence; beige to ~+0.72
+sel                                    583
+view                        Blue_T4_1463/1
+Name: 69, dtype: object>",B20,0.19,0.58,0.72,True,low confidence; beige to ~+0.72,4.68,0.265,0.335,2,yes,0.409,0.445
+12544.5,12525.0,R,disagree,3.9,"<bound method Series.view of code                                           A05
+s_in                                           0.0
+s_out                                         0.41
+edge                                          1.15
+visible                                        yes
+note       lane-coloured beige to +1.15 then brown
+sel                                            621
+view                                Blue_T4_1471/1
+Name: 5, dtype: object>",A05,0.0,0.41,1.15,True,lane-coloured beige to +1.15 then brown,4.92,0.749,0.945,"<bound method Series.view of code                                                     B22
+s_in                                                   -0.18
+s_out                                                   0.18
+edge                                                    0.85
+visible                                                  yes
+note       low confidence; pinkish lane tone to ~+0.85 th...
+sel                                                      621
+view                                          Blue_T4_1470/3
+Name: 71, dtype: object>",B22,-0.18,0.18,0.85,True,low confidence; pinkish lane tone to ~+0.85 then olive-brown,4.32,0.767,0.85,2,yes,0.758,0.897
+13594.5,13575.0,L,disagree,3.5,"<bound method Series.view of code                                                     A31
+s_in                                                   -0.42
+s_out                                                  -0.06
+edge                                                    1.95
+visible                                                  yes
+note       uniform dark smooth surface to ~+1.95 then bro...
+sel                                                      704
+view                                          Blue_T4_1490/2
+Name: 31, dtype: object>",A31,-0.42,-0.06,1.95,True,uniform dark smooth surface to ~+1.95 then brown; wide asphalt here?,4.32,1.774,2.19,"<bound method Series.view of code                                                 B39
+s_in                                                0.21
+s_out                                               0.66
+edge                                                 2.0
+visible                                              yes
+note       low confidence; dark uniform surface to ~+2.0
+sel                                                  704
+view                                      Blue_T4_1491/1
+Name: 88, dtype: object>",B39,0.21,0.66,2.0,True,low confidence; dark uniform surface to ~+2.0,5.4,1.014,1.565,2,yes,1.394,1.877
+14219.5,14200.0,R,agree,3.9,"<bound method Series.view of code                             A34
+s_in                           -0.06
+s_out                           0.27
+edge                             0.4
+visible                          yes
+note       blurry; warmth rise ~+0.4
+sel                              755
+view                  Blue_T4_1501/3
+Name: 34, dtype: object>",A34,-0.06,0.27,0.4,True,blurry; warmth rise ~+0.4,3.96,0.291,0.295,"<bound method Series.view of code                                   B05
+s_in                                  0.25
+s_out                                 0.69
+edge                                  0.82
+visible                                yes
+note       low confidence; beige to ~+0.82
+sel                                    755
+view                        Blue_T4_1503/1
+Name: 54, dtype: object>",B05,0.25,0.69,0.82,True,low confidence; beige to ~+0.82,5.28,0.259,0.35,2,yes,0.275,0.323
+14669.6,14650.0,L,agree,3.5,"<bound method Series.view of code                                                     A09
+s_in                                                    0.19
+s_out                                                   0.59
+edge                                                     0.7
+visible                                                  yes
+note       very blurry; warmth rise 0.55-0.85; low confid...
+sel                                                      790
+view                                          Blue_T4_1511/1
+Name: 9, dtype: object>",A09,0.19,0.59,0.7,True,very blurry; warmth rise 0.55-0.85; low confidence,4.8,0.226,0.31,"<bound method Series.view of code                           B11
+s_in                          -0.5
+s_out                        -0.09
+edge                          0.05
+visible                        yes
+note       brown right past stripe
+sel                            790
+view                Blue_T4_1509/3
+Name: 60, dtype: object>",B11,-0.5,-0.09,0.05,True,brown right past stripe,4.92,0.245,0.345,2,yes,0.235,0.328
+15219.6,15200.0,L,near2in,3.5,"<bound method Series.view of code                                  A30
+s_in                                -0.44
+s_out                               -0.13
+edge                                 0.15
+visible                               yes
+note       blurry; brown just past stripe
+sel                                   834
+view                       Blue_T4_1520/3
+Name: 30, dtype: object>",A30,-0.44,-0.13,0.15,True,blurry; brown just past stripe,3.72,0.409,0.435,"<bound method Series.view of code                                                     B13
+s_in                                                    0.12
+s_out                                                   0.51
+edge                                                     0.7
+visible                                                  yes
+note       low confidence; pole shadow crosses; brown fro...
+sel                                                      834
+view                                          Blue_T4_1521/1
+Name: 62, dtype: object>",B13,0.12,0.51,0.7,True,low confidence; pole shadow crosses; brown from ~+0.7,4.68,0.288,0.385,2,yes,0.348,0.41
+15469.7,15450.0,L,disagree,3.5,"<bound method Series.view of code                                                 A12
+s_in                                               -0.47
+s_out                                              -0.12
+edge                                                 0.4
+visible                                              yes
+note       light grey band to ~+0.4 then brown with ruts
+sel                                                  854
+view                                      Blue_T4_1525/2
+Name: 12, dtype: object>",A12,-0.47,-0.12,0.4,True,light grey band to ~+0.4 then brown with ruts,4.2,0.579,0.695,"<bound method Series.view of code                            B16
+s_in                           0.42
+s_out                          0.93
+edge                            NaN
+visible                          no
+note       too blurry (6-in stripe)
+sel                             854
+view                 Blue_T4_1526/1
+Name: 65, dtype: object>",B16,0.42,0.93,,False,too blurry (6-in stripe),,,,1,yes,0.579,0.695
+15669.7,15650.0,L,disagree,3.5,"<bound method Series.view of code                        A15
+s_in                      -0.16
+s_out                      0.21
+edge                        NaN
+visible                      no
+note       uniform; no boundary
+sel                         870
+view             Blue_T4_1529/2
+Name: 15, dtype: object>",A15,-0.16,0.21,,False,uniform; no boundary,,,,"<bound method Series.view of code                         B46
+s_in                       -0.66
+s_out                      -0.25
+edge                         NaN
+visible                       no
+note       uniform beyond stripe
+sel                          870
+view              Blue_T4_1528/3
+Name: 95, dtype: object>",B46,-0.66,-0.25,,False,uniform beyond stripe,,,,0,edge not visible,,
+15844.7,15825.0,L,disagree,3.5,"<bound method Series.view of code                                            A35
+s_in                                          -0.42
+s_out                                         -0.01
+edge                                            NaN
+visible                                          no
+note       lane-like surface continues; no boundary
+sel                                             884
+view                                 Blue_T4_1532/2
+Name: 35, dtype: object>",A35,-0.42,-0.01,,False,lane-like surface continues; no boundary,,,,"<bound method Series.view of code                                     B28
+s_in                                     0.4
+s_out                                   0.84
+edge                                    0.95
+visible                                  yes
+note       low confidence; lighter to ~+0.95
+sel                                      884
+view                          Blue_T4_1533/1
+Name: 77, dtype: object>",B28,0.4,0.84,0.95,True,low confidence; lighter to ~+0.95,5.28,0.219,0.33,1,yes,0.219,0.33
+15994.6,15975.0,L,disagree,3.5,"<bound method Series.view of code                        A28
+s_in                      -0.23
+s_out                      0.17
+edge                        NaN
+visible                      no
+note       uniform; no boundary
+sel                         896
+view             Blue_T4_1535/2
+Name: 28, dtype: object>",A28,-0.23,0.17,,False,uniform; no boundary,,,,"<bound method Series.view of code                  B19
+s_in                -0.54
+s_out               -0.15
+edge                  NaN
+visible                no
+note          no boundary
+sel                   896
+view       Blue_T4_1534/3
+Name: 68, dtype: object>",B19,-0.54,-0.15,,False,no boundary,,,,0,edge not visible,,
+16094.6,16075.0,L,near2in,3.5,"<bound method Series.view of code                                                     A25
+s_in                                                   -0.29
+s_out                                                  -0.03
+edge                                                    0.45
+visible                                                  yes
+note       grey speckled to ~+0.45 then brownish gravel; ...
+sel                                                      904
+view                                          Blue_T4_1537/2
+Name: 25, dtype: object>",A25,-0.29,-0.03,0.45,True,grey speckled to ~+0.45 then brownish gravel; rut ~1.5,3.12,0.684,0.61,"<bound method Series.view of code                                               B07
+s_in                                             -0.49
+s_out                                            -0.19
+edge                                               0.3
+visible                                            yes
+note       low confidence; lighter to ~+0.3 then brown
+sel                                                904
+view                                    Blue_T4_1536/3
+Name: 56, dtype: object>",B07,-0.49,-0.19,0.3,True,low confidence; lighter to ~+0.3 then brown,3.6,0.622,0.64,2,yes,0.653,0.625
+16194.6,16175.0,L,disagree,3.5,"<bound method Series.view of code                                                   A13
+s_in                                                 -0.27
+s_out                                                 0.24
+edge                                                   NaN
+visible                                                 no
+note       uniform grey-brown; gradual warmth; no boundary
+sel                                                    912
+view                                        Blue_T4_1539/2
+Name: 13, dtype: object>",A13,-0.27,0.24,,False,uniform grey-brown; gradual warmth; no boundary,,,,"<bound method Series.view of code                                               B09
+s_in                                             -0.55
+s_out                                             -0.1
+edge                                              0.22
+visible                                            yes
+note       low confidence; greyish to ~+0.2 then brown
+sel                                                912
+view                                    Blue_T4_1538/3
+Name: 58, dtype: object>",B09,-0.55,-0.1,0.22,True,low confidence; greyish to ~+0.2 then brown,5.4,0.353,0.545,1,yes,0.353,0.545
+16444.6,16425.0,L,near2in,3.7,"<bound method Series.view of code                                                  A04
+s_in                                                -0.39
+s_out                                               -0.09
+edge                                                 0.02
+visible                                               yes
+note       dark; brown immediately past stripe; low light
+sel                                                   932
+view                                       Blue_T4_1543/3
+Name: 4, dtype: object>",A04,-0.39,-0.09,0.02,True,dark; brown immediately past stripe; low light,3.6,0.267,0.26,"<bound method Series.view of code                        B45
+s_in                       0.18
+s_out                      0.49
+edge                       0.62
+visible                     yes
+note       low confidence; dark
+sel                         932
+view             Blue_T4_1544/1
+Name: 94, dtype: object>",B45,0.18,0.49,0.62,True,low confidence; dark,3.72,0.283,0.285,2,yes,0.275,0.272
+16619.6,16600.0,R,agree,3.8,"<bound method Series.view of code                                     A07
+s_in                                    0.05
+s_out                                   0.42
+edge                                    0.62
+visible                                  yes
+note       blurry; grey to ~+0.62 then brown
+sel                                      947
+view                          Blue_T4_1547/1
+Name: 7, dtype: object>",A07,0.05,0.42,0.62,True,blurry; grey to ~+0.62 then brown,4.44,0.33,0.385,"<bound method Series.view of code                                    B29
+s_in                                  -0.17
+s_out                                  0.17
+edge                                    0.4
+visible                                 yes
+note       low confidence; lighter to ~+0.4
+sel                                     947
+view                         Blue_T4_1546/3
+Name: 78, dtype: object>",B29,-0.17,0.17,0.4,True,low confidence; lighter to ~+0.4,4.08,0.373,0.4,2,yes,0.352,0.393
+17019.6,17000.0,L,agree,3.7,"<bound method Series.view of code                                                   A16
+s_in                                                 -0.39
+s_out                                                -0.01
+edge                                                  0.12
+visible                                                yes
+note       warmer strip starts just past stripe; turf ~1.4
+sel                                                    978
+view                                        Blue_T4_1554/2
+Name: 16, dtype: object>",A16,-0.39,-0.01,0.12,True,warmer strip starts just past stripe; turf ~1.4,4.56,0.26,0.32,"<bound method Series.view of code                       B21
+s_in                       NaN
+s_out                      NaN
+edge                       NaN
+visible                     no
+note       stripe not resolved
+sel                        978
+view            Blue_T4_1555/1
+Name: 70, dtype: object>",B21,,,,False,stripe not resolved,,,,1,yes,0.26,0.32
+17144.6,17125.0,L,agree,3.7,"<bound method Series.view of code                                                  A01
+s_in                                                -0.47
+s_out                                               -0.14
+edge                                                 0.07
+visible                                               yes
+note       brown starts just past stripe; blurry far view
+sel                                                   988
+view                                       Blue_T4_1556/3
+Name: 1, dtype: object>",A01,-0.47,-0.14,0.07,True,brown starts just past stripe; blurry far view,3.96,0.35,0.375,"<bound method Series.view of code                                     B47
+s_in                                    0.27
+s_out                                   0.74
+edge                                    0.88
+visible                                  yes
+note       low confidence; brown from ~+0.88
+sel                                      988
+view                          Blue_T4_1557/1
+Name: 96, dtype: object>",B47,0.27,0.74,0.88,True,low confidence; brown from ~+0.88,5.64,0.246,0.375,2,yes,0.298,0.375
+17944.6,17925.0,L,near2in,3.7,"<bound method Series.view of code                  A14
+s_in                 0.15
+s_out                0.56
+edge                  NaN
+visible                no
+note          too smeared
+sel                  1050
+view       Blue_T4_1572/1
+Name: 14, dtype: object>",A14,0.15,0.56,,False,too smeared,,,,"<bound method Series.view of code                                    B31
+s_in                                  -0.63
+s_out                                 -0.24
+edge                                    NaN
+visible                                  no
+note       olive band then brown; ambiguous
+sel                                    1050
+view                         Blue_T4_1570/3
+Name: 80, dtype: object>",B31,-0.63,-0.24,,False,olive band then brown; ambiguous,,,,0,edge not visible,,
+18044.5,18025.0,R,agree,3.8,"<bound method Series.view of code                                                     A21
+s_in                                                   -0.34
+s_out                                                  -0.01
+edge                                                     0.6
+visible                                                  yes
+note       crisp; grey granular to +0.6 sharp boundary to...
+sel                                                     1059
+view                                          Blue_T4_1573/0
+Name: 21, dtype: object>",A21,-0.34,-0.01,0.6,True,crisp; grey granular to +0.6 sharp boundary to dark soil,3.96,0.744,0.775,"<bound method Series.view of code                                  B17
+s_in                                -0.01
+s_out                                0.45
+edge                                  NaN
+visible                                no
+note       gradual darkening; no boundary
+sel                                  1059
+view                       Blue_T4_1574/1
+Name: 66, dtype: object>",B17,-0.01,0.45,,False,gradual darkening; no boundary,,,,1,yes,0.744,0.775
+18144.6,18125.0,R,agree,3.8,"<bound method Series.view of code                                                  A11
+s_in                                                -0.14
+s_out                                                0.28
+edge                                                 0.58
+visible                                               yes
+note       grey to ~+0.58 then light-brown soil then turf
+sel                                                  1067
+view                                       Blue_T4_1575/0
+Name: 11, dtype: object>",A11,-0.14,0.28,0.58,True,grey to ~+0.58 then light-brown soil then turf,5.04,0.385,0.51,"<bound method Series.view of code                                      B26
+s_in                                    -0.33
+s_out                                    0.04
+edge                                      0.2
+visible                                   yes
+note       low confidence; reddish from ~+0.2
+sel                                      1067
+view                           Blue_T4_1574/3
+Name: 75, dtype: object>",B26,-0.33,0.04,0.2,True,low confidence; reddish from ~+0.2,4.44,0.295,0.345,2,yes,0.34,0.427
+19469.5,19450.0,R,agree,3.9,"<bound method Series.view of code                                                     A03
+s_in                                                   -0.22
+s_out                                                   0.12
+edge                                                    0.55
+visible                                                  yes
+note       lane-coloured band to +0.55 then brown; turf ~1.1
+sel                                                     1173
+view                                          Blue_T4_1599/3
+Name: 3, dtype: object>",A03,-0.22,0.12,0.55,True,lane-coloured band to +0.55 then brown; turf ~1.1,4.08,0.574,0.6,"<bound method Series.view of code                                       B30
+s_in                                       0.0
+s_out                                     0.38
+edge                                      0.65
+visible                                    yes
+note       low confidence; transition 0.5-0.85
+sel                                       1173
+view                            Blue_T4_1600/1
+Name: 79, dtype: object>",B30,0.0,0.38,0.65,True,low confidence; transition 0.5-0.85,4.56,0.393,0.46,2,yes,0.483,0.53
+19844.5,19825.0,R,disagree,3.9,"<bound method Series.view of code                             A23
+s_in                           -0.27
+s_out                           0.18
+edge                             NaN
+visible                           no
+note       blurry; no clear boundary
+sel                             1203
+view                  Blue_T4_1606/3
+Name: 23, dtype: object>",A23,-0.27,0.18,,False,blurry; no clear boundary,,,,"<bound method Series.view of code                               B38
+s_in                              0.05
+s_out                             0.55
+edge                              0.68
+visible                            yes
+note       low confidence; 6-in stripe
+sel                               1203
+view                    Blue_T4_1607/1
+Name: 87, dtype: object>",B38,0.05,0.55,0.68,True,low confidence; 6-in stripe,6.0,0.247,0.38,1,yes,0.247,0.38
+20044.5,20025.0,R,near2in,3.9,"<bound method Series.view of code                                              A17
+s_in                                            -0.24
+s_out                                            0.01
+edge                                             0.38
+visible                                           yes
+note       grey granular to +0.38 then dark vegetated
+sel                                              1219
+view                                   Blue_T4_1610/0
+Name: 17, dtype: object>",A17,-0.24,0.01,0.38,True,grey granular to +0.38 then dark vegetated,3.0,0.644,0.495,"<bound method Series.view of code                                   B18
+s_in                                  0.06
+s_out                                 0.48
+edge                                  0.85
+visible                                yes
+note       low confidence; beige to ~+0.85
+sel                                   1219
+view                        Blue_T4_1611/1
+Name: 67, dtype: object>",B18,0.06,0.48,0.85,True,low confidence; beige to ~+0.85,5.04,0.449,0.58,2,yes,0.546,0.537
+20144.5,20125.0,R,agree,3.9,"<bound method Series.view of code                                                     A02
+s_in                                                   -0.15
+s_out                                                   0.11
+edge                                                    0.62
+visible                                                  yes
+note       crisp; granular grey to +0.62 then rutted brow...
+sel                                                     1227
+view                                          Blue_T4_1612/0
+Name: 2, dtype: object>",A02,-0.15,0.11,0.62,True,crisp; granular grey to +0.62 then rutted brown strip; turf ~1.5,3.12,0.8,0.64,"<bound method Series.view of code                                   B27
+s_in                                  0.21
+s_out                                 0.66
+edge                                  0.85
+visible                                yes
+note       low confidence; beige to ~+0.85
+sel                                   1227
+view                        Blue_T4_1613/1
+Name: 76, dtype: object>",B27,0.21,0.66,0.85,True,low confidence; beige to ~+0.85,5.4,0.3,0.415,2,yes,0.55,0.527
+20594.5,20575.0,L,near2in,3.8,"<bound method Series.view of code                                 A20
+s_in                               -0.44
+s_out                              -0.09
+edge                                0.05
+visible                              yes
+note       dark; brown right past stripe
+sel                                 1262
+view                      Blue_T4_1620/3
+Name: 20, dtype: object>",A20,-0.44,-0.09,0.05,True,dark; brown right past stripe,4.2,0.285,0.315,"<bound method Series.view of code                                    B32
+s_in                                   0.06
+s_out                                  0.48
+edge                                    0.6
+visible                                 yes
+note       low confidence; brown from ~+0.6
+sel                                    1262
+view                         Blue_T4_1621/1
+Name: 81, dtype: object>",B32,0.06,0.48,0.6,True,low confidence; brown from ~+0.6,5.04,0.249,0.33,2,yes,0.267,0.323
+20744.4,20725.0,L,agree,3.8,"<bound method Series.view of code                                                  A08
+s_in                                                -0.37
+s_out                                                 0.0
+edge                                                  0.5
+visible                                               yes
+note       grey granular to ~+0.5 then brown rutted strip
+sel                                                  1274
+view                                       Blue_T4_1623/2
+Name: 8, dtype: object>",A08,-0.37,0.0,0.5,True,grey granular to ~+0.5 then brown rutted strip,4.44,0.586,0.685,"<bound method Series.view of code                                             B12
+s_in                                            0.27
+s_out                                           0.76
+edge                                             0.9
+visible                                          yes
+note       low confidence; light to ~+0.9 then brown
+sel                                             1274
+view                                  Blue_T4_1624/1
+Name: 61, dtype: object>",B12,0.27,0.76,0.9,True,low confidence; light to ~+0.9 then brown,5.88,0.249,0.385,2,yes,0.417,0.535
+21294.4,21275.0,L,near2in,3.8,"<bound method Series.view of code                                  A38
+s_in                                -0.43
+s_out                               -0.09
+edge                                 0.05
+visible                               yes
+note       blurry; brown just past stripe
+sel                                  1318
+view                       Blue_T4_1633/3
+Name: 38, dtype: object>",A38,-0.43,-0.09,0.05,True,blurry; brown just past stripe,4.08,0.289,0.31,"<bound method Series.view of code                                   B04
+s_in                                   0.1
+s_out                                 0.56
+edge                                  0.69
+visible                                yes
+note       light band to ~+0.69 then brown
+sel                                   1318
+view                        Blue_T4_1634/1
+Name: 53, dtype: object>",B04,0.1,0.56,0.69,True,light band to ~+0.69 then brown,5.52,0.248,0.36,2,yes,0.268,0.335
+21894.3,21875.0,L,agree,3.6,"<bound method Series.view of code                                                  A33
+s_in                                                -0.34
+s_out                                                0.01
+edge                                                  0.2
+visible                                               yes
+note       low confidence; browner band from ~+0.2 to 1.6
+sel                                                  1366
+view                                       Blue_T4_1644/3
+Name: 33, dtype: object>",A33,-0.34,0.01,0.2,True,low confidence; browner band from ~+0.2 to 1.6,4.2,0.313,0.365,"<bound method Series.view of code                                      B42
+s_in                                     0.03
+s_out                                    0.42
+edge                                     0.55
+visible                                   yes
+note       low confidence; warmth rise ~+0.55
+sel                                      1366
+view                           Blue_T4_1645/1
+Name: 91, dtype: object>",B42,0.03,0.42,0.55,True,low confidence; warmth rise ~+0.55,4.68,0.25,0.325,2,yes,0.281,0.345
+21994.3,21975.0,L,agree,3.7,"<bound method Series.view of code                                                     A22
+s_in                                                   -0.34
+s_out                                                   0.01
+edge                                                    0.25
+visible                                                  yes
+note       low confidence; warm debris-covered band to 1....
+sel                                                     1374
+view                                          Blue_T4_1646/3
+Name: 22, dtype: object>",A22,-0.34,0.01,0.25,True,low confidence; warm debris-covered band to 1.45 then turf; lane tone to ~+0.25,4.2,0.366,0.415,"<bound method Series.view of code                                              B01
+s_in                                             0.15
+s_out                                            0.55
+edge                                             0.72
+visible                                           yes
+note       low res; lighter band to ~+0.72 then brown
+sel                                              1374
+view                                   Blue_T4_1647/1
+Name: 50, dtype: object>",B01,0.15,0.55,0.72,True,low res; lighter band to ~+0.72 then brown,4.8,0.285,0.37,2,yes,0.326,0.392
+22119.3,22100.0,R,agree,4.2,"<bound method Series.view of code                                    A29
+s_in                                   0.03
+s_out                                  0.45
+edge                                   1.08
+visible                                 yes
+note       beige to +1.08 then darker brown
+sel                                    1385
+view                         Blue_T4_1649/1
+Name: 29, dtype: object>",A29,0.03,0.45,1.08,True,beige to +1.08 then darker brown,5.04,0.7,0.84,"<bound method Series.view of code                                       B33
+s_in                                     -0.24
+s_out                                     0.14
+edge                                       0.6
+visible                                    yes
+note       low confidence; light band to ~+0.6
+sel                                       1385
+view                            Blue_T4_1648/3
+Name: 82, dtype: object>",B33,-0.24,0.14,0.6,True,low confidence; light band to ~+0.6,4.56,0.599,0.65,2,yes,0.649,0.745
+22269.3,22250.0,L,agree,3.7,"<bound method Series.view of code                               A19
+s_in                             -0.29
+s_out                             0.04
+edge                              0.15
+visible                            yes
+note       narrow grey band then brown
+sel                               1396
+view                    Blue_T4_1651/3
+Name: 19, dtype: object>",A19,-0.29,0.04,0.15,True,narrow grey band then brown,3.96,0.257,0.275,"<bound method Series.view of code                                B37
+s_in                               0.15
+s_out                              0.55
+edge                               0.68
+visible                             yes
+note       lighter to ~+0.68 then brown
+sel                                1396
+view                     Blue_T4_1652/1
+Name: 86, dtype: object>",B37,0.15,0.55,0.68,True,lighter to ~+0.68 then brown,4.8,0.254,0.33,2,yes,0.256,0.302
+22494.3,22475.0,R,disagree,4.2,"<bound method Series.view of code                                             A18
+s_in                                             NaN
+s_out                                            NaN
+edge                                             NaN
+visible                                           no
+note       no stripe visible in this view (no ruler)
+sel                                             1415
+view                                  Blue_T4_1656/1
+Name: 18, dtype: object>",A18,,,,False,no stripe visible in this view (no ruler),,,,"<bound method Series.view of code                      B10
+s_in                      NaN
+s_out                     NaN
+edge                      NaN
+visible                    no
+note       no stripe resolved
+sel                      1415
+view           Blue_T4_1655/3
+Name: 59, dtype: object>",B10,,,,False,no stripe resolved,,,,0,edge not visible,,

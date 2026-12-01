@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aria.example/contract/drainage.schema.json",
+  "title": "Drainage findings",
+  "description": "Ditch low points, ponding and outlets; which way the water runs along each ditch (ditch_reach) and the USGS 3DEP flow path from each low point (flow_path).",
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/Envelope"
+    }
+  ],
+  "properties": {
+    "dataset": {
+      "const": "drainage"
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "ref",
+          "quality"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/Id"
+          },
+          "quality": {
+            "$ref": "common.schema.json#/$defs/Quality"
+          },
+          "provenance": {
+            "$ref": "common.schema.json#/$defs/Provenance"
+          },
+          "ref": {
+            "$ref": "common.schema.json#/$defs/LinearRef"
+          },
+          "geometry": {
+            "$ref": "common.schema.json#/$defs/Geometry"
+          },
+          "kind": {
+            "enum": [
+              "low_point",
+              "ponding",
+              "culvert",
+              "blocked_culvert",
+              "erosion",
+              "outlet",
+              "ditch_reach",
+              "flow_path"
+            ]
+          },
+          "depth_ft": {
+            "$ref": "common.schema.json#/$defs/Measure"
+          },
+          "nearest_outlet_ft": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "drains": {
+            "type": "boolean"
+          },
+          "flow_direction": {
+            "enum": [
+              "up-station",
+              "down-station",
+              "flat"
+            ],
+            "description": "ditch_reach: which way the water runs along the ditch bottom"
+          },
+          "grade_pct": {
+            "$ref": "common.schema.json#/$defs/Measure"
+          },
+          "source": {
+            "enum": [
+              "lidar",
+              "usgs-3dep-1m"
+            ],
+            "description": "lidar = our LiDAR ditch bottoms; usgs-3dep-1m = the public 3DEP DEM (coarser; does not see culverts)"
+          },
+          "flow_end": {
+            "type": "string",
+            "description": "flow_path: how the DEM path ends (leaves the corridor, closed hollow, crosses the road)"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "records"
+  ]
+}

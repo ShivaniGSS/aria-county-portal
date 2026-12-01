@@ -1,0 +1,90 @@
+{
+ "road_id": "beaverton-rd",
+ "points": 230,
+ "window_ft": 1320.0,
+ "min_points": 5,
+ "row_step_ft": 100.0,
+ "tie_min_ft": 3.12,
+ "tie_max_ft": 3.4,
+ "source": "verify/elevation_check.csv (USGS 3DEP 1-m DEM - LiDAR crown, every 100 ft)",
+ "half_mile_medians": [
+  {
+   "from_ft": 0.0,
+   "median_ft": 3.18
+  },
+  {
+   "from_ft": 2640.0,
+   "median_ft": 3.31
+  },
+  {
+   "from_ft": 5280.0,
+   "median_ft": 3.25
+  },
+  {
+   "from_ft": 7920.0,
+   "median_ft": 3.16
+  },
+  {
+   "from_ft": 10560.0,
+   "median_ft": 3.33
+  },
+  {
+   "from_ft": 13200.0,
+   "median_ft": 3.19
+  },
+  {
+   "from_ft": 15840.0,
+   "median_ft": 3.3
+  },
+  {
+   "from_ft": 18480.0,
+   "median_ft": 3.18
+  },
+  {
+   "from_ft": 21120.0,
+   "median_ft": 3.15
+  }
+ ],
+ "cross_validation": [
+  {
+   "block_ft": 1000,
+   "tie": "constant",
+   "held_out_median_abs_error_ft": 0.076
+  },
+  {
+   "block_ft": 1000,
+   "tie": "1320-ft running median",
+   "held_out_median_abs_error_ft": 0.039
+  },
+  {
+   "block_ft": 1000,
+   "tie": "2640-ft running median",
+   "held_out_median_abs_error_ft": 0.043
+  },
+  {
+   "block_ft": 1000,
+   "tie": "5280-ft running median",
+   "held_out_median_abs_error_ft": 0.07
+  },
+  {
+   "block_ft": 2000,
+   "tie": "constant",
+   "held_out_median_abs_error_ft": 0.075
+  },
+  {
+   "block_ft": 2000,
+   "tie": "1320-ft running median",
+   "held_out_median_abs_error_ft": 0.046
+  },
+  {
+   "block_ft": 2000,
+   "tie": "2640-ft running median",
+   "held_out_median_abs_error_ft": 0.058
+  },
+  {
+   "block_ft": 2000,
+   "tie": "5280-ft running median",
+   "held_out_median_abs_error_ft": 0.082
+  }
+ ]
+}

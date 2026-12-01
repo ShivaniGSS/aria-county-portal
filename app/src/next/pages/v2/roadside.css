@@ -1,0 +1,11 @@
+/* Roadside page: the overlay simulator's small action and compact card, bottom left of the engineer's view. */
+.rs-sim__open { position: absolute; left: 16px; bottom: 16px; z-index: 3; font-size: 12px; padding: 4px 10px; }
+.rs-sim { position: absolute; left: 16px; bottom: 16px; z-index: 4; width: min(330px, calc(100% - 32px)); }
+.rs-sim .ecard { box-shadow: var(--shadow-pop); }
+.rs-sim__t { width: 100%; border-collapse: collapse; font-size: 12px; margin: 4px 0 6px; }
+.rs-sim__t th, .rs-sim__t td { text-align: left; padding: 4px 6px 4px 0; vertical-align: top; font-variant-numeric: tabular-nums; }
+.rs-sim__t thead th { font-weight: 600; color: #6B6B66; }
+.rs-sim__t tbody th { font-weight: 400; color: #6B6B66; }
+.rs-sim__t td.is-alert { color: #B42318; font-weight: 600; }
+.rs-sim__t td.is-pending { color: #8A8A84; }
+.rs-sim__note { font-size: 11px; color: #6B6B66; margin: 0; line-height: 1.4; }

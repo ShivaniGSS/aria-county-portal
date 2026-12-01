@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aria.example/contract/settings.schema.json",
+  "title": "County settings",
+  "description": "Prices and thresholds that differ by county. Edited by the county, not in code.",
+  "type": "object",
+  "required": [
+    "contract",
+    "county_id",
+    "rating_system",
+    "unit_costs",
+    "thresholds"
+  ],
+  "properties": {
+    "contract": {
+      "const": "aria/1"
+    },
+    "county_id": {
+      "$ref": "common.schema.json#/$defs/Id"
+    },
+    "rating_system": {
+      "enum": [
+        "PCI",
+        "PASER",
+        "CRS"
+      ],
+      "description": "Default shown"
+    },
+    "program_year": {
+      "type": "integer"
+    },
+    "unit_costs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "treatment",
+          "unit",
+          "cost"
+        ],
+        "properties": {
+          "treatment": {
+            "type": "string"
+          },
+          "unit": {
+            "type": "string"
+          },
+          "cost": {
+            "type": "number"
+          },
+          "source": {
+            "type": "string"
+          },
+          "as_of": {
+            "$ref": "common.schema.json#/$defs/Date"
+          }
+        }
+      }
+    },
+    "thresholds": {
+      "type": "object",
+      "properties": {
+        "clear_zone_ft": {
+          "type": "number"
+        },
+        "iri_localized_in_mi": {
+          "type": "number"
+        },
+        "rut_in": {
+          "type": "number"
+        },
+        "edge_dropoff_in": {
+          "type": "number"
+        },
+        "sign_mount_height_min_ft": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": {
+        "type": "number"
+      }
+    }
+  },
+  "additionalProperties": false
+}

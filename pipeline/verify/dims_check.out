@@ -1,0 +1,101 @@
+
+utility_pole.height_ft expected 20-60: 8 of 102
+      id        label      st    off        rev  height_ft
+v7-00120 utility pole  8383.8  51.49 unreviewed      19.60
+v7-00146 utility pole 10797.3  32.39  confirmed      18.39
+v7-00168 utility pole 13772.4 -35.31 unreviewed      19.65
+v7-00193 utility pole 16678.8 -30.19 unreviewed      18.30
+v7-00194 utility pole 16690.5 -39.60 unreviewed      19.30
+v7-00208 utility pole 17947.0 -30.47  confirmed      19.97
+v7-00235 utility pole 21225.7 -30.33  confirmed      19.28
+v7-00241 utility pole 22338.9 -30.10  confirmed      19.19
+
+utility_pole.diameter_in expected 7-18: 10 of 102
+      id        label      st    off        rev  diameter_in
+v7-00096 utility pole  4825.3 -32.79  confirmed         6.96
+v7-00104 utility pole  5920.9  24.65  confirmed         6.84
+v7-00105 utility pole  6107.4  24.65  confirmed         6.60
+v7-00112 utility pole  6992.7  23.72  confirmed        19.08
+v7-00168 utility pole 13772.4 -35.31 unreviewed        18.48
+v7-00184 utility pole 16216.2 -91.91  confirmed         6.84
+v7-00208 utility pole 17947.0 -30.47  confirmed         6.84
+v7-00235 utility pole 21225.7 -30.33  confirmed         6.72
+v7-00241 utility pole 22338.9 -30.10  confirmed         6.48
+v7-00242 utility pole 22524.4 -32.00  confirmed         6.60
+
+utility_pole.lean_deg expected 0-8: 5 of 102
+      id        label      st    off        rev  lean_deg
+v7-00098 utility pole  4898.8  22.28  confirmed     12.16
+v7-00146 utility pole 10797.3  32.39  confirmed     16.75
+v7-00168 utility pole 13772.4 -35.31 unreviewed     13.78
+v7-00186 utility pole 16279.5 -49.20  confirmed     11.87
+v7-00193 utility pole 16678.8 -30.19 unreviewed     11.62
+
+sign.mount_height_ft expected 4-9: 17 of 63
+      id                  label      st    off        rev  mount_height_ft
+v7-00248    address sign (E911)   656.0 -18.95  corrected             3.64
+v7-00257       sign: other_sign  4852.3  32.98  confirmed             2.68
+v7-00275    address sign (E911)  6283.4 -26.88  corrected             3.99
+v7-00287       sign: other_sign  8263.2  29.99  confirmed             2.31
+v7-00288       sign: other_sign  8267.7  37.60 unreviewed             2.37
+v7-00303 sign: D3-1 street name 12370.7  13.65 unreviewed             9.98
+v7-00309       sign: other_sign 13659.5  11.88 unreviewed             2.76
+v7-00316       sign: other_sign 15536.0 -75.28 unreviewed            14.65
+v7-00318       sign: other_sign 15683.9 -77.85 unreviewed            17.32
+v7-00321       sign: other_sign 16201.6  24.83  confirmed             1.53
+v7-00322       sign: other_sign 16256.2 -76.98 unreviewed             2.40
+v7-00323       sign: other_sign 16280.4  23.59 unreviewed             2.44
+v7-00324 sign: D3-1 street name 16255.8  30.93  confirmed             9.03
+v7-00335 sign: D3-1 street name 19746.5  16.08 unreviewed             3.26
+v7-00337    address sign (E911) 19897.9  16.33  corrected             2.93
+v7-00341       sign: other_sign 22789.0  27.67  confirmed             2.72
+v7-00344       sign: other_sign 22786.1  27.27  confirmed             3.08
+
+sign.width_ft expected 1-6: 7 of 63
+      id                  label      st   off        rev  width_ft
+v7-00257       sign: other_sign  4852.3 32.98  confirmed      7.75
+v7-00285       sign: other_sign  7209.1 26.15 unreviewed      0.82
+v7-00287       sign: other_sign  8263.2 29.99  confirmed      6.03
+v7-00293       sign: other_sign 10664.8 26.73 unreviewed      0.96
+v7-00297       sign: other_sign 11611.0 25.29 unreviewed      0.95
+v7-00298       sign: other_sign 11958.8 22.19 unreviewed      0.98
+v7-00303 sign: D3-1 street name 12370.7 13.65 unreviewed      0.53
+
+mailbox.height_ft expected 3-5: 2 of 13
+      id   label      st   off        rev  height_ft
+v7-00081 mailbox  9430.7 24.94 unreviewed       5.29
+v7-00089 mailbox 19892.6 16.19 unreviewed       0.94
+
+driveway.throat_width_ft expected 8-60: 4 of 24
+      id    label      st    off       rev  throat_width_ft
+v7-00003 driveway   631.8 -34.66 confirmed            100.0
+v7-00023 driveway 10928.9  16.84 confirmed              1.0
+v7-00039 driveway 15967.3  24.74 confirmed             80.0
+v7-00043 driveway 16020.5  21.48 confirmed            103.0
+
+driveway.width_ft expected 8-80: 4 of 27
+      id    label      st    off        rev  width_ft
+v7-00013 driveway  8263.1   9.64 unreviewed      1.50
+v7-00026 driveway 13641.3 -13.13 unreviewed      2.01
+v7-00036 driveway 15742.8  20.29  confirmed     98.01
+v7-00061 driveway 19609.5 -43.37 unreviewed      4.03
+
+turnout.width_ft expected 5-60: 1 of 21
+      id   label      st   off        rev  width_ft
+v7-00063 turnout 19739.3 16.61 unreviewed    136.48
+
+turnout.throat_width_ft expected 5-60: 1 of 8
+      id   label      st  off        rev  throat_width_ft
+v7-00041 turnout 15941.8 5.63 unreviewed            103.0
+
+other.mount_height_ft expected 1-8: 9 of 21
+      id               label      st   off       rev  mount_height_ft
+v7-00246 utility marker post    29.3 89.86 corrected             0.33
+v7-00251 utility marker post  1706.0 87.33 corrected             0.84
+v7-00253 utility marker post  4345.1 21.29 corrected             0.36
+v7-00265 utility marker post  5236.9 20.39 corrected             0.34
+v7-00266 utility marker post  5395.1 21.64 corrected             0.38
+v7-00283 utility marker post  6953.0 24.53 corrected             0.32
+v7-00289 utility marker post  9432.5 25.13 corrected             0.46
+v7-00326 utility marker post 16266.2 34.38 corrected             0.31
+v7-00336 utility marker post 19767.0 29.24 corrected             0.32

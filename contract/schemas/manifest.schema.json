@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aria.example/contract/manifest.schema.json",
+  "title": "Manifest",
+  "description": "What exists, per county and road. The portal reads only this to know what to load.",
+  "type": "object",
+  "required": [
+    "contract",
+    "generated_at",
+    "county",
+    "roads"
+  ],
+  "properties": {
+    "contract": {
+      "const": "aria/1"
+    },
+    "generated_at": {
+      "$ref": "common.schema.json#/$defs/DateTime"
+    },
+    "county": {
+      "type": "object",
+      "required": [
+        "id",
+        "name"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/Id"
+        },
+        "name": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string"
+        },
+        "settings": {
+          "type": "string",
+          "description": "Path to county settings"
+        }
+      }
+    },
+    "roads": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "datasets"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/Id"
+          },
+          "name": {
+            "type": "string"
+          },
+          "length_ft": {
+            "type": "number"
+          },
+          "datasets": {
+            "type": "object",
+            "propertyNames": {
+              "enum": [
+                "road",
+                "photo_stations",
+                "pointcloud",
+                "profile",
+                "sections",
+                "contours",
+                "assets",
+                "markings",
+                "distresses",
+                "ratings",
+                "roughness",
+                "drainage",
+                "work",
+                "crashes",
+                "terrain",
+                "geometry",
+                "sight"
+              ]
+            },
+            "additionalProperties": {
+              "type": "object",
+              "required": [
+                "path",
+                "records",
+                "sha256",
+                "origin"
+              ],
+              "properties": {
+                "path": {
+                  "type": "string"
+                },
+                "records": {
+                  "type": "integer"
+                },
+                "sha256": {
+                  "type": "string"
+                },
+                "origin": {
+                  "type": "string"
+                },
+                "run_id": {
+                  "type": "string"
+                },
+                "captured_on": {
+                  "$ref": "common.schema.json#/$defs/SurveyDate"
+                },
+                "reviewed": {
+                  "type": "integer",
+                  "description": "Records with review != unreviewed"
+                },
+                "pending": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Fields still to be measured, e.g. 'dims.height_ft'"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}

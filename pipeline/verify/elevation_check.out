@@ -1,0 +1,39 @@
+1. crown (LiDAR) - DEM, ft, every 100 ft: n 230, median -3.23, IQR -3.31 to -3.17, 5-95% -3.40 to -3.11
+          count   50%   std   min   max
+stretch                                
+gravel N   48.0 -3.21  0.17 -4.22 -3.01
+asphalt   181.0 -3.24  0.09 -3.46 -3.04
+gravel S    1.0 -3.46   NaN -3.46 -3.46
+   trend along the road (ft per mile): +0.016
+   trajectory (camera) above LiDAR crown: median 7.78 ft; portal photo_stations elevation_ft is 4.57 ft below the trajectory
+
+2. cross-section shift that best matches the DEM (positive = DEM features lie right of ours), ft
+ station  shift_ft  rms_ft
+    20.4      -0.5    0.16
+   970.0       0.0    0.97
+  1919.6       0.0    0.10
+  2869.6       0.0    0.10
+  3819.8       0.5    0.10
+  4769.1       1.0    0.07
+  5720.1       0.0    0.13
+  6670.0       0.0    0.11
+  7620.0      -0.5    0.14
+  8569.8      -0.5    0.09
+  9519.7      -0.5    0.13
+ 10469.6      -0.5    0.10
+ 11419.5       0.0    0.10
+ 12369.4      -0.5    0.10
+ 13319.5      -0.5    0.12
+ 14269.5      -0.5    0.13
+ 15219.6      -0.5    0.11
+ 16169.6      -0.5    0.07
+ 17119.6       0.0    0.11
+ 18069.5      -0.5    0.16
+ 19019.5      -0.5    0.12
+ 19969.5      -0.5    0.13
+ 20919.4      -0.5    0.13
+ 21869.3      -1.5    0.14
+ 22818.9      -5.5    0.19
+   median -0.5 ft, IQR -0.5 to +0.0; median residual RMS 0.12 ft
+
+3. along-road shift that best matches the DEM's crown profile: -6 ft (RMS of slope mismatch 0.039 ft per 20 ft)

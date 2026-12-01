@@ -1,0 +1,329 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aria.example/contract/common.schema.json",
+  "title": "Shared definitions",
+  "$defs": {
+    "Id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._:-]*$",
+      "maxLength": 120
+    },
+    "Date": {
+      "type": "string",
+      "format": "date"
+    },
+    "SurveyDate": {
+      "description": "When a survey was flown or driven: a full date, or year and month when the day is not known (e.g. '2023-03').",
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Date"
+        },
+        {
+          "type": "string",
+          "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$"
+        }
+      ]
+    },
+    "DateTime": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "Provenance": {
+      "description": "Where a dataset or record came from. Required on every dataset; a record may override it.",
+      "type": "object",
+      "required": [
+        "origin",
+        "source",
+        "produced_on"
+      ],
+      "properties": {
+        "origin": {
+          "enum": [
+            "model",
+            "measurement",
+            "survey",
+            "agency",
+            "manual",
+            "fixture"
+          ],
+          "description": "model = ML output; measurement = derived geometrically (e.g. lidar); survey = raw sensor product; agency = IDOT/county record; manual = entered by an engineer; fixture = stand-in until the real file is dropped in"
+        },
+        "source": {
+          "type": "string",
+          "description": "File, bucket URI or service the values were read from"
+        },
+        "method": {
+          "type": "string",
+          "description": "Short name of the procedure, e.g. 'ASTM D6433', 'mask+lidar column fit'"
+        },
+        "model": {
+          "type": "object",
+          "required": [
+            "name",
+            "version"
+          ],
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "version": {
+              "type": "string"
+            },
+            "checkpoint_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          },
+          "additionalProperties": false
+        },
+        "run_id": {
+          "type": "string"
+        },
+        "captured_on": {
+          "$ref": "#/$defs/SurveyDate",
+          "description": "Survey (drive) date the observation describes: YYYY-MM-DD, or YYYY-MM when only the month is known. Never the processing date."
+        },
+        "processed_on": {
+          "$ref": "#/$defs/Date",
+          "description": "When the raw survey was processed into these measurements (e.g. the Colab LiDAR run), when that is worth recording; not the survey date"
+        },
+        "produced_on": {
+          "$ref": "#/$defs/DateTime",
+          "description": "When this file was written"
+        },
+        "crs": {
+          "type": "string",
+          "description": "Source coordinate system, e.g. EPSG:6455"
+        }
+      },
+      "additionalProperties": false
+    },
+    "Uncertainty": {
+      "type": "object",
+      "required": [
+        "value",
+        "level"
+      ],
+      "properties": {
+        "value": {
+          "type": "number",
+          "minimum": 0
+        },
+        "level": {
+          "enum": [
+            "1-sigma",
+            "95%",
+            "max"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "Quality": {
+      "description": "How far a value can be trusted. This, not origin, is what the portal shows.",
+      "type": "object",
+      "required": [
+        "review"
+      ],
+      "properties": {
+        "review": {
+          "enum": [
+            "unreviewed",
+            "confirmed",
+            "corrected",
+            "rejected"
+          ]
+        },
+        "reviewed_by": {
+          "type": "string"
+        },
+        "reviewed_on": {
+          "$ref": "#/$defs/Date"
+        },
+        "confidence": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Model score, 0-1"
+        },
+        "position": {
+          "$ref": "#/$defs/Uncertainty",
+          "description": "Horizontal position uncertainty, ft"
+        },
+        "flags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Machine-readable caveats, e.g. 'position-from-photo-only', 'below-noise-floor'"
+        },
+        "note": {
+          "type": "string",
+          "description": "The reviewer's reason or remark, e.g. why a record was rejected or could not be decided"
+        }
+      },
+      "additionalProperties": false
+    },
+    "Measure": {
+      "description": "A measured quantity. null value = not measured yet (pending), which is different from absent.",
+      "type": "object",
+      "required": [
+        "value",
+        "unit"
+      ],
+      "properties": {
+        "value": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "unit": {
+          "enum": [
+            "ft",
+            "in",
+            "sqft",
+            "pct",
+            "deg",
+            "in/mi",
+            "count",
+            "usd"
+          ]
+        },
+        "uncertainty": {
+          "$ref": "#/$defs/Uncertainty"
+        },
+        "method": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "LinearRef": {
+      "description": "Position along the road. Stations are US survey ft from the road's station origin. Offset is signed ft from the road centre line: positive = right looking up-station.",
+      "type": "object",
+      "required": [
+        "road_id",
+        "station_ft"
+      ],
+      "properties": {
+        "road_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "station_ft": {
+          "type": "number"
+        },
+        "station_end_ft": {
+          "type": "number"
+        },
+        "offset_ft": {
+          "type": "number"
+        },
+        "side": {
+          "enum": [
+            "L",
+            "R",
+            "C"
+          ]
+        },
+        "lane": {
+          "enum": [
+            "L",
+            "R",
+            "both"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "Geometry": {
+      "description": "GeoJSON geometry, WGS84 lon/lat (RFC 7946).",
+      "type": "object",
+      "required": [
+        "type",
+        "coordinates"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "Point",
+            "LineString",
+            "Polygon",
+            "MultiLineString",
+            "MultiPolygon"
+          ]
+        },
+        "coordinates": {
+          "type": "array"
+        }
+      }
+    },
+    "Envelope": {
+      "description": "Every dataset file has this shape, plus its own records array.",
+      "type": "object",
+      "required": [
+        "contract",
+        "dataset",
+        "road_id",
+        "provenance"
+      ],
+      "properties": {
+        "contract": {
+          "const": "aria/1"
+        },
+        "dataset": {
+          "type": "string"
+        },
+        "road_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "provenance": {
+          "$ref": "#/$defs/Provenance"
+        },
+        "validation": {
+          "$ref": "#/$defs/Validation"
+        },
+        "vertical_datum": {
+          "type": "string",
+          "description": "Vertical datum of every absolute elevation in this dataset, with the tie used to reach it (e.g. 'NAVD88 (as realised by the USGS 3DEP 1-m DEM): tied ... +3.21 ft')"
+        }
+      }
+    },
+    "Validation": {
+      "description": "How the producing model or method scored against an independent reference. Shown beside the data.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "metric",
+          "value",
+          "reference"
+        ],
+        "properties": {
+          "metric": {
+            "type": "string",
+            "description": "e.g. 'mAP50', 'median position error ft', 'PCI MAE'"
+          },
+          "value": {
+            "type": "number"
+          },
+          "reference": {
+            "type": "string",
+            "description": "What it was scored against, e.g. 'Manchester holdout, 312 human-labelled faces'"
+          },
+          "scope": {
+            "type": "string",
+            "description": "Class or subset the score applies to"
+          },
+          "measured_on": {
+            "$ref": "#/$defs/Date"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+}

@@ -1,0 +1,53 @@
+before: /private/tmp/claude-1444741583/-Users-sgshukla-coltrain-billing/223df71d-0d70-4df0-9fba-369c02d8d3c2/scratchpad/agent_datum/data_c/boone-il/roads/beaverton-rd
+after:  /private/tmp/claude-1444741583/-Users-sgshukla-coltrain-billing/223df71d-0d70-4df0-9fba-369c02d8d3c2/scratchpad/agent_datum/data/boone-il/roads/beaverton-rd
+before-profile datum: NAVD88 (as realised by the USGS 3DEP 1-m DEM): tied to USGS 3DEP 1-m DEM: +3.21 ft (σ 0.09 ft, 230 points)
+after-profile datum:  NAVD88 (as realised by the USGS 3DEP 1-m DEM): tied to USGS 3DEP 1-m DEM along the road: +3.12 to +3.40 ft (quarter-mile running median, 230 points); uGRIDD confirmed a 3.21–3.41 ft vertical error (2026-11-27)
+
+1. LiDAR crown - USGS 3DEP DEM, every 100 ft (DEM cached in elevation_check.csv)
+   before n 230, median -0.02, IQR -0.10 to +0.04; asphalt σ 0.09 ft; trend +0.016 ft per mile
+   after  n 230, median -0.00, IQR -0.02 to +0.02; asphalt σ 0.03 ft; trend +0.002 ft per mile
+   per half mile (median, ft):
+          0-  2640: n 27  before +0.03  after +0.00
+       2640-  5280: n 26  before -0.10  after -0.00
+       5280-  7920: n 27  before -0.04  after +0.01
+       7920- 10560: n 26  before +0.05  after +0.00
+      10560- 13200: n 26  before -0.12  after -0.01
+      13200- 15840: n 27  before +0.02  after -0.00
+      15840- 18480: n 26  before -0.09  after -0.00
+      18480- 21120: n 27  before +0.03  after -0.00
+      21120- 23760: n 18  before +0.06  after -0.00
+   tie along the road: +3.12 to +3.40 ft; in-sample residuals are small by construction, so the honest error is held out:
+   block cross-validation, held-out median abs error vs the DEM (ft):
+     block_ft                 1000   2000
+     tie                                 
+     1320-ft running median  0.039  0.046
+     2640-ft running median  0.043  0.058
+     5280-ft running median  0.070  0.082
+     constant                0.076  0.075
+
+2. photo-stop elevation_ft - LiDAR crown at the same station (426 stops; photo stops changed by the fix: 406)
+   before n 426, median +0.01, IQR -0.04 to +0.07
+   after  n 426, median +0.00, IQR -0.01 to +0.01
+   photo stop - (trajectory - 7.78 + tie at its station): max |diff| 0.010 ft
+   photo stop - trajectory: -4.55 ft (range -4.66 to -4.38); photo stop - DEM at the nearest crown check point: n 230, median -0.01, IQR -0.11 to +0.06
+
+3. point tiles (per-tile tie [3.121, 3.397], largest step between neighbouring tiles 0.122 ft) ground within 1.5 ft of the centre line - after crown: n 230, median +0.00, IQR -0.01 to +0.01
+
+4. contours after: 11584 lines, levels 943-998 ft, all whole feet: True, index every 5 ft: True
+   contour level - DEM at 300 random contour vertices: n 300, median -0.02, IQR -0.13 to +0.11
+     0-15 ft from the centre line: n 15, median -0.02, IQR -0.06 to +0.08
+     15-35 ft from the centre line: n 92, median +0.03, IQR -0.09 to +0.18
+     35-70 ft from the centre line: n 193, median -0.04, IQR -0.14 to +0.09
+   before: 11497 lines, levels 943-998
+   survey datum, Colab contour vertex -> nearest re-levelled-procedure vertex at the same level: n 270,737, median 0.17 ft, 90% 1.04, 95% 2.01
+   lines: Colab 8693, from the tiles 11547
+
+5. relative numbers, before vs after
+   profile: 917 / 917 rows, 917 on the same stations; crown after - before = new tie - 3.21 within 0.005 ft (range -0.09 to +0.19)
+   grade identical: True
+   ditch left depth below crown, max change 0.000 ft over 916 rows (0.01 = rounding); offsets identical True
+   ditch right depth below crown, max change 0.000 ft over 915 rows (0.01 = rounding); offsets identical True
+   sections: 918 in both; within each section every point moves by the same amount (max spread 0.000 ft, 0.01 = rounding), so shapes are unchanged; sections with any other field changed: 0
+   roughness: records identical True
+   markings: records identical True
+   assets: records identical True

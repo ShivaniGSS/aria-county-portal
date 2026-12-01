@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aria.example/contract/geometry.schema.json",
+  "title": "Road geometry",
+  "description": "Horizontal curves, superelevation, vertical curves and the curve warning-sign check, from the LiDAR.",
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/Envelope"
+    }
+  ],
+  "properties": {
+    "dataset": {
+      "const": "geometry"
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "ref",
+          "verdict",
+          "finding",
+          "standard",
+          "quality"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/Id"
+          },
+          "kind": {
+            "enum": [
+              "horizontal_curve",
+              "superelevation",
+              "vertical_curve",
+              "curve_signs"
+            ],
+            "description": "horizontal_curve = a bend of the centre line with its radius, superelevation and advisory speed; superelevation = cross slope on the paved stretch; vertical_curve = a crest or sag fitted to the 1-ft LiDAR crown profile, with K; curve_signs = MUTCD curve warning signs needed vs present"
+          },
+          "ref": {
+            "$ref": "common.schema.json#/$defs/LinearRef",
+            "description": "Where the check applies: station, or station to station_end_ft"
+          },
+          "direction": {
+            "enum": [
+              "SB",
+              "NB",
+              "both"
+            ],
+            "description": "SB = southbound = up-station (lane right of the centre line, West); NB = northbound = down-station"
+          },
+          "speed_mph": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Speed setting the verdict uses: the posted limit (45 mph in Blaine) or the 55-mph statutory limit (625 ILCS 5/11-601)"
+          },
+          "measures": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "common.schema.json#/$defs/Measure"
+            },
+            "description": "Measured values, each with its unit and method"
+          },
+          "required": {
+            "type": "object",
+            "additionalProperties": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "description": "What the standard asks for, by speed: e.g. ssd_45, ssd_55, psd_55, K_55, isd_55"
+          },
+          "verdict": {
+            "enum": [
+              "meets",
+              "short",
+              "disagrees",
+              "not-checked",
+              "info"
+            ],
+            "description": "meets = satisfies the cited standard; short = falls short of it; disagrees = the paint or a sign disagrees with the measured need; not-checked = the data cannot answer (the reason is in the finding); info = descriptive"
+          },
+          "standard": {
+            "type": "string",
+            "description": "The exact standard, edition and section/table"
+          },
+          "finding": {
+            "type": "string",
+            "description": "Plain-language result for the engineer"
+          },
+          "quality": {
+            "$ref": "common.schema.json#/$defs/Quality"
+          },
+          "curve_type": {
+            "enum": [
+              "crest",
+              "sag"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "records"
+  ]
+}

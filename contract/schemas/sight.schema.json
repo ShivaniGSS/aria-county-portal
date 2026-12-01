@@ -1,0 +1,188 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aria.example/contract/sight.schema.json",
+  "title": "Sight distance and clearance",
+  "description": "Stopping and passing sight distance, intersection sight triangles, overhead clearance and sign lateral offset, from 3D sight lines over the LiDAR (leaf-off survey).",
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/Envelope"
+    }
+  ],
+  "properties": {
+    "dataset": {
+      "const": "sight"
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "ref",
+          "verdict",
+          "finding",
+          "standard",
+          "quality"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/Id"
+          },
+          "kind": {
+            "enum": [
+              "ssd_series",
+              "psd_series",
+              "ssd_short",
+              "passing_zone",
+              "intersection",
+              "overhead",
+              "sign_offset",
+              "summary"
+            ],
+            "description": "ssd_series = available stopping sight distance every 10 ft in one direction; psd_series = available passing sight distance every 10 ft in one direction; ssd_short = a stretch where the available stopping sight distance is under the requirement; passing_zone = a stretch where the painted passing/no-passing zone disagrees with the passing sight distance; intersection = departure sight triangle from a stopped minor-road vehicle (one approach, one look direction); overhead = the lowest above-ground object over the travelled way; sign_offset = lateral offset of a sign from the edge of the travelled way; summary = a road-wide summary of one check"
+          },
+          "ref": {
+            "$ref": "common.schema.json#/$defs/LinearRef",
+            "description": "Where the check applies: station, or station to station_end_ft"
+          },
+          "direction": {
+            "enum": [
+              "SB",
+              "NB",
+              "both"
+            ],
+            "description": "SB = southbound = up-station (lane right of the centre line, West); NB = northbound = down-station"
+          },
+          "speed_mph": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Speed setting the verdict uses: the posted limit (45 mph in Blaine) or the 55-mph statutory limit (625 ILCS 5/11-601)"
+          },
+          "measures": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "common.schema.json#/$defs/Measure"
+            },
+            "description": "Measured values, each with its unit and method"
+          },
+          "required": {
+            "type": "object",
+            "additionalProperties": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "description": "What the standard asks for, by speed: e.g. ssd_45, ssd_55, psd_55, K_55, isd_55"
+          },
+          "verdict": {
+            "enum": [
+              "meets",
+              "short",
+              "disagrees",
+              "not-checked",
+              "info"
+            ],
+            "description": "meets = satisfies the cited standard; short = falls short of it; disagrees = the paint or a sign disagrees with the measured need; not-checked = the data cannot answer (the reason is in the finding); info = descriptive"
+          },
+          "standard": {
+            "type": "string",
+            "description": "The exact standard, edition and section/table"
+          },
+          "finding": {
+            "type": "string",
+            "description": "Plain-language result for the engineer"
+          },
+          "quality": {
+            "$ref": "common.schema.json#/$defs/Quality"
+          },
+          "blocker": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "required": [
+              "kind"
+            ],
+            "properties": {
+              "kind": {
+                "enum": [
+                  "ground",
+                  "object"
+                ],
+                "description": "ground = the terrain (a crest, a bank); object = above-ground points (vegetation, a building, a vehicle, a post cluster)"
+              },
+              "ref": {
+                "$ref": "common.schema.json#/$defs/LinearRef"
+              },
+              "height_ft": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "description": "Height of the sight line above the ground where it is cut"
+              },
+              "what": {
+                "type": "string",
+                "description": "What the obstruction probably is (nearest catalogued asset, or 'vegetation (likely)')"
+              }
+            },
+            "additionalProperties": false
+          },
+          "series": {
+            "type": "object",
+            "required": [
+              "start_ft",
+              "step_ft",
+              "values"
+            ],
+            "properties": {
+              "start_ft": {
+                "type": "number"
+              },
+              "step_ft": {
+                "type": "number"
+              },
+              "values": {
+                "type": "array",
+                "items": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "description": "One value per step; null where the eye point is not covered"
+              },
+              "capped_at_ft": {
+                "type": "number",
+                "description": "Values equal to this mean 'at least this far' (the search limit)"
+              }
+            },
+            "additionalProperties": false
+          },
+          "setting": {
+            "type": "string",
+            "description": "The condition the result is for: 'leaf-off (as surveyed)' or 'full-foliage bound'"
+          },
+          "sign_class": {
+            "enum": [
+              "traffic",
+              "plaque",
+              "private",
+              "address",
+              "not a sign"
+            ],
+            "description": "traffic = MUTCD regulatory, warning or guide sign; plaque = supplemental plaque on a traffic sign's post; private = a non-highway sign; address = E911 address plate"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "records"
+  ]
+}

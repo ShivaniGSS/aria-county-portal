@@ -5,3 +5,12 @@ dist/
 *.local
 
 # Built site is deployed to the gh-pages branch
+
+# portal-v2
+/data/
+pipeline/.venv/
+__pycache__/
+app/node_modules/
+app/dist/
+pipeline/.cache/
+*.egg-info/

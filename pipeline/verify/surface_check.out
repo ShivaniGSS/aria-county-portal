@@ -1,0 +1,12 @@
+sections 918 paved 723 edges assumed (paved) 0
+cs_L: n 723 median 2.98 IQR 2.78..3.22 min 0.51 max 12.77
+cs_R: n 721 median 3.14 IQR 2.71..3.43 min -0.59 max 7.85
+drop_L: n 723 median 2.30 IQR 1.89..2.66 min -1.52 max 6.34
+drop_R: n 721 median 2.19 IQR 1.81..2.51 min -0.98 max 4.12
+sign convention check: cross slope L median and R median should both show fall away from the crown
+
+profile rows 917 grade pct: median -0.13, 99th |g| 4.07, max |g| 7.12
+ditch left: offset median -25.5 ft (IQR -47.8..-20.5); depth below crown median 2.25 ft (IQR 1.76..2.90), min -0.67
+ditch right: offset median 21.4 ft (IQR 19.6..25.5); depth below crown median 1.96 ft (IQR 1.53..2.44), min -0.39
+
+rut depth (0.1 mi, lane, paved) in: median 0.03 IQR 0.03..0.04 max 0.07

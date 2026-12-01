@@ -1,0 +1,538 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aria.example/contract/sections.schema.json",
+  "title": "Cross sections",
+  "description": "Cuts across the road with key widths and slopes.",
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/Envelope"
+    }
+  ],
+  "properties": {
+    "dataset": {
+      "const": "sections"
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "ref",
+          "points"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/Id"
+          },
+          "quality": {
+            "$ref": "common.schema.json#/$defs/Quality"
+          },
+          "provenance": {
+            "$ref": "common.schema.json#/$defs/Provenance"
+          },
+          "ref": {
+            "$ref": "common.schema.json#/$defs/LinearRef"
+          },
+          "points": {
+            "type": "array",
+            "description": "[offset_ft, z_ft] pairs; offsets from the section's reference point (add ref.offset_ft for the road centre line)",
+            "items": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "number"
+              }
+            }
+          },
+          "lane_width_ft": {
+            "type": "object",
+            "properties": {
+              "L": {
+                "$ref": "common.schema.json#/$defs/Measure"
+              },
+              "R": {
+                "$ref": "common.schema.json#/$defs/Measure"
+              }
+            }
+          },
+          "shoulder_width_ft": {
+            "type": "object",
+            "properties": {
+              "L": {
+                "$ref": "common.schema.json#/$defs/Measure"
+              },
+              "R": {
+                "$ref": "common.schema.json#/$defs/Measure"
+              }
+            },
+            "description": "Shoulder width. value null with the reason in method where it is not measured (Beaverton: no paved shoulder; the unpaved strip's outer line is not reliable)."
+          },
+          "cross_slope_pct": {
+            "type": "object",
+            "properties": {
+              "L": {
+                "$ref": "common.schema.json#/$defs/Measure"
+              },
+              "R": {
+                "$ref": "common.schema.json#/$defs/Measure"
+              }
+            }
+          },
+          "edge_dropoff_in": {
+            "type": "object",
+            "properties": {
+              "L": {
+                "$ref": "common.schema.json#/$defs/Measure"
+              },
+              "R": {
+                "$ref": "common.schema.json#/$defs/Measure"
+              }
+            },
+            "description": "Edge step at the pavement edge: pavement line fitted 0.5-3 ft inside, ground line 0.5-2.5 ft outside, their vertical gap at the edge (in, + = pavement higher). uncertainty (max) = change when the edge moves 0.17 ft (the ruler error) either way."
+          },
+          "edge_fall_pct": {
+            "description": "Slope of the ground 0.5-2.5 ft outside the pavement edge, % falling away from the road.",
+            "type": "object",
+            "properties": {
+              "L": {
+                "$ref": "common.schema.json#/$defs/Measure"
+              },
+              "R": {
+                "$ref": "common.schema.json#/$defs/Measure"
+              }
+            },
+            "additionalProperties": false
+          },
+          "ditch_depth_ft": {
+            "description": "Ground height at the pavement edge minus the lowest ground more than 2 ft beyond it in the section (checked against USGS 3DEP).",
+            "type": "object",
+            "properties": {
+              "L": {
+                "$ref": "common.schema.json#/$defs/Measure"
+              },
+              "R": {
+                "$ref": "common.schema.json#/$defs/Measure"
+              }
+            },
+            "additionalProperties": false
+          },
+          "ditch_offset_ft": {
+            "description": "Ditch bottom as an offset from the road centre line (L negative).",
+            "type": "object",
+            "properties": {
+              "L": {
+                "type": "number"
+              },
+              "R": {
+                "type": "number"
+              }
+            },
+            "additionalProperties": false
+          },
+          "foreslope_ratio": {
+            "description": "Foreslope from the pavement edge to the ditch bottom, run per unit rise (1V:nH, Roadside Design Guide); absent where the ditch is under 0.3 ft deep or beyond the LiDAR.",
+            "type": "object",
+            "properties": {
+              "L": {
+                "type": "object",
+                "required": [
+                  "value",
+                  "unit"
+                ],
+                "properties": {
+                  "value": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0
+                  },
+                  "unit": {
+                    "const": "H:1V"
+                  },
+                  "method": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "R": {
+                "type": "object",
+                "required": [
+                  "value",
+                  "unit"
+                ],
+                "properties": {
+                  "value": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0
+                  },
+                  "unit": {
+                    "const": "H:1V"
+                  },
+                  "method": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false
+          },
+          "pavement_edge_ft": {
+            "description": "Pavement edges as offsets from the road centre line (L negative; the frame of points + ref.offset_ft): LiDAR edge-line paint + 0.45 ft at every edge (photo ruler check: median abs error 0.17 ft); without paint, the photo-mask edge moved by the photo-to-LiDAR offset (flag edge-no-paint); flag edges-assumed when neither was found.",
+            "type": "object",
+            "properties": {
+              "L": {
+                "type": "number"
+              },
+              "R": {
+                "type": "number"
+              }
+            },
+            "additionalProperties": false
+          },
+          "shoulder_edge_ft": {
+            "description": "Outer edges of the shoulders as offsets from the road centre line (L negative), where measured; absent where not measured.",
+            "type": "object",
+            "properties": {
+              "L": {
+                "type": "number"
+              },
+              "R": {
+                "type": "number"
+              }
+            },
+            "additionalProperties": false
+          },
+          "traveled_way_edge_ft": {
+            "description": "Edge of the traveled way (the lanes: the LiDAR edge-line paint; without paint, the pavement edge less the asphalt past the paint) as an offset from the road centre line (L negative). Clear-zone distances are measured from here (Roadside Design Guide).",
+            "type": "object",
+            "properties": {
+              "L": {
+                "type": "number"
+              },
+              "R": {
+                "type": "number"
+              }
+            },
+            "additionalProperties": false
+          },
+          "backslope_ratio": {
+            "description": "Backslope from the ditch bottom to the top of the back slope, run per unit rise (1V:nH). value null with the reason in method where there is no backslope or its top is beyond the data. Method says whether the USGS 3DEP DEM was used beyond the LiDAR.",
+            "type": "object",
+            "properties": {
+              "L": {
+                "type": "object",
+                "required": [
+                  "value",
+                  "unit"
+                ],
+                "properties": {
+                  "value": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0
+                  },
+                  "unit": {
+                    "const": "H:1V"
+                  },
+                  "method": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "R": {
+                "type": "object",
+                "required": [
+                  "value",
+                  "unit"
+                ],
+                "properties": {
+                  "value": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0
+                  },
+                  "unit": {
+                    "const": "H:1V"
+                  },
+                  "method": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false
+          },
+          "backslope_height_ft": {
+            "description": "Height of the back slope: its top minus the ditch bottom, ft.",
+            "type": "object",
+            "properties": {
+              "L": {
+                "$ref": "common.schema.json#/$defs/Measure"
+              },
+              "R": {
+                "$ref": "common.schema.json#/$defs/Measure"
+              }
+            },
+            "additionalProperties": false
+          },
+          "backslope_top_ft": {
+            "description": "Top of the back slope as an offset from the road centre line (L negative).",
+            "type": "object",
+            "properties": {
+              "L": {
+                "type": "number"
+              },
+              "R": {
+                "type": "number"
+              }
+            },
+            "additionalProperties": false
+          },
+          "recoverable_width_ft": {
+            "description": "Recoverable width from the edge of the traveled way out to the first slope steeper than 1V:4H, ditch bottom (0.5 ft deep or more) or fixed object, ft. method says what ends it, or that it reaches the end of the LiDAR (a lower bound).",
+            "type": "object",
+            "properties": {
+              "L": {
+                "$ref": "common.schema.json#/$defs/Measure"
+              },
+              "R": {
+                "$ref": "common.schema.json#/$defs/Measure"
+              }
+            },
+            "additionalProperties": false
+          },
+          "clear_zone_ft": {
+            "description": "Suggested clear zone (AASHTO Roadside Design Guide 4th ed. 2011, Table 3-1) for the dataset's clear_zone_basis (design speed, traffic volume), by this side's slope, and how the recoverable width compares.",
+            "type": "object",
+            "properties": {
+              "L": {
+                "type": "object",
+                "required": [
+                  "from_ft",
+                  "to_ft",
+                  "slope_class",
+                  "status"
+                ],
+                "properties": {
+                  "from_ft": {
+                    "type": "number",
+                    "description": "Low end of the Roadside Design Guide's suggested clear-zone distance, ft from the edge of the traveled way"
+                  },
+                  "to_ft": {
+                    "type": "number",
+                    "description": "High end of the suggested distance, ft"
+                  },
+                  "slope_class": {
+                    "type": "string",
+                    "description": "The RDG Table 3-1 slope column used (foreslope edge to ditch; backslope where the ground rises)"
+                  },
+                  "status": {
+                    "enum": [
+                      "meets",
+                      "within-range",
+                      "short",
+                      "non-recoverable-slope",
+                      "critical-slope"
+                    ],
+                    "description": "recoverable width against the suggested range: at or over the high end, inside the range, under the low end; or a foreslope too steep for the table to give a distance"
+                  },
+                  "limit": {
+                    "type": "string",
+                    "description": "what ends the recoverable width"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "R": {
+                "type": "object",
+                "required": [
+                  "from_ft",
+                  "to_ft",
+                  "slope_class",
+                  "status"
+                ],
+                "properties": {
+                  "from_ft": {
+                    "type": "number",
+                    "description": "Low end of the Roadside Design Guide's suggested clear-zone distance, ft from the edge of the traveled way"
+                  },
+                  "to_ft": {
+                    "type": "number",
+                    "description": "High end of the suggested distance, ft"
+                  },
+                  "slope_class": {
+                    "type": "string",
+                    "description": "The RDG Table 3-1 slope column used (foreslope edge to ditch; backslope where the ground rises)"
+                  },
+                  "status": {
+                    "enum": [
+                      "meets",
+                      "within-range",
+                      "short",
+                      "non-recoverable-slope",
+                      "critical-slope"
+                    ],
+                    "description": "recoverable width against the suggested range: at or over the high end, inside the range, under the low end; or a foreslope too steep for the table to give a distance"
+                  },
+                  "limit": {
+                    "type": "string",
+                    "description": "what ends the recoverable width"
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false
+          },
+          "fixed_objects": {
+            "description": "Fixed objects inside the suggested clear zone (up to its high end), nearest first: poles, signs and mailboxes from assets.json, trees and unlisted pole-like columns from the LiDAR point tiles.",
+            "type": "object",
+            "properties": {
+              "L": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "station_ft",
+                    "offset_ft",
+                    "from_traveled_way_ft",
+                    "type",
+                    "source"
+                  ],
+                  "properties": {
+                    "station_ft": {
+                      "type": "number"
+                    },
+                    "offset_ft": {
+                      "type": "number",
+                      "description": "from the road centre line (L negative)"
+                    },
+                    "from_traveled_way_ft": {
+                      "type": "number"
+                    },
+                    "type": {
+                      "type": "string",
+                      "description": "utility pole, light pole, sign, mailbox, tree, pole-like column (not in assets)"
+                    },
+                    "source": {
+                      "type": "string"
+                    },
+                    "asset_id": {
+                      "type": "string"
+                    },
+                    "height_ft": {
+                      "type": "number"
+                    },
+                    "inside_low_end": {
+                      "type": "boolean",
+                      "description": "inside the low end of the suggested clear zone (else between the low and high ends)"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "R": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "station_ft",
+                    "offset_ft",
+                    "from_traveled_way_ft",
+                    "type",
+                    "source"
+                  ],
+                  "properties": {
+                    "station_ft": {
+                      "type": "number"
+                    },
+                    "offset_ft": {
+                      "type": "number",
+                      "description": "from the road centre line (L negative)"
+                    },
+                    "from_traveled_way_ft": {
+                      "type": "number"
+                    },
+                    "type": {
+                      "type": "string",
+                      "description": "utility pole, light pole, sign, mailbox, tree, pole-like column (not in assets)"
+                    },
+                    "source": {
+                      "type": "string"
+                    },
+                    "asset_id": {
+                      "type": "string"
+                    },
+                    "height_ft": {
+                      "type": "number"
+                    },
+                    "inside_low_end": {
+                      "type": "boolean",
+                      "description": "inside the low end of the suggested clear zone (else between the low and high ends)"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            },
+            "additionalProperties": false
+          },
+          "pavement_edge_spread_ft": {
+            "description": "Deprecated (2026-11-27): no longer published; the edge is paint + 0.45 ft with a measured error of 0.17 ft (dataset validation). Kept only so files built before then still validate.",
+            "type": "object",
+            "properties": {
+              "L": {
+                "type": "number",
+                "minimum": 0
+              },
+              "R": {
+                "type": "number",
+                "minimum": 0
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "clear_zone_basis": {
+      "type": "object",
+      "description": "What the clear-zone fields assume.",
+      "properties": {
+        "guide": {
+          "type": "string"
+        },
+        "design_speed_mph": {
+          "type": "number"
+        },
+        "speed_basis": {
+          "type": "string"
+        },
+        "adt": {
+          "type": "string"
+        },
+        "not_applied": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "records"
+  ]
+}

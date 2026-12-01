@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aria.example/contract/roughness.schema.json",
+  "title": "Roughness and ruts",
+  "description": "IRI per wheel path and rut depth at a fixed base length.",
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/Envelope"
+    }
+  ],
+  "properties": {
+    "dataset": {
+      "const": "roughness"
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "ref",
+          "lane",
+          "wheel_path",
+          "base_length_ft"
+        ],
+        "properties": {
+          "ref": {
+            "$ref": "common.schema.json#/$defs/LinearRef"
+          },
+          "wheel_path": {
+            "enum": [
+              "outer",
+              "inner",
+              "mean"
+            ],
+            "description": "Wheel path within the lane; mean = the average of both (MRI), as IDOT reports it"
+          },
+          "base_length_ft": {
+            "type": "number"
+          },
+          "iri_in_mi": {
+            "$ref": "common.schema.json#/$defs/Measure",
+            "description": "Null with the flag 'excluded:single-wheel-path-spike' (one 1-ft band off the IRI scale, a defect of the LiDAR surface) or 'excluded:wheel-path-misplaced' (the run's centre line sat more than 1 ft from the painted centre line, or the band lay past the LiDAR pavement edge, on 10 ft or more of the segment): withheld, the reason in the method."
+          },
+          "rut_in": {
+            "$ref": "common.schema.json#/$defs/Measure",
+            "description": "Rut depth, 6-ft straightedge, median of the 25-ft readings. Null with the flag 'no-measurable-rutting' means it was measured and is under the segment's detection limit (stated in the method), not that it is pending."
+          },
+          "noise_floor_in_mi": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "IRI that sensor noise alone would produce here"
+          },
+          "quality": {
+            "$ref": "common.schema.json#/$defs/Quality"
+          },
+          "lane": {
+            "enum": [
+              "L",
+              "R"
+            ],
+            "description": "Lane left or right of the centre line, looking up-station"
+          },
+          "iri_corrected_in_mi": {
+            "$ref": "common.schema.json#/$defs/Measure",
+            "description": "IRI with the LiDAR noise removed: sqrt(IRI^2 - noise floor^2). Verified on synthetic roads down to 1.2x the floor (docs/iri.md 3.5)."
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "records"
+  ]
+}

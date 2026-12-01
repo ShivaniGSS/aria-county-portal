@@ -1,0 +1,177 @@
+== 1. Asset dimensions outside physical or MUTCD ranges (audit 6.4)
+   id          cls   sta             dim  before                                                                  after
+00003     driveway   632 throat_width_ft  100.00 withheld: the smooth LiDAR strip runs 173 ft along the road, more than
+00023     driveway 10929 throat_width_ft    1.00 withheld: under 6 ft, narrower than a car; the mouth of the strip was 
+00039     driveway 15968 throat_width_ft   80.00 withheld: the smooth LiDAR strip runs 99 ft along the road, more than 
+00043     driveway 16021 throat_width_ft  103.00 withheld: the smooth LiDAR strip runs 125 ft along the road, more than
+00013     driveway  8263        width_ft    1.50 withheld: the photo outline is too small (under 50 sq ft) to be the en
+00026     driveway 13641        width_ft    2.01 withheld: the photo outline is too small (under 50 sq ft) to be the en
+00061     driveway 19610        width_ft    4.03 withheld: the photo outline is too small (under 50 sq ft) to be the en
+00036     driveway 15743        width_ft   98.01 withheld: over 80 ft; the photo outline takes in the road shoulder or 
+00063      turnout 19739        width_ft  136.48 withheld: over 80 ft; the photo outline takes in the road shoulder or 
+00041      turnout 15942 throat_width_ft  103.00 withheld: the smooth LiDAR strip runs 125 ft along the road, more than
+00257         sign  4852        width_ft    7.75                                                                   7.75
+00098 utility_pole  4899        lean_deg   12.16 withheld: the LiDAR pole trace and the photo disagree on the top by 6 
+00146 utility_pole 10797        lean_deg   16.75 withheld: the LiDAR pole trace and the photo disagree on the top by 11
+00168 utility_pole 13772        lean_deg   13.78 withheld: the LiDAR pole trace and the photo disagree on the top by 6 
+00186 utility_pole 16279        lean_deg   11.87 withheld: the LiDAR pole trace and the photo disagree on the top by 22
+00193 utility_pole 16679        lean_deg   11.62 withheld: the LiDAR pole trace and the photo disagree on the top by 13
+00112 utility_pole  6993     diameter_in   19.08 withheld: over 18 in; the circle fit took in an attachment or a post b
+00168 utility_pole 13772     diameter_in   18.48 withheld: the LiDAR pole trace and the photo disagree on the top by 6 
+00246        other    29 mount_height_ft    0.33 withheld: measured as a sign panel, which does not apply to a utility 
+00251        other  1706 mount_height_ft    0.84 withheld: measured as a sign panel, which does not apply to a utility 
+00253        other  4345 mount_height_ft    0.36 withheld: measured as a sign panel, which does not apply to a utility 
+00265        other  5237 mount_height_ft    0.34 withheld: measured as a sign panel, which does not apply to a utility 
+00266        other  5395 mount_height_ft    0.38 withheld: measured as a sign panel, which does not apply to a utility 
+00283        other  6953 mount_height_ft    0.32 withheld: measured as a sign panel, which does not apply to a utility 
+00289        other  9433 mount_height_ft    0.46 withheld: measured as a sign panel, which does not apply to a utility 
+00326        other 16267 mount_height_ft    0.31 withheld: measured as a sign panel, which does not apply to a utility 
+00336        other 19767 mount_height_ft    0.32 withheld: measured as a sign panel, which does not apply to a utility 
+
+27 values in the audit table; withheld now: 26; kept: 00257 width_ft
+
+-- every dimension withheld by the checks (all classes, rejected records included)
+driveway length_ft          25
+other mount_height_ft       21
+other width_ft              21
+turnout width_ft            15
+utility_pole diameter_in    11
+utility_pole height_ft      10
+utility_pole lean_deg       10
+driveway width_ft            7
+turnout length_ft            7
+driveway throat_width_ft     4
+mailbox mount_height_ft      2
+mailbox width_ft             2
+turnout throat_width_ft      1
+mailbox height_ft            1
+
+-- pole tops: LiDAR height vs the photo (top of the photo box, camera elevation + ray angle at the LiDAR distance)
+n 104; |photo - LiDAR| median 0.4 ft, 90th pct 1.9; 94 within 2 ft, 0 between 2 and 5 ft, 10 over 5 ft (the rule withholds over 3)
+   id     review  lidar  photo  diff  lean   dia     after
+00195   rejected  72.69   35.5 -37.2  1.96 15.12 withheld:
+00188   rejected  53.25   33.0 -20.3  8.31 19.68 withheld:
+00098  confirmed  36.96   31.2  -5.8 12.16 11.64 withheld:
+00104  confirmed  20.61   20.3  -0.3  6.31  6.84     20.61
+00208  confirmed  19.97   19.8  -0.2  0.68  6.84     19.97
+00241  confirmed  19.19   19.2  -0.0  2.09  6.48     19.19
+00242  confirmed  20.84   20.9   0.1  2.86  6.60     20.84
+00103  confirmed  20.73   21.3   0.6  5.77  7.44     20.73
+00235  confirmed  19.28   19.9   0.6  3.32  6.72     19.28
+00149  confirmed  24.46   26.1   1.6  2.56  8.16     24.46
+00102  confirmed  20.60   22.2   1.6  7.80  8.52      20.6
+00119  confirmed  33.46   35.2   1.8  2.72  9.48     33.46
+00221  confirmed  27.99   29.9   1.9  1.25  8.16     27.99
+00185  confirmed  45.89   47.8   1.9  1.35 13.56     45.89
+00168 unreviewed  19.65   25.9   6.3 13.78 18.48 withheld:
+00120 unreviewed  19.60   26.2   6.6  5.58 16.32 withheld:
+00146  confirmed  18.39   29.2  10.8 16.75 17.76 withheld:
+00165  confirmed  23.35   34.9  11.5  4.68 15.12 withheld:
+00193 unreviewed  18.30   31.7  13.4 11.62 14.28 withheld:
+00194 unreviewed  19.30   37.2  17.9  5.83 15.60 withheld:
+00186  confirmed  22.00   43.6  21.6 11.87 15.72 withheld:
+By eye (photos): every pole over 3 ft apart stands in or against tree canopy, or (00098) beside a pine with a line running off its top; the 8 poles the audit listed at 18-20 ft: 00208, 00235, 00241 agree with the photo within 0.6 ft (accurate short poles), 00120, 00146, 00168, 00193, 00194 are 6-18 ft short of the photo (withheld). None of the five 'leaning' poles (12-17 deg) shows a lean in the photos. 00112 (19.1 in): a sign post stands at the pole's foot.
+
+-- sign 00257 'width 7.75 ft': the photos show a three-board wooden 'Stone School Cemetery' sign, not an MUTCD panel.
+photo box width at the LiDAR depth, per view (a lower bound: seen at an angle): 5.7, 9.2, 6.5 ft; LiDAR 7.75 ft. Kept: consistent with the photo, and no MUTCD size applies to it.
+
+-- mailboxes: height outside 2.5-6.5 ft (USPS box bottom 41-45 in)
+  00089: 0.94 ft -> withheld: outside 2.5-6.5 ft; a mailbox box sits 41-45 in up (USPS), s
+
+-- driveway/turnout lengths at the edge of the LiDAR strip (flag continues_beyond_lidar_strip)
+  32 lengths withheld; they read 61.5-71 ft, i.e. the strip's own reach (62-71 ft), not the entrance
+
+== 2. Rut depth (roughness.json, lane means, paved)
+base 528 ft: before n 65, median 0.03 in, max 0.07; after: 64 'no measurable rutting', 1 with a number (median 0.07, max 0.07)
+base 100 ft: before n 357, median 0.04 in, max 0.74; after: 317 'no measurable rutting', 40 with a number (median 0.07, max 0.74)
+Detection limit: white height noise alone reads up to 55.4 in per ft of noise (99th pct, 3000 simulated 10-ft lanes); noise from each segment's IRI floor (32,000 in/mi per ft) -> limits 0.04-0.09 in (5-95 %).
+  lane L: 25-ft readings median 0.03 in; next-row rank correlation 0.37 (a real rut runs on for hundreds of ft); readings >= 0.25 in: 4.7%
+  lane R: 25-ft readings median 0.04 in; next-row rank correlation 0.27 (a real rut runs on for hundreds of ft); readings >= 0.25 in: 3.3%
+  100-ft lane means still over their limit, and what is within 60 ft:
+    6220-6320 L: 0.49 in; near: driveway 6272, turnout 6254, turnout 6288
+    6920-7020 L: 0.74 in; near: Coon Trail Rd 6997
+    8220-8320 R: 0.27 in; near: driveway 8263, turnout 8262, driveway 8298, turnout 8320
+    12220-12320 L: 0.21 in; near: Randall Rd 12289
+    12220-12320 R: 0.45 in; near: Randall Rd 12289
+    15720-15820 R: 0.54 in; near: driveway 15671, driveway 15743, driveway 15844, turnout 15803
+    15920-16020 L: 0.41 in; near: driveway 15968, turnout 15948, turnout 15942, turnout 15985, driveway 16021
+    16220-16320 L: 0.26 in; near: Blaine Rd 16236
+    16220-16320 R: 0.31 in; near: Blaine Rd 16236
+    19720-19820 R: 0.20 in; near: driveway 19684, turnout 19739, turnout 19864
+    20619-20719 L: 0.18 in; near: driveway 20686
+
+== 3. Surface of the last 110 ft (IDOT SURF_TYP 200 gravel from 228+50)
+LiDAR crown texture (median |2nd difference| of the 1-ft crown, in): paved 100+00-110+00 0.036; gravel 10+00-40+00 0.060; crossing 228+00-228+40 0.060; 228+50-229+00 0.120; 229+00-229+59 0.072
+Photos (by eye, full-resolution faces): Blue_T4_1661 (228+04) is on the Hunter Rd crossing; Blue_T4_1662 (228+52) looking ahead shows a dark, cracked, unmarked surface for the first few tens of feet; Blue_T4_1663 (229+04) and Blue_T4_1664 (229+58) looking back show loose light gravel under and behind the van, with a darker paved apron ending about 50 ft behind 1663 (ground-plane projection of the photo: about 228+53).
+Verdict: IDOT's gravel stands for the stretch; a short bituminous apron at the Hunter Rd crossing reaches about 228+50-228+90 (its end cannot be fixed closer from these photos). Surface tags unchanged.
+
+== 4. The off-scale 0.1-mile IRI (southbound = lane R)
+ from_ft  to_ft  iri_L_outer_in_mi  iri_L_inner_in_mi  iri_R_inner_in_mi  iri_R_outer_in_mi
+   20592  21120                115              114.0             2818.0              115.0
+ from_ft  to_ft  iri_L_outer_in_mi  iri_L_inner_in_mi  iri_R_inner_in_mi  iri_R_outer_in_mi
+   20700  20800                109               97.0               83.0              120.0
+   20800  20900                118              108.0               86.0               91.0
+   20900  21000                112              112.0            14213.0              113.0
+   21000  21100                130               83.0               84.0              114.0
+   21100  21200                187              110.0               93.0              140.0
+Chain 20,900-21,000 = station 20919 to 21019. The R-inner path lies -0.25 ft from the van's own track (centre line -2.30 ft): the band directly under the scanner's path.
+25-ft cross-sections 208+75-210+25 at the R-inner path: largest departure from a smooth crown 0.14 in (no bump in any section).
+Van speed over the run: 25.9 mph median, steady through 208+00-211+70 (photo stops every 1.41 s). Nearest crossings: Hunter Rd 22837; gravel joints at 47+50 and 228+50.
+Photos Blue_T4_1625-1629 (208+45-210+62), by eye: plain two-lane asphalt with a few cracks; no bridge, culvert headwall, crossing, vehicle or patch in the van's path.
+Cause, as far as the data on disk shows: one 1-ft band under the van's own track, in one 100-ft segment, reads 14,213 in/mi while the paths 3.6-5.6 ft either side read 112-113. Not a passing vehicle (it is under the van), not a bridge or crossing (none there), not the gravel joint (14,000 ft away), not an unfilled gap (a segment with a gap gets no IRI). The exact row cannot be shown: the 1-ft wheel-path profiles stay in the Colab run.
+  before: 100 ft 20919 R inner: 14213.0  flags ['unvalidated']
+  before: 100 ft 20919 R mean: 7163.0  flags ['unvalidated']
+  before: 528 ft 20611 R inner: 2818.0  flags ['unvalidated']
+  before: 528 ft 20611 R mean: 1466.0  flags ['unvalidated']
+  after: 100 ft 20919 R inner: withheld  flags ['unvalidated', 'excluded:single-wheel-path-spike']
+  after: 100 ft 20919 R mean: withheld  flags ['unvalidated', 'excluded:single-wheel-path-spike', 'no-measurable-rutting']
+  after: 528 ft 20611 R inner: withheld  flags ['unvalidated', 'excluded:single-wheel-path-spike']
+  after: 528 ft 20611 R mean: withheld  flags ['unvalidated', 'excluded:single-wheel-path-spike', 'no-measurable-rutting']
+
+== 5. Sign mounting heights (MUTCD 11th ed. 2A.15: rural, 5 ft from the bottom of the sign to the elevation of the near edge of the pavement; P6: a secondary sign mounted below another may be 1 ft lower)
+   id   sta   type  above_ground_before  above_edge_after  photo_above_edge  edge_below_crown  min_ft                           verdict
+00254  4740   R1-1                 4.60              3.33              3.37             -1.10     5.0 below the minimum (both readings)
+00259  4814  W4-4P                 4.71              3.36              3.99              0.43     4.0 below the minimum (both readings)
+00269  5522   W3-1                 4.75              5.31              5.90              0.37     5.0 meets the minimum (both readings)
+00295 11576   W2-1                 4.79              4.01              4.54              0.40     5.0 below the minimum (both readings)
+00296 11576 W16-8P                 4.90              4.12              4.12              0.40     4.0 meets the minimum (both readings)
+00307 13265 W16-8P                 4.96              3.63              3.83              0.42     4.0 below the minimum (both readings)
+00312 15273   R2-1                 4.31              3.52              3.81              0.50     5.0 below the minimum (both readings)
+00313 15284  W14-3                 4.83              4.31              4.74              0.39     5.0 below the minimum (both readings)
+00330 17152   R2-1                 4.51              1.95              2.30              0.49     5.0 below the minimum (both readings)
+00335 19747   D3-1                 3.26              3.23              3.49              0.72     NaN                not a traffic sign
+  00335: address (E911) plate on a short post at a driveway, not a D3-1: no MUTCD minimum
+  00312: R2-1 SPEED LIMIT 45 under the 'Blaine' sign; the panel bottom sits well below the camera horizon
+  00254: R1-1 STOP at the Manchester Rd junction
+  00313: W14-3 pennant (its second view is a different sign, an R2-1 '55')
+  00330: R2-1 SPEED LIMIT 45 under the 'Blaine' sign, in a field below the road
+  00259: W4-4P plaque under a STOP sign (secondary: 4-ft minimum)
+  00269: W3-1 STOP AHEAD diamond; bottom tip is the bottom of the sign
+  00295: W2-1 cross road diamond, plaque below it
+  00296: W16-8P street-name plaque under the W2-1 (secondary: 4-ft minimum)
+  00307: W16-8P street-name plaque under a W2-1 (secondary: 4-ft minimum)
+
+The app's low-sign rule (traffic or street-name/stop sign under 5 ft) on the rebuilt data: 21 signs (before: 10)
+   id   sta   sign  after  before                    flags
+00254  4740   R1-1   3.33    4.60 mount-height-datum-check
+00258  4814   R1-1   4.32    5.67                         
+00259  4814  W4-4P   3.36    4.71                         
+00261  5013   M1-6   4.78    6.40                         
+00271  6198   W2-2   4.48    6.61                         
+00272  6198 W16-8P   4.41    6.54                         
+00291  9705  W14-3   4.72    7.32                         
+00294 11236  W14-3   4.05    6.52                         
+00295 11576   W2-1   4.01    4.79                         
+00296 11576 W16-8P   4.12    4.90                         
+00306 13264   W2-1   4.70    6.03                         
+00307 13265 W16-8P   3.63    4.96                         
+00312 15273   R2-1   3.52    4.31                         
+00313 15284  W14-3   4.31    4.83                         
+00315 15482   W2-1   4.26    5.29                         
+00317 15482 W16-8P   4.21    5.24                         
+00330 17152   R2-1   1.95    4.51                         
+00335 19747   D3-1   3.23    3.26                         
+00338 22084   W3-1   4.40    6.60                         
+00340 22793  W4-4P   4.62    5.50                         
+00347 22870   R1-1   4.31    5.18 mount-height-datum-check
+Note: 00335 still passes the rule because the photo check of 21 Nov left its D3-1 label; the photos show an address plate.

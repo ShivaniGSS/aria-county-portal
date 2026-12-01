@@ -1,0 +1,15 @@
+code,stop,paser,note
+c00,CaledRD_T2_72,4,alligator left lane at side road
+c01,CaledRD_T2_109,5,patches and longit left lane
+c02,CaledRD_T2_147,4,patched/alligator left lane
+c03,CaledRD_T2_185,4,patches/alligator left lane
+c04,CaledRD_T2_223,5,sealed longit cracks
+c05,CaledRD_T2_261,6,"clean, side road"
+c06,CaledRD_T2_299,6,clean
+c10,CaledRD_T2_336,6,longit cracks
+c11,CaledRD_T2_374,6,centre and longit cracks
+c12,CaledRD_T2_412,6,"transverse, centre crack"
+c13,CaledRD_T2_450,5,transverse cracks both lanes
+c14,CaledRD_T2_488,6,cracks right lane
+c15,CaledRD_T2_526,6,centre crack
+c16,CaledRD_T2_564,6,clean

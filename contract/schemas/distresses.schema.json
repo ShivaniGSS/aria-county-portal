@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aria.example/contract/distresses.schema.json",
+  "title": "Pavement distresses",
+  "description": "Individual distresses, traced.",
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/Envelope"
+    }
+  ],
+  "properties": {
+    "dataset": {
+      "const": "distresses"
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "type",
+          "severity",
+          "ref",
+          "quantity",
+          "quality"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/Id"
+          },
+          "quality": {
+            "$ref": "common.schema.json#/$defs/Quality"
+          },
+          "provenance": {
+            "$ref": "common.schema.json#/$defs/Provenance"
+          },
+          "ref": {
+            "$ref": "common.schema.json#/$defs/LinearRef"
+          },
+          "geometry": {
+            "$ref": "common.schema.json#/$defs/Geometry"
+          },
+          "type": {
+            "enum": [
+              "alligator",
+              "block",
+              "longitudinal",
+              "transverse",
+              "longitudinal_transverse",
+              "edge",
+              "pothole",
+              "patching",
+              "raveling",
+              "rutting",
+              "bleeding",
+              "depression",
+              "other"
+            ],
+            "description": "longitudinal and transverse are recorded apart where the source can tell them apart; longitudinal_transverse is kept for sources that cannot (ASTM D6433 combines them)"
+          },
+          "severity": {
+            "enum": [
+              "L",
+              "M",
+              "H"
+            ]
+          },
+          "quantity": {
+            "$ref": "common.schema.json#/$defs/Measure"
+          },
+          "sample_unit": {
+            "type": "string",
+            "description": "Where the distress was seen, e.g. the photo stop and face, or the LiDAR window"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "records"
+  ]
+}

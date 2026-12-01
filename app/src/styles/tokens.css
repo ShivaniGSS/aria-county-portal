@@ -1,0 +1,49 @@
+/* Design tokens, taken from the wireframes (design canvas boards 00-11). Components use only these. */
+:root {
+  --font: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: var(--font);                       /* the wireframes use Inter with tabular figures throughout */
+  --fs-2xs: 10px; --fs-xs: 11px; --fs-sm: 12px; --fs-md: 13px; --fs-lg: 14px; --fs-xl: 16px; --fs-2xl: 17px; --fs-3xl: 22px;
+  --fw-regular: 400; --fw-medium: 500; --fw-semibold: 600;
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px; --sp-6: 32px;
+  --r-sm: 6px; --r-md: 8px; --r-lg: 10px; --r-xl: 12px; --r-card: 14px; --r-pill: 999px;
+  --header-h: 52px;
+  --focus-ring: 0 0 0 3px rgba(10, 102, 255, 0.35);
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.06);
+  --shadow-ctl: 0 1px 2px rgba(0, 0, 0, 0.06), 0 6px 20px rgba(0, 0, 0, 0.08);
+  --shadow-pop: 0 1px 2px rgba(0, 0, 0, 0.08), 0 12px 32px rgba(0, 0, 0, 0.12);
+  --shadow-float: var(--shadow-ctl);
+  --shadow-chip: 0 1px 2px rgba(0, 0, 0, 0.1), 0 4px 12px rgba(0, 0, 0, 0.08);
+  --dur-fast: 120ms; --dur: 200ms; --ease: cubic-bezier(.2, .7, .2, 1);
+
+  --bg: #F2F2F0;
+  --surface: #FFFFFF;
+  --surface-2: #F7F7F5;
+  --surface-sunken: #F4F4F2;
+  --pressed: #F0F0EE;
+  --glass: #FFFFFF;
+  --glass-dark: rgba(20, 20, 20, 0.6);
+  --border: #EBEBE8;
+  --border-strong: #E3E3DF;
+  --hairline: #F0F0EE;
+  --text: #1F1F1F;
+  --text-2: #3D3D3A;
+  --text-3: #5C5C58;
+  --muted: #737373;
+  --accent: #0A66FF;
+  --accent-hover: #0050CC;
+  --accent-soft: #F5F8FF;
+  --on-accent: #FFFFFF;
+  --media-bg: #1F1F1F;
+  --view-bg: #ECECE8;
+  --plan-bg: #F4F3EF;
+  --alert: #D4580F;
+  --alert-text: #C2410C;
+  --alert-soft: #FDF0E7;
+  --warn: #C2410C; --ok: #1E7F4F;
+
+  /* severity: never the only cue; always paired with a label */
+  --sev-l: #E3B341; --sev-m: #E07A2E; --sev-h: #B42318;
+  /* condition, 5 steps good -> poor (colour-blind safe ramp) */
+  --cond-1: #1E7F4F; --cond-2: #7DB35A; --cond-3: #E3B341; --cond-4: #E07A2E; --cond-5: #B42318;
+  color-scheme: light;
+}

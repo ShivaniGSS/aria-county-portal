@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aria.example/contract/photo_stations.schema.json",
+  "title": "Photo stations",
+  "description": "360-degree capture points and how to fetch their images.",
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/Envelope"
+    }
+  ],
+  "properties": {
+    "dataset": {
+      "const": "photo_stations"
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "ref",
+          "geometry",
+          "images"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/Id"
+          },
+          "quality": {
+            "$ref": "common.schema.json#/$defs/Quality"
+          },
+          "provenance": {
+            "$ref": "common.schema.json#/$defs/Provenance"
+          },
+          "ref": {
+            "$ref": "common.schema.json#/$defs/LinearRef"
+          },
+          "geometry": {
+            "$ref": "common.schema.json#/$defs/Geometry"
+          },
+          "captured_at": {
+            "$ref": "common.schema.json#/$defs/DateTime"
+          },
+          "heading_deg": {
+            "type": "number"
+          },
+          "elevation_ft": {
+            "type": "number"
+          },
+          "images": {
+            "type": "object",
+            "required": [
+              "kind",
+              "url"
+            ],
+            "properties": {
+              "kind": {
+                "enum": [
+                  "cube",
+                  "equirect"
+                ]
+              },
+              "url": {
+                "type": "string",
+                "description": "URL or template; {face} is replaced by 0-5 for cube"
+              },
+              "blurred": {
+                "type": "boolean",
+                "description": "Faces and plates blurred"
+              }
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "records"
+  ]
+}

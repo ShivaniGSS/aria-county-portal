@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aria.example/contract/pointcloud.schema.json",
+  "title": "Point cloud",
+  "description": "A streamable point cloud covering the road corridor, and the top-down LiDAR intensity image made from it.",
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/Envelope"
+    }
+  ],
+  "properties": {
+    "dataset": {
+      "const": "pointcloud"
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "format",
+          "url",
+          "crs"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/Id"
+          },
+          "quality": {
+            "$ref": "common.schema.json#/$defs/Quality"
+          },
+          "provenance": {
+            "$ref": "common.schema.json#/$defs/Provenance"
+          },
+          "format": {
+            "enum": [
+              "copc",
+              "ept",
+              "potree2",
+              "ariapt1-tiles",
+              "intensity-png-tiles"
+            ],
+            "description": "ariapt1-tiles = point tiles along the drive (format in pipeline/colab/aria_lidar/web_export.py); intensity-png-tiles = top-down intensity image tiles in the drive's station/offset frame"
+          },
+          "url": {
+            "type": "string",
+            "description": "Path of the file or tile index, relative to the county folder"
+          },
+          "points": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "corridor_ft": {
+            "type": "number"
+          },
+          "bounds": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 6,
+            "maxItems": 6
+          },
+          "crs": {
+            "type": "string"
+          },
+          "vertical_datum": {
+            "type": "string"
+          },
+          "station_from_ft": {
+            "type": "number"
+          },
+          "station_to_ft": {
+            "type": "number"
+          },
+          "tiles": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "pixel_ft": {
+            "type": "number",
+            "description": "Ground size of one image pixel"
+          },
+          "spacing_ft": {
+            "type": "number",
+            "description": "Point spacing (one point per cube of this size)"
+          },
+          "offset_ft": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2,
+            "description": "Coverage either side of the drive, left (negative) and right"
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "tone": {
+            "type": "object",
+            "description": "How the image brightness was evened out (image tiles only)",
+            "properties": {
+              "method": {
+                "type": "string"
+              },
+              "step_before": {
+                "type": "number"
+              },
+              "step_after": {
+                "type": "number"
+              },
+              "done_on": {
+                "$ref": "common.schema.json#/$defs/DateTime"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "records"
+  ]
+}

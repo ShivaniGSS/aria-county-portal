@@ -1,0 +1,57 @@
+Beaverton Rd photo ruler: 48 edges (22 LT, 26 RT), strata {'agree': 18, 'disagree': 16, 'near2in': 14}
+   measured 44, edge not visible 4; read twice 36, once 8
+   views median +78.05, IQR +66.43 to +91.05 px/ft (60+ only); stripe width as read median +4.20, IQR +3.84 to +4.56 in, LiDAR median +3.70, IQR +3.70 to +3.80 in (read wider by the blur of the photo)
+
+1. PASS 1 (all resolutions, second read from another stop at 15-40 px/ft) - why only 60+ px/ft is used
+   pass 1 reads 73: asphalt past the paint median +0.31, IQR +0.26 to +0.54 ft
+   same edge, best view minus the second stop's blurrier view: median +0.06, IQR -0.01 to +0.17 ft (n 30); the narrow band merges into the stripe's blur, so low-resolution reads run short
+   pass-1 edges also in pass 2: 9
+
+2. RULER REPEATABILITY (read 1 vs read 2, independent windows 2.6 ft apart)
+   n 36: difference median -0.03, IQR -0.09 to +0.02 ft; |difference| median 0.05, 75% under 0.13, 90% under 0.23 ft; within 0.15 ft: 78%
+   |diff| > 0.4: 84+69.80 RT  0.27 vs 2.24  (warmer speckled surface from ~+0.08 | crisp; speckled asphalt continues to ~+2.2 then turf (apron?))
+   |diff| > 0.4: 94+44.70 LT  0.24 vs 0.65  (narrow lighter band then brown | low confidence; light band to ~+0.58)
+   excluding those 2 (one a paved apron in one window only; one an ambiguous read): r = 0.82, |difference| median 0.05 ft; single-read precision about 0.08 ft (sd/sqrt 2)
+   by stripe-width ruler median +0.46, IQR +0.28 to +0.56 ft; same reads in rectified ground ft (no stripe scaling) median +0.49, IQR +0.33 to +0.57 ft
+
+3. METHODS AGAINST THE RULER (ft past the paint centre; bias = method - ruler; MAE = median |method - ruler|)
+   photo masks, per edge            n 44  method median +0.72  bias +0.28  MAE 0.30  within 0.25 ft 41%  r +0.14
+   photo local median (500 ft)      n 44  method median +0.75  bias +0.32  MAE 0.32  within 0.25 ft 36%  r -0.05
+   current published edge           n 44  method median +0.75  bias +0.32  MAE 0.32  within 0.25 ft 36%  r -0.05
+   LiDAR trace (edges_lidar.py)     n 44  method median +0.56  bias +0.17  MAE 0.22  within 0.25 ft 57%  r -0.17
+   LiDAR brightness change          n 32  method median +0.98  bias +0.68  MAE 0.68  within 0.25 ft 6%  r -0.09
+      same 32 edges, ruler median +0.46
+   (the current published edge IS the photo local median wherever there is LiDAR paint, which is every edge here)
+   paint + 0.30 ft (constant)              n 44  bias -0.16  MAE 0.16  within 0.25 ft 75%
+   paint + 0.40 ft (constant)              n 44  bias -0.05  MAE 0.13  within 0.25 ft 82%
+   paint + 0.45 ft (constant)              n 44  bias -0.01  MAE 0.17  within 0.25 ft 84%
+   paint + 0.50 ft (constant)              n 44  bias +0.04  MAE 0.17  within 0.25 ft 77%
+   paint + 0.55 ft (constant)              n 44  bias +0.10  MAE 0.18  within 0.25 ft 59%
+   paint + 0.80 ft (constant)              n 44  bias +0.35  MAE 0.35  within 0.25 ft 23%
+   paint + 1.00 ft (constant)              n 44  bias +0.54  MAE 0.54  within 0.25 ft 5%
+   paint + ruler median, leave-one-out (const 0.46)  bias +0.00  MAE 0.18  within 0.25 ft 84%
+   by stratum (ruler median | trace bias | photo-local bias):
+     agree     n 18  ruler +0.46  trace +0.20  photo local +0.25  photo mask +0.26
+     disagree  n 14  ruler +0.32  trace +0.14  photo local +0.32  photo mask +0.29
+     near2in   n 12  ruler +0.48  trace +0.08  photo local +0.48  photo mask +0.55
+     side L    n 19  ruler +0.28  trace +0.30  photo local +0.57
+     side R    n 25  ruler +0.51  trace +0.06  photo local +0.17
+   the ruler varies edge to edge (median +0.46, IQR +0.28 to +0.56); does any method follow it? r above. Edge-by-edge correlation:
+     ruler vs photo mask r = +0.14, vs trace r = -0.17, vs photo local r = -0.05
+
+4. EDGE STEP AT THE RULER EDGES (in; + = pavement above the ground)
+   current published (photo local median)   n 44  median +0.40, IQR -0.20 to +1.02;  at or over 2 in: 2
+   at the ruler edge                        n 44  median -0.05, IQR -0.45 to +0.30;  at or over 2 in: 0
+   at the LiDAR trace                       n 44  median +0.09, IQR -0.47 to +0.47;  at or over 2 in: 0
+   at paint + 0.45 ft                       n 44  median +0.08, IQR -0.20 to +0.46;  at or over 2 in: 0
+   |published step - step at the ruler edge|: median +0.41, IQR +0.19 to +0.84 in; over 0.5 in at 48%
+   near-2-in stratum (n 12): published median +1.50, IQR +1.18 to +1.82 -> at the ruler edge median +0.36, IQR +0.20 to +0.79; at or over 2 in 2 -> 0
+
+5. WHOLE ROAD, step at or over 2 in under each edge method (paved edges with LiDAR paint, roadside_fix_check.csv)
+   current published (photo local median)   n 1402  median +0.10, IQR -0.40 to +0.60;  at or over 2 in:  33 (2.4%)
+   LiDAR trace                              n 1403  median -0.03, IQR -0.62 to +0.36;  at or over 2 in:   2 (0.1%)
+   paint + 0.40 ft                          n 1403  median -0.07, IQR -0.51 to +0.30;  at or over 2 in:   4 (0.3%)
+   paint + 0.45 ft                          n 1403  median -0.07, IQR -0.54 to +0.30;  at or over 2 in:   4 (0.3%)
+   paint + 0.50 ft                          n 1403  median -0.07, IQR -0.55 to +0.32;  at or over 2 in:   4 (0.3%)
+   paint + 0.55 ft                          n 1403  median -0.07, IQR -0.58 to +0.30;  at or over 2 in:   5 (0.4%)
+   paint + 0.80 ft                          n 1402  median +0.04, IQR -0.48 to +0.54;  at or over 2 in:  15 (1.1%)

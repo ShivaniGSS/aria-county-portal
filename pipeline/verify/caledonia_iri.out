@@ -1,0 +1,13 @@
+IDOT rated section: 27119 ft; IRI / CRS / surface / surface year: [(72, 7.2, 500, '1990'), (72, 7.2, 500, '1994'), (72, 7.2, 630, '1990')]
+
+0.1mi segments on the IDOT-rated section (drive 2, both lanes):
+lane  segments  length_ft  mri_measured  mri_noise_removed  median  p10   p90  floor_median
+   L        49      25872         128.0              121.3   109.4 94.1 173.6          39.0
+   R        51      26928         134.1              125.9   117.1 92.0 169.0          45.5
+  both lanes, noise removed: mean 124 in/mi vs IDOT 72
+
+100ft segments on the IDOT-rated section (drive 2, both lanes):
+lane  segments  length_ft  mri_measured  mri_noise_removed  median  p10   p90  floor_median
+   L       269      26900         128.5              121.4   108.4 81.8 164.2          39.0
+   R       272      27200         134.4              125.7   115.7 83.7 162.6          43.8
+  both lanes, noise removed: mean 124 in/mi vs IDOT 72
