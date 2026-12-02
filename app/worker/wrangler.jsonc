@@ -1,0 +1,18 @@
+// The assistant's Worker (index.ts). From app/:
+//   try it here   npx wrangler@4 dev -c worker/wrangler.jsonc      (key from worker/.dev.vars, never committed)
+//   check types   npx wrangler@4 types -c worker/wrangler.jsonc worker/worker-configuration.d.ts && npx tsc -p worker
+//   put it online npx wrangler@4 deploy -c worker/wrangler.jsonc   then once: npx wrangler@4 secret put ANTHROPIC_API_KEY -c worker/wrangler.jsonc
+// Then build the site with VITE_CHAT_URL set to the Worker's address (app/.env.production).
+{
+  "name": "aria-assistant",
+  "main": "index.ts",
+  "compatibility_date": "2026-11-01",
+  "vars": {
+    // the sites whose pages may ask, comma separated
+    "ALLOWED_ORIGINS": "https://shivanigss.github.io",
+    // calls to the model in a day from everyone together; a question takes about 5
+    "DAILY_CAP": "300"
+  },
+  "durable_objects": { "bindings": [{ "name": "LIMITS", "class_name": "ChatLimits" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["ChatLimits"] }]
+}

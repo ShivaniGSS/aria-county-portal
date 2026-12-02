@@ -344,7 +344,7 @@ export function StripSheet(p: SheetProps) {
         <button type="button" aria-label="Next sheet" disabled={p.sheet >= p.sheets - 1} onClick={() => p.onSheet(p.sheet + 1)}>›</button></div>
       <div className="strip__bar">
         {p.picked ? <><span className="strip__drop" aria-hidden="true" /><strong>{p.picked.title} · {sta(p.picked.station_ft)}</strong><span className="strip__muted">{p.picked.detail}</span></>
-          : <><strong>{sta(from)} to {sta(to)}</strong><span className="strip__muted">1,000 ft · orange marks are ditch low spots (Plan › Low spots); click one for its finding</span></>}
+          : <><strong>{sta(from)} to {sta(to)}</strong><span className="strip__muted">1,000 ft · orange marks are ditch low spots (Safety › Low spots); click one for its finding</span></>}
       </div>
     </div>
   )

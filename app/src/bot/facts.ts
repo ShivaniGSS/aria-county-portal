@@ -10,7 +10,7 @@ import { TOOL_LAYERS } from '../next/layers'
 import { condition } from '../next/layers/pavement'
 import type { Layer, LayerCtx } from '../next/layers/types'
 import { allFindings, stations } from '../next/pages/v2/reports/findings'
-import { LINES, layerOf, linePieces } from '../next/roadLines'
+import { LINES, layerOf, lineText } from '../next/roadLines'
 import { BASE, PAGES as SHELL_PAGES, pageHref } from '../next/Shell'
 import { DEFAULTS } from '../next/standards'
 import { sideLabel, surveyWords } from '../next/useRoad'
@@ -98,8 +98,7 @@ const overview: Run = (d, _i, led, out) => {
   if (cross.length) add(`Cross streets by station: ${cross.map(x => `${x.name} at ${sta(x.station_ft)}`).join(', ')}.`)
   if (c.surface.length) add(`Surface by station: ${c.surface.map(s => `${s.type} from ${sta(s.from_ft)} to ${sta(s.to_ft)}`).join(', ')}.`)
   for (const l of LINES) {
-    const text = linePieces(c, l).map(p => (typeof p === 'string' ? p : p.red)).join('')
-    add(`Road page, ${l.label}: ${text}`, { href: pageHref(d.roadId, 'explore', null, l.tool), label: `Explore › ${l.label}` })
+    add(`Road page, ${l.label}: ${lineText(c, l)}`, { href: pageHref(d.roadId, 'explore', null, l.tool), label: `Explore › ${l.label}` })
   }
 }
 
@@ -266,7 +265,7 @@ const costs: Run = (d, input, led, out) => {
   const mode = String(input.dollars) as Money
   if (!(mode in MONEY)) throw new Bad(`dollars is "inflated", "plain" or "npv", not "${String(input.dollars)}".`)
   const hs = horizons(f), last = f.years[f.years.length - 1] ?? f.start_year, n = last - f.start_year + 1
-  const here = { href: `#${BASE}/road/${d.roadId}/costs${mode === 'inflated' ? '' : `?money=${mode}`}`, label: `Cost estimates, ${MONEY[mode]}` }
+  const here = { href: `#${BASE}/road/${d.roadId}/costs${mode === 'inflated' ? '' : `?money=${mode}`}`, label: `Cost Estimates, ${MONEY[mode]}` }
   const add = (t: string) => out.facts.push(led.add(t, here))
   const total = (p: Forecast['plans'][number], high = false) => usd(spentBy(f, p, mode, last, high))
   const first = f.plans[0], final = f.plans[f.plans.length - 1]
@@ -276,15 +275,15 @@ const costs: Run = (d, input, led, out) => {
     : mode === 'plain' ? `${f.price_year} prices, as if every job were bid in ${f.price_year}. No inflation, no discounting.`
     : `Present value in ${f.start_year}: the inflated cost of each job (${rate(inflation)} a year), discounted back to ${f.start_year} at ${rate(discount)} a year.`
   if (!first || !final) { add('This road has no work plans yet.'); return }
-  add(`Cost estimates, ${f.start_year} to ${last}, "${MONEY[mode]}" dollars: ${first.label} costs ${total(first)} over ${n} years. ${final.label} costs ${total(final)}. ${note}`)
-  add('These are estimates from a forecast, not bids. "What these figures rest on" on the Cost estimates page lists every input with its source.')
+  add(`Cost Estimates, ${f.start_year} to ${last}, "${MONEY[mode]}" dollars: ${first.label} costs ${total(first)} over ${n} years. ${final.label} costs ${total(final)}. ${note}`)
+  add('These are estimates from a forecast, not bids. "What these figures rest on" on the Cost Estimates page lists every input with its source.')
   const label = new Map(f.treatments.map(t => [t.key, t.label]))
   for (const p of f.plans) {
-    add(`Plan "${p.label}"${p.detail ? ` (${p.detail})` : ''}, total spent, ${MONEY[mode]}: ${[...hs.map(x => `${usd(spentBy(f, p, mode, x.year))} by ${x.year}`), ...(hs.some(x => x.year === last) ? [] : [`${total(p)} by ${last}`])].join(', ')}.`)
+    add(`Plan "${p.label}"${p.detail ? ` (${p.detail})` : ''}, total spent from ${f.start_year}, ${MONEY[mode]}: ${[...hs.map(x => `${usd(spentBy(f, p, mode, x.year))} by ${x.year} (${x.n} years)`), ...(hs.some(x => x.year === last) ? [] : [`${total(p)} by ${last} (${n} years)`])].join(', ')}.`)
     if (p.jobs.length) add(`Plan "${p.label}", the work by year, ${MONEY[mode]}, each to the nearest $1,000: ${p.jobs.map(j => `${j.year} ${label.get(j.treatment) ?? j.treatment} on ${j.miles.toFixed(1)} mi, $${(Math.round((j.cost * factor(f, mode, j.year)) / 1000) * 1000).toLocaleString('en-US')}`).join('; ')}.`)
     if (p.caveat) add(`Plan "${p.label}", caveat: ${p.caveat}`)
   }
-  add(`No work until that year, the cost to restore the whole road in that one year, ${MONEY[mode]}: ${hs.map(x => { const v = restoreAt(f, mode, x.year); return `${v === undefined ? 'not estimated' : usd(v)} in ${x.year}` }).join(', ')}.`)
+  add(`No work until that year (${f.start_year} is year 1), the cost to restore the whole road in that one year, ${MONEY[mode]}: ${hs.map(x => { const v = restoreAt(f, mode, x.year); return `${v === undefined ? 'not estimated' : usd(v)} in ${x.year} (year ${x.n})` }).join(', ')}.`)
 }
 
 const GROUP: Record<Forecast['inputs'][number]['group'], string> = { measured: 'measured on this road', borrowed: 'borrowed', assumed: 'assumed', not_used: 'not used' }

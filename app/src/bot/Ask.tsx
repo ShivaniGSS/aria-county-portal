@@ -1,4 +1,4 @@
-// The assistant on the Road page: a greeting, what ARIA is in two lines, and a box that puts a question to the survey.
+// The assistant on the Road page: a greeting, what ARIA is in a line, and a box that puts a question to the survey.
 // An answer appears only after it has been checked (agent.ts); under it are the places it opens and the survey lines
 // it rests on. The conversation stays while the engineer visits the pages an answer opens.
 import { useEffect, useRef, useState, type FormEvent } from 'react'
@@ -45,10 +45,7 @@ export function Ask({ roadId, name, data, loaded }: Props) {
   return (
     <section className="ask" aria-label="Ask ARIA">
       <h1 className="ask__hi">Hi, {VIEWER}.</h1>
-      <p className="ask__what">ARIA measures every mile of your county's roads from a survey drive and holds it against the standards: pavement, roadside, sight lines and signs.</p>
-      <p className="ask__what">{there === false
-        ? 'See what needs work, where, and what the pavement will cost. Open any row to see it on the road.'
-        : 'See what needs work, where, and what the pavement will cost. Ask below, or open any row to see it on the road.'}</p>
+      <p className="ask__what">ARIA has measured every mile of your county road network and is providing you with conditions on: pavement, roadside, sight distance, and signs.</p>
 
       {count > 0 && (
         <ol className="ask__thread">

@@ -1,6 +1,6 @@
 // The multi-page portal at #/next/...; the road page at #/road/... stays as it was.
 // A road has five pages: Road (what the survey shows), Explore (the photo and the engineer's view with layered tools),
-// Forecast (the pavement's condition if no work is done), Cost estimates (what the work plans spend) and Reports. The old discipline pages (Pavement, Roadside, Sight & curves, Signs & markings) are tools of Explore now.
+// Forecast (the pavement's condition if no work is done), Cost Estimates (what the work plans spend) and Reports. The old discipline pages (Pavement, Roadside, Sight & curves, Signs & markings) are tools of Explore now.
 import { Navigate, Route, Routes, useLocation, useParams } from 'react-router-dom'
 import { RoadsPage } from '../pages/RoadsPage'
 import { SettingsPage } from './pages/Pages'

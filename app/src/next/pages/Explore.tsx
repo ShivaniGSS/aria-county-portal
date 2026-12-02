@@ -1,4 +1,4 @@
-// Explore: the photo and the engineer's view with the toolbar as it was (Plan, Section, Strip, Pavement, Assets, 2D/3D,
+// Explore: the photo and the engineer's view with the toolbar (Safety, Roadside, Alignment, Pavement, Assets, 2D/3D,
 // Scale, Measure, Point cloud). Each tool carries a row of layer chips; a layer is one check run over the whole road.
 // Built to the canvas "ARIA layered tools".
 import { useMemo } from 'react'

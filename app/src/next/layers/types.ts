@@ -1,4 +1,4 @@
-// Layered tools: each tool of the engineer's view (Plan, Section, Strip, Pavement, Assets) carries a row of layer chips.
+// Layered tools: each tool of the engineer's view (Safety, Roadside, Alignment, Pavement, Assets; keys plan, section, strip) carries a row of layer chips.
 // A layer is one check run over the whole road. It draws itself on the view (in station and offset, so the 2D plan and
 // the 3D model draw it alike), puts one row on the station track, lists the places worth a look (what "Next" steps
 // through) and says its answer on the card. Colours: ink = measured, red only past a standard, pale = not measured.
@@ -53,6 +53,9 @@ export interface LayerCtx {
 /** One row on the station track, drawn in station units on x and y0..y0+h px (TrackChart). */
 export type TrackRow = (c: LayerCtx, y0: number, h: number) => ReactNode
 
+/** one line of a card's list; clicking it moves to its station */
+export interface Item { station_ft: number; text: string }
+
 export interface LayerCard {
   where: string
   title: string
@@ -79,6 +82,8 @@ export interface Layer {
   places: (c: LayerCtx) => Decision[]
   /** the card at the station you are at */
   card: (c: LayerCtx, st: number) => LayerCard
+  /** the card's numbered list, one line per thing past the standard (the Road page's figure opens the card on it) */
+  items?: (c: LayerCtx) => Item[]
   /** opening this layer goes here when the URL gives no station */
   start?: (c: LayerCtx) => number | undefined
   /** asset classes shown on the view with this layer (Assets tool); undefined = the tool's default */

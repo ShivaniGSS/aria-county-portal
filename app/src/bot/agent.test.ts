@@ -64,15 +64,15 @@ describe.runIf(HAS_DATA)('a conversation with the assistant', () => {
     expect(s.reviewed).toHaveLength(2)
   })
 
-  it('still lets the model answer the second reading after two rewrites for figures', async () => {
-    const s = scripted([call('road_overview'), text(WRONG), text(WRONG), text(RIGHT), text(RIGHT)], [{ ok: false, problems: ['Line 1 calls the road long; the fact does not.'] }, OK]), c = new Conversation('beaverton-rd')
+  it('still lets the model answer the second reading after three rewrites for figures', async () => {
+    const s = scripted([call('road_overview'), text(WRONG), text(WRONG), text(WRONG), text(RIGHT), text(RIGHT)], [{ ok: false, problems: ['Line 1 calls the road long; the fact does not.'] }, OK]), c = new Conversation('beaverton-rd')
     const a = await c.ask('How long is the road?', data, s.transport)
     expect(a.verbatim).toBe(false)
     expect(s.reviewed).toHaveLength(2)
   })
 
   it('shows the survey lines word for word when no answer can be confirmed, and keeps the drafts out of the history', async () => {
-    const s = scripted([call('road_overview'), text(WRONG), text(WRONG), text(WRONG), text('Noted.')]), c = new Conversation('beaverton-rd')
+    const s = scripted([call('road_overview'), text(WRONG), text(WRONG), text(WRONG), text(WRONG), text('Noted.')]), c = new Conversation('beaverton-rd')
     const a = await c.ask('How long is the road?', data, s.transport)
     expect(a.verbatim).toBe(true)
     expect(a.lines[0]!.text).toBe('I could not confirm an answer against the survey, so here is what the survey says, word for word:')
@@ -108,7 +108,7 @@ describe.runIf(HAS_DATA)('a conversation with the assistant', () => {
   })
 
   it('accepts a figure the engineer typed in an earlier question, and no other', async () => {
-    const s = scripted([text('The survey has nothing at 61+40.'), text('As asked, 61+40.'), text('It is 61+41.'), text('It is 61+41.'), text('It is 61+41.')]), c = new Conversation('beaverton-rd')
+    const s = scripted([text('The survey has nothing at 61+40.'), text('As asked, 61+40.'), text('It is 61+41.'), text('It is 61+41.'), text('It is 61+41.'), text('It is 61+41.')]), c = new Conversation('beaverton-rd')
     expect((await c.ask('Anything at 61+40?', data, s.transport)).verbatim).toBe(false)
     expect((await c.ask('Which station did I ask about?', data, s.transport)).verbatim).toBe(false)
     expect((await c.ask('And the next one?', data, s.transport)).verbatim).toBe(true)

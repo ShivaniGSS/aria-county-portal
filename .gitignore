@@ -14,3 +14,8 @@ app/node_modules/
 app/dist/
 pipeline/.cache/
 *.egg-info/
+
+# the assistant's Worker: local key, local state, generated types
+.dev.vars
+.wrangler/
+worker-configuration.d.ts

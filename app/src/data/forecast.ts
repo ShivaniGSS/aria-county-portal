@@ -1,4 +1,4 @@
-// What the Forecast and Cost estimates pages read off forecast.json: the rating by year with no work, the miles that
+// What the Forecast and Cost Estimates pages read off forecast.json: the rating by year with no work, the miles that
 // need each kind of work, and what the plans have spent by a year. The dataset's costs are in dollars of its
 // price_year; inflation and the discount rate are applied here, from the dataset's own rates.
 import type { Forecast, ForecastSegment } from '../contract'

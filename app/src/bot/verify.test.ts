@@ -8,6 +8,7 @@ const FACTS: Cited[] = [
   { id: 'F4', text: 'Plan "Overlay at 4", the work by year, each to the nearest $1,000: 2027 2 in overlay on 0.6 mi, $105,000; 2030 2 in overlay on 2.3 mi, $439,000.' },
   { id: 'F5', text: 'Finding, Sign mounted low at 47+40, RT (West): R1-1 · 3.3 ft to the bottom of the sign. Standard: 5 ft minimum · MUTCD 11th ed. 2A.15.' },
   { id: 'F6', text: 'Road page, Section: 15 foreslopes steeper than 1:3. About 129 sides between 1:3 and 1:4.' },
+  { id: 'F7', text: 'Plan "Overlay at 4" (every stretch stays at 5 or better), total spent from 2027, Inflation adjusted: $0.62M by 2031 (5 years), $1.00M by 2046 (20 years).' },
   { id: 'G4', text: 'A red figure opens the place it is about.' },
 ]
 const get = (id: string) => FACTS.find(f => f.id === id)
@@ -83,6 +84,16 @@ describe('the program check on an answer', () => {
   it('reads a count written as a word', () => {
     expect(check('Three painted edges step down 2 in or more. [F2]').ok).toBe(true)
     expect(check('Seven painted edges step down 2 in or more. [F2]').ok).toBe(false)
+  })
+
+  it('takes a period from the fact that names it, and no count or hedge of the answer\'s own', () => {
+    const asked = 'What will it cost over the next 20 years?'
+    expect(check('Over the 20 years from 2027, "Overlay at 4" spends $1.00M by 2046. [F7]', asked).problems).toEqual([])
+    expect(check('"Overlay at 4" spends $0.62M in the first 5 years. [F7]', asked).ok).toBe(true)
+    expect(check('These are the totals spent from 2027 through 2046:', asked).problems[0]).toMatch(/^Line 1 states 2027, 2046 but cites no fact/)
+    expect(check('Two plans keep the road in good condition by 2046. [F7]', asked).problems[0]).toMatch(/^Line 1: 2 is not in \[F7\] as written/)
+    expect(check('By 2046, about 20 years out, the plan has spent $1.00M. [F7]', asked).problems[0]).toContain('"about 20"')
+    expect(check('"Overlay at 4" spends $1.00M in the first 15 years. [F7]', asked).ok).toBe(false)
   })
 
   it('rejects an empty answer and markdown', () => {

@@ -45,6 +45,12 @@ export const sight: Layer = {
     return place(`hill-${Math.round(m)}`, 'sight', `Hill at ${sta(m)} hides the road ${dirs.length > 1 ? 'both ways' : dirs[0]}`, m, undefined,
       `${g.map(sees).join('; ')} needed to stop at ${g[0]!.speed_mph ?? 55} mph.${stopNear(c, m) ? ' At a stop sign, where traffic is stopping anyway.' : ''}`, SSD_RULE)
   }),
+  items: c => ssd(c).map(r => {
+    const b = r.blocker, s = b?.ref?.station_ft, need = r.required?.ssd_setting
+    const cause = b?.kind === 'ground' ? (s != null && crests(c).some(g => s >= g.ref.station_ft - 60 && s <= end(g, 0) + 60) ? 'crest vertical curve' : 'ground or bank') : (b?.what ?? 'not recorded')
+    return { station_ft: (r.ref.station_ft + end(r, 10)) / 2,
+      text: `${sta(r.ref.station_ft)} to ${sta(end(r, 10))} ${r.direction === 'SB' ? 'southbound' : 'northbound'} · ${r.speed_mph ?? 55} mph · ${cause} · provided ${val(r.measures?.available_ft) ?? '–'} ft, needed ${need ?? '–'} ft${((r as { quality?: { flags?: string[] } }).quality?.flags ?? []).includes('stop-approach') ? ' · approaching a stop sign' : ''}` }
+  }),
   card: (c, st) => {
     const g = hills(c).find(h => h.some(r => st >= r.ref.station_ft - 150 && st <= end(r, 10) + 150))
     const n = ssd(c).length, nh = hills(c).length

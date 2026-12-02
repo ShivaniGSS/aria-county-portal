@@ -28,6 +28,8 @@ const low = (c: LayerCtx) => new Set(c.decisions.filter(d => d.kind === 'sign-lo
 const close = (c: LayerCtx) => c.sight.filter(r => r.kind === 'sign_offset' && r.verdict === 'short')
 /** the sign a sign-offset record is about: the sign standing within a foot of it */
 const signAt = (c: LayerCtx, s: number, o?: number) => of(c, ['sign']).find(a => Math.abs(a.ref.station_ft - s) < 1 && (o == null || Math.abs((a.ref.offset_ft ?? 0) - o) < 1.5))
+/** the signs mounted low or standing closer to the road than MUTCD advises, by asset id */
+export const deficientSigns = (c: LayerCtx) => new Set([...low(c), ...close(c).map(r => signAt(c, r.ref.station_ft, r.ref.offset_ft)?.id).filter((x): x is string => !!x)])
 const tickRow = (c: LayerCtx, y0: number, h: number, items: Asset[], red: Set<string> = new Set()) => <>
   <line x1={0} x2={c.length} y1={y0 + h / 2} y2={y0 + h / 2} stroke="#D6D6D0" vectorEffect="non-scaling-stroke" />
   {items.map(a => <rect key={a.id} x={a.ref.station_ft - c.length / 1600} width={c.length / (red.has(a.id) ? 600 : 1000)} y={(a.ref.offset_ft ?? 0) < 0 ? y0 + 2 : y0 + h / 2 + 1} height={h / 2 - 3}
@@ -48,7 +50,7 @@ export const signs: Layer = {
       }),
     }
   },
-  track: (c, y0, h) => { const red = new Set([...low(c), ...close(c).map(r => signAt(c, r.ref.station_ft, r.ref.offset_ft)?.id).filter((x): x is string => !!x)]); return tickRow(c, y0, h, of(c, ['sign']), red) },
+  track: (c, y0, h) => tickRow(c, y0, h, of(c, ['sign']), deficientSigns(c)),
   trackLabel: 'Ticks: every sign, east above the line, west below. Red: mounted low or closer than advised.',
   places: c => {
     const lows = c.decisions.filter(d => d.kind === 'sign-low')
@@ -104,7 +106,7 @@ const inventory = (key: string, label: string, cls: Asset['class'][], what: stri
   },
 })
 
-export const poles = inventory('poles', 'Poles', ['utility_pole', 'light_pole'], 'pole', 'Placed and measured in the LiDAR (height, lean, distance from the edge). Poles close to the road are on Section › Objects in it.')
+export const poles = inventory('poles', 'Poles', ['utility_pole', 'light_pole'], 'pole', 'Placed and measured in the LiDAR (height, lean, distance from the edge). Poles close to the road are on Roadside › Objects in it.')
 export const mailboxes = inventory('mailboxes', 'Mailboxes', ['mailbox'], 'mailbox', 'Placed in the LiDAR from the photo detections.')
 export const driveways = inventory('driveways', 'Driveways', ['driveway', 'turnout'], 'driveway', 'Driveways and field turnouts, from the photos; width at the road from the LiDAR.')
 export const guardrail: Layer = {

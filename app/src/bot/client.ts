@@ -1,8 +1,8 @@
-// The page's side of the assistant: the two calls to the server (server/chat.ts), and the conversation each road keeps
+// The page's side of the assistant: the two calls to the server (server/core.ts), and the conversation each road keeps
 // while the engineer moves between pages.
 import { useSyncExternalStore } from 'react'
 import { Conversation, type Answer, type Reply, type Review, type Transport } from './agent'
-import { CHAT_URL } from './config'
+import { CHAT_URLS } from './config'
 import type { BotData } from './facts'
 
 const DOWN = 'The assistant can\'t be reached right now. The survey pages are unaffected.'
@@ -10,9 +10,25 @@ const FAILED = 'That question could not be answered just now. The survey pages a
 /** a failure whose words are written for the engineer */
 class Unreachable extends Error {}
 
+let found: Promise<string | null> | undefined
+/** the first server that says it is ready. A static copy of the portal with no Worker behind it has none. */
+function where(): Promise<string | null> {
+  return found ??= (async () => {
+    for (const url of CHAT_URLS) {
+      const there = await fetch(url).then(r => (r.ok ? r.json() : null)).then(j => (j as { ready?: unknown } | null)?.ready === true).catch(() => false)
+      if (there) return url
+    }
+    return null
+  })()
+}
+/** whether a server is there to answer */
+export const ready = (): Promise<boolean> => where().then(url => url !== null)
+
 async function post<T>(body: unknown, has: (json: unknown) => boolean): Promise<T> {
+  const url = await where()
+  if (!url) throw new Unreachable(DOWN)
   let res: Response
-  try { res = await fetch(CHAT_URL, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }) } catch { throw new Unreachable(DOWN) }
+  try { res = await fetch(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }) } catch { throw new Unreachable(DOWN) }
   const json = await res.json().catch(() => null) as { message?: unknown } | null
   if (!res.ok || !has(json)) throw new Unreachable(typeof json?.message === 'string' ? json.message : DOWN)
   return json as T
@@ -21,12 +37,6 @@ async function post<T>(body: unknown, has: (json: unknown) => boolean): Promise<
 export const server: Transport = {
   answer: messages => post<Reply>({ mode: 'answer', messages }, j => Array.isArray((j as Reply | null)?.content)),
   review: (question, answer, facts) => post<Review>({ mode: 'review', question, answer, facts }, j => typeof (j as Review | null)?.ok === 'boolean' && Array.isArray((j as Review).problems)),
-}
-
-let asked: Promise<boolean> | undefined
-/** whether a server is there to answer. A static copy of the portal has none. */
-export function ready(): Promise<boolean> {
-  return asked ??= fetch(CHAT_URL).then(r => (r.ok ? r.json() : null)).then(j => (j as { ready?: unknown } | null)?.ready === true).catch(() => false)
 }
 
 export interface Turn { id: number; question: string; state: 'working' | 'done' | 'error'; progress: string; answer?: Answer; error?: string }

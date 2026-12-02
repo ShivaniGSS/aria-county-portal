@@ -26,7 +26,7 @@ export interface Answer {
 }
 
 /** rewrites allowed after the program check finds a figure it cannot confirm, and after the second reading objects */
-const FIXES = 2
+const FIXES = 3
 const OBJECTIONS = 2
 const SHOWN_VERBATIM = 8
 const REVIEW_FACTS = 60

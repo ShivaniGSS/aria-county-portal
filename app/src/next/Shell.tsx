@@ -14,7 +14,7 @@ export const PAGES = [
   { key: 'road', label: 'Road' },
   { key: 'explore', label: 'Explore' },
   { key: 'forecast', label: 'Forecast' },
-  { key: 'costs', label: 'Cost estimates' },
+  { key: 'costs', label: 'Cost Estimates' },
   { key: 'reports', label: 'Reports' },
 ] as const
 /** the pages in the header, and the discipline pages they replaced (old links still land on the right tool) */

@@ -2,7 +2,7 @@
 // place card instead). It says the answer in one sentence with the colour key; how it was measured opens under
 // "How measured". With two layers on, the second one's answer rides under the first.
 import { useCallback, useEffect, useState } from 'react'
-import type { LayerCard } from './types'
+import type { Item, LayerCard } from './types'
 import { useFoldOutside } from '../../ui/useFoldOutside'
 
 /** the first sentence, and the rest (a full stop followed by a capital or a digit ends a sentence) */
@@ -12,10 +12,11 @@ export function lead(text: string): [string, string] {
 }
 
 /** bar: one line under the layer chips (title, Details, close); Details opens the rest under it */
-export function LayerCardView({ card, second, onClose, bar }: { card: LayerCard; second?: { label: string; card: LayerCard }; onClose: () => void; bar?: boolean }) {
-  const [folded, setFolded] = useState(!!bar)
+/** items: the layer's numbered list (open: the card starts open on it); onItem moves to an item's station, `at` is the station shown */
+export function LayerCardView({ card, second, onClose, bar, items, onItem, at, open }: { card: LayerCard; second?: { label: string; card: LayerCard }; onClose: () => void; bar?: boolean; items?: Item[]; onItem?: (s: number) => void; at?: number; open?: boolean }) {
+  const [folded, setFolded] = useState(!!bar && !open)
   const [how, setHow] = useState(false)
-  useEffect(() => setFolded(!!bar), [card.title, bar])
+  useEffect(() => setFolded(!!bar && !open), [card.title, bar, open])
   const fold = useCallback(() => setFolded(true), [])
   const ref = useFoldOutside(!folded, fold, !!bar)
   const [first, rest] = lead(card.body)
@@ -34,6 +35,8 @@ export function LayerCardView({ card, second, onClose, bar }: { card: LayerCard;
       {!folded && <>
         <p className="ecard__lead">{first}</p>
         {card.legend && <ul className="lcard__legend">{card.legend.map(l => <li key={l.label}><span style={{ background: l.color }} aria-hidden="true" />{l.label}</li>)}</ul>}
+        {!!items?.length && <ol className="lcard__items">{items.map(it => (
+          <li key={it.station_ft}><button type="button" className={at != null && Math.abs(at - it.station_ft) < 1 ? 'is-here' : undefined} onClick={() => onItem?.(it.station_ft)}>{it.text}</button></li>))}</ol>}
         {second && <p className="ecard__lead lcard__second"><strong className={second.card.over ? 'is-over' : undefined}>{second.label}: {second.card.title}.</strong> {lead(second.card.body)[0]}</p>}
         {more && <button type="button" className="lcard__how" aria-expanded={how} onClick={() => setHow(h => !h)}>{how ? 'Hide how measured' : 'How measured'}</button>}
         {how && <>

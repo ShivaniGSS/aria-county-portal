@@ -1,4 +1,4 @@
-// Forecast and Cost estimates: two pages in one frame. Left, the 360° photo over the LiDAR image, to say where you
+// Forecast and Cost Estimates: two pages in one frame. Left, the 360° photo over the LiDAR image, to say where you
 // are; right, one graph or table; under both, the Explore footer with the PASER rating of every tenth-mile.
 // Built to the canvas "ARIA forecast page". Every figure comes from the road's forecast dataset (`aria forecast`).
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
@@ -267,7 +267,7 @@ function AgeGraph({ f, year, survey }: { f: Forecast; year: Year; survey: string
   )
 }
 
-/* ---------- Cost estimates: what each plan has spent by a year ---------- */
+/* ---------- Cost Estimates: what each plan has spent by a year ---------- */
 
 const MONEY: { key: Money; label: string }[] = [{ key: 'inflated', label: 'Inflation adjusted' }, { key: 'plain', label: 'Not adjusted' }, { key: 'npv', label: 'NPV' }]
 const PLAN_LINE = [{ stroke: '#1F1F1F', width: 3 }, { stroke: '#8A8A85', width: 3 }, { stroke: '#1F1F1F', width: 2, dash: '6 5' }]
@@ -285,7 +285,7 @@ function CostsPane({ f, onAbout }: { f: Forecast; onAbout: () => void }) {
     : mode === 'plain' ? `${f.price_year} prices, as if every job were bid in ${f.price_year}. No inflation, no discounting.`
     : `Present value in ${f.start_year}: the inflated cost of each job (${rate(inflation)} a year), discounted back to ${f.start_year} at ${rate(discount)} a year.`
   return (
-    <Pane eyebrow={`Cost estimates · ${f.start_year} to ${last}`}
+    <Pane eyebrow={`Cost Estimates · ${f.start_year} to ${last}`}
       title={first && final ? `${first.label} costs ${total(first)} over ${n} years. ${final.label} costs ${total(final)}.` : 'No work plans for this road yet'}
       sub={note} view={view} onView={setView} about="What these figures rest on" onAbout={onAbout}
       how={view === 'graph'
@@ -360,5 +360,5 @@ export function ForecastPage() {
 }
 
 export function CostsPage() {
-  return <Frame page="costs" name="Cost estimates" pane={(f, _survey, about) => <CostsPane f={f} onAbout={about} />} />
+  return <Frame page="costs" name="Cost Estimates" pane={(f, _survey, about) => <CostsPane f={f} onAbout={about} />} />
 }

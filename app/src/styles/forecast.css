@@ -1,4 +1,4 @@
-/* Forecast and Cost estimates: the Explore frame with a narrower left column (photo over LiDAR) and one pane on the right. */
+/* Forecast and Cost Estimates: the Explore frame with a narrower left column (photo over LiDAR) and one pane on the right. */
 .road.fc-road { grid-template-columns: minmax(300px, 30%) 1fr; }
 .fc-left { display: grid; grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-3); min-height: 0; }
 .fc-left > * { min-height: 0; }

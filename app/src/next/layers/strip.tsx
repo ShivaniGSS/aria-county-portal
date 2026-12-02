@@ -1,4 +1,4 @@
-// Strip layers: Crests and sags, Grades, Curves. The Strip tool shows the plan-and-profile sheet; the layer picks what
+// Alignment layers (tool key "strip"): Crests and sags, Grades, Curves. The Alignment tool shows the plan-and-profile sheet; the layer picks what
 // the track and the card follow.
 import { sta } from '../../data/format'
 import { TRACK } from '../TrackChart'
@@ -29,6 +29,10 @@ export const curvesV: Layer = {
   trackLabel: 'Line: centre-line elevation. Red dots: crests too short for 55 mph.',
   places: c => shortCrests(c).map(g => place(g.id.replace(/^.*:/, ''), 'sight', `Crest K ${val(g.measures.K)}, needs ${g.required?.K_55}`, g.ref.station_ft, end(g, 0),
     `${sta(g.ref.station_ft)} to ${sta(end(g, 0))}: ${val(g.measures.g1_pct)?.toFixed(1)}% to ${val(g.measures.g2_pct)?.toFixed(1)}% over ${val(g.measures.length_ft)} ft.${(g.quality?.flags ?? []).includes('stop-approach') ? ' At a stop, where traffic is stopping.' : ''}`, K_RULE)),
+  items: c => shortCrests(c).map(g => {
+    const v = g.speed_mph ?? 55, K = g.required?.[`K_${v}`], S = g.required?.[`ssd_${v}`]
+    return { station_ft: mid(g), text: `${sta(g.ref.station_ft)} to ${sta(end(g, 0))} · crest vertical curve · ${v} mph · K ${val(g.measures.K) ?? '–'}, needed ${K ?? '–'} · sight distance provided ${val(g.measures.ssd_provided_ft) ?? '–'} ft, needed ${S ?? '–'} ft${(g.quality?.flags ?? []).includes('stop-approach') ? ' · at a stop' : ''}` }
+  }),
   card: (c, st) => {
     const g = vc(c).find(x => st >= x.ref.station_ft - 50 && st <= end(x, 0) + 50), n = shortCrests(c).length, l = profileLine(c, 0, 44)
     const whole = `${plural(vc(c).length, 'vertical curve')}; ${n} crest${n === 1 ? '' : 's'} too short for 55 mph. Elevation ${Math.round(l.lo)} to ${Math.round(l.hi)} ft.`

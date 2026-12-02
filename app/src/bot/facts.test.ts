@@ -2,7 +2,7 @@ import { writeFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { average, horizons } from '../data/forecast'
 import { TOOL_LAYERS } from '../next/layers'
-import { LINES, linePieces } from '../next/roadLines'
+import { LINES, lineText } from '../next/roadLines'
 import { Ledger, runTool, type BotData } from './facts'
 import { ASSET_CLASSES, GUIDE, LAYERS, PAGES, TOOLS } from './spec'
 import { HAS_DATA, loadRoad } from './testctx'
@@ -51,7 +51,7 @@ describe.runIf(HAS_DATA)('the assistant\'s tools on Beaverton Rd', () => {
 
   it('says what the Road page says, line for line', () => {
     const text = run('road_overview').text
-    for (const l of LINES) expect(text).toContain(`Road page, ${l.label}: ${linePieces(road.ctx, l).map(p => (typeof p === 'string' ? p : p.red)).join('')}`)
+    for (const l of LINES) expect(text).toContain(`Road page, ${l.label}: ${lineText(road.ctx, l)}`)
     expect(text).toContain('4.35 mi')
     expect(text).toContain('0+00 to 229+58')
   })
@@ -59,6 +59,12 @@ describe.runIf(HAS_DATA)('the assistant\'s tools on Beaverton Rd', () => {
   it('says what the Forecast page says', () => {
     const f = road.forecast!, hs = horizons(f), near = hs[0]!.year, far = hs[hs.length - 1]!.year
     expect(run('forecast', { year: '' }).text).toContain(`With no work the road averages PASER ${average(f, near)!.toFixed(1)} in ${near} and ${average(f, far)!.toFixed(1)} in ${far}.`)
+  })
+
+  it('names the period behind each total on the Cost Estimates page, as the page does', () => {
+    const f = road.forecast!, text = run('costs', { dollars: 'inflated' }).text
+    for (const h of horizons(f)) expect(text).toContain(` by ${h.year} (${h.n} years)`)
+    expect(text).toContain(`total spent from ${f.start_year}, Inflation adjusted`)
   })
 
   it('turns down what is not on the road', () => {

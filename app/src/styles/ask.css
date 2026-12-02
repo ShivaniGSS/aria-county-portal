@@ -45,7 +45,7 @@
 @keyframes ask-pulse { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .ask__status::before { animation: none; } }
 
-/* "What the survey shows" while a conversation is open: its head becomes one line that unfolds the table in place */
+/* "Highway Asset Conditions" while a conversation is open: its head becomes one line that unfolds the table in place */
 .sum__bar { display: flex; align-items: baseline; gap: 12px; width: 100%; max-width: 1240px; margin: 0 auto; padding: 13px 18px; border: 0; border-radius: 12px; background: var(--surface); font: inherit; color: var(--text); text-align: left; cursor: pointer; }
 .sum__bar:hover { background: #FAFAF8; }
 .sum__bar:focus-visible { outline: 0; box-shadow: var(--focus-ring); }

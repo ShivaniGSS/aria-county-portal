@@ -118,7 +118,7 @@ export function RoadPage({ header, overlays, items, noun = 'decision', start, ch
 
   // layered tools: the chips of the tool that's on, the one or two layers picked (the first is the default)
   const lctx = layers?.ctx
-  // the ditch low spots of Plan › Low spots, as the strip sheet's marks (its own ditch-low rule is QA only)
+  // the ditch low spots of Safety › Low spots, as the strip sheet's marks (its own ditch-low rule is QA only)
   const lowSpots = useMemo<Decision[]>(() => (lctx?.drainage ?? []).filter(d => d.kind === 'low_point').map(d => {
     const left = (d.ref.offset_ft ?? 0) < 0, dep = (d.depth_ft as { value?: number } | undefined)?.value
     return { id: `ditch-${left ? 'left' : 'right'}-${Math.round(d.ref.station_ft)}`, kind: 'ditch-low', audience: 'portal', station_ft: d.ref.station_ft,
@@ -149,12 +149,12 @@ export function RoadPage({ header, overlays, items, noun = 'decision', start, ch
   useEffect(() => setLayerCard(true), [activeKeys.join(), overlay])
   const pickTool = (o: Overlay) => {
     setOverlay(o)
-    if (layers) { setDec(null); setParams(prev => { const n = new URLSearchParams(prev); n.set('tool', o); n.delete('layer'); n.delete('dec'); return n }, { replace: true }) }
+    if (layers) { setDec(null); setParams(prev => { const n = new URLSearchParams(prev); n.set('tool', o); n.delete('layer'); n.delete('dec'); n.delete('list'); return n }, { replace: true }) }
   }
   const pickLayer = (k: string, add: boolean) => {
     const next = add ? (activeKeys.includes(k) ? (activeKeys.length > 1 ? activeKeys.filter(x => x !== k) : activeKeys) : [activeKeys[0]!, k].filter(Boolean).slice(0, 2)) : [k]
     setDec(null)
-    setParams(prev => { const n = new URLSearchParams(prev); n.set('tool', overlay); n.set('layer', next.join(',')); n.delete('dec'); return n }, { replace: true })
+    setParams(prev => { const n = new URLSearchParams(prev); n.set('tool', overlay); n.set('layer', next.join(',')); n.delete('dec'); n.delete('list'); return n }, { replace: true })
   }
   const layerClasses = layers && overlay === 'assets' && active.length ? active.flatMap(l => l.classes ?? []) : null
   const queue = layers ? layerPlaces : decisions
@@ -282,9 +282,9 @@ export function RoadPage({ header, overlays, items, noun = 'decision', start, ch
   }
 
   const OVERLAYS: { key: Overlay; label: string; ready: boolean }[] = [
-    { key: 'plan', label: 'Plan', ready: !!available?.profile },
-    { key: 'section', label: 'Section', ready: !!available?.sections },
-    { key: 'strip', label: 'Strip', ready: !!available?.profile },
+    { key: 'plan', label: 'Safety', ready: !!available?.profile },
+    { key: 'section', label: 'Roadside', ready: !!available?.sections },
+    { key: 'strip', label: 'Alignment', ready: !!available?.profile },
     { key: 'pavement', label: 'Pavement', ready: !!available?.roughness },
     { key: 'assets', label: 'Assets', ready: true },
   ]
@@ -376,7 +376,8 @@ export function RoadPage({ header, overlays, items, noun = 'decision', start, ch
               )}
               {layers && lctx && active[0] && !current && !selected && layerCard && (
                 <div className="ansbar">
-                  <LayerCardView bar card={active[0].card(lctx, at)} second={active[1] ? { label: active[1].label, card: active[1].card(lctx, at) } : undefined} onClose={() => setLayerCard(false)} />
+                  <LayerCardView bar card={active[0].card(lctx, at)} second={active[1] ? { label: active[1].label, card: active[1].card(lctx, at) } : undefined} onClose={() => setLayerCard(false)}
+                    items={active[0].items?.(lctx)} at={st ?? undefined} open={params.get('list') === '1'} onItem={s => { setDec(null); setCut(null); setSheet(null); set({ st: s, sel: null }) }} />
                 </div>
               )}
             </div>

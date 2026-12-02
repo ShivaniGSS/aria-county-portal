@@ -107,7 +107,7 @@ export const ditch: Layer = {
   card: (c, st) => {
     const s = near(c, st), here = s ? SIDES.map(([k]) => ({ k, v: side(s, 'ditch_depth_ft', k) })).filter(x => x.v != null) : []
     return { where: s ? sta(s.ref.station_ft) : sta(st), title: here.length ? here.map(x => `${sideWord(c, x.k)} ${x.v!.toFixed(1)} ft`).join(' · ') : 'No ditch here',
-      body: 'Low spots where water collects are on the Plan tool.', note: DITCH_RULE }
+      body: 'Low spots where water collects are on the Safety tool.', note: DITCH_RULE }
   },
 }
 
@@ -172,8 +172,10 @@ const objects = (c: LayerCtx): Obj[] => {
     .filter(o => { const id = o.asset_id ?? `${o.station_ft}:${o.offset_ft}`; if (seen.has(id)) return false; seen.add(id); return true })
     .sort((a, b) => a.station_ft - b.station_ft)
 }
+/** the trees and poles inside the clear zone */
+export const hazardObjects = (c: LayerCtx) => objects(c).filter(hazard)
 /** trees and poles inside the clear zone */
-export const hazards = (c: LayerCtx) => objects(c).filter(hazard).length
+export const hazards = (c: LayerCtx) => hazardObjects(c).length
 export const objectsIn: Layer = {
   key: 'objects', tool: 'section', label: 'Objects in it',
   headline: c => { const n = hazards(c); return { text: `${n}`, over: n > 0 } },
