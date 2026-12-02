@@ -1,7 +1,7 @@
 // Everything one road page of the multi-page portal reads, loaded once per page (the fetches are cached across pages).
 import { useMemo } from 'react'
 import { findDecisions } from '../data/decisions'
-import { useDataset, useManifest } from '../data/source'
+import { settled, useDataset, useManifest } from '../data/source'
 import { useLidarTiles } from '../engineer/lidar'
 import { sideNames } from '../engineer/naming'
 import type { StationTable } from '../map/along'
@@ -55,6 +55,8 @@ export function useRoad(roadId: string | undefined) {
   const surface = road?.surface as { from_ft: number; to_ft: number; type: string }[] | undefined
   const missing = manifest.status === 'ready' && !manifest.data.roads.some(r => r.id === roadId)
   return { manifest, road, table, stations, assets, sections, markings, roughness, profile, contours, lidar, names, decisions, surface, qa, missing,
+    /** whether every dataset the checks read has finished loading */
+    loaded: settled(manifest, roadDs, assetDs, sectionDs, markDs, roughDs, profileDs),
     datum: profileDs.status === 'ready' ? profileDs.data.vertical_datum : undefined,
     survey: roadId ? (surveyFromManifest(manifest.status === 'ready' ? manifest.data.roads.find(r => r.id === roadId)?.datasets : undefined) ?? SURVEY[roadId]) : undefined, markingsCheck: markDs.status === 'ready' ? markDs.data.validation : undefined }
 }

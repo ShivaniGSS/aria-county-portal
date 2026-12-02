@@ -1,9 +1,10 @@
 /// <reference types="vitest/config" />
-import { defineConfig, type Plugin } from 'vite'
+import { defineConfig, loadEnv, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import { createReadStream, cpSync, existsSync, statSync } from 'node:fs'
 import { extname, join, normalize, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { chatHandler } from './server/chat.ts'
 
 // Built datasets live in ../data (written by the pipeline). Dev serves them at /data; build copies them into dist.
 const ROOT = fileURLToPath(new URL('.', import.meta.url))
@@ -29,9 +30,24 @@ function portalData(): Plugin {
   }
 }
 
+// The Road page's assistant: /api/chat on the dev and preview servers. The key comes from ANTHROPIC_API_KEY in
+// .env.local (never committed, never in the built site); without it the page shows no ask box.
+function chatApi(): Plugin {
+  let handle: ReturnType<typeof chatHandler> = chatHandler({})
+  return {
+    name: 'aria-chat',
+    config(_, { mode }) {
+      const env = loadEnv(mode, ROOT, '')
+      handle = chatHandler({ apiKey: env.ANTHROPIC_API_KEY, dailyCap: Number(env.ARIA_CHAT_DAILY_CAP), effort: env.ARIA_CHAT_EFFORT })
+    },
+    configureServer(server) { server.middlewares.use('/api/chat', (req, res) => void handle(req, res)) },
+    configurePreviewServer(server) { server.middlewares.use('/api/chat', (req, res) => void handle(req, res)) },
+  }
+}
+
 export default defineConfig({
   base: './',
-  plugins: [react(), portalData()],
+  plugins: [react(), portalData(), chatApi()],
   optimizeDeps: { exclude: ['maplibre-gl'] },
   // a shareable preview through a Cloudflare quick tunnel (cloudflared tunnel --url http://localhost:5182)
   preview: { port: 5182, allowedHosts: ['.trycloudflare.com'] },

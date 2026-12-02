@@ -1,0 +1,65 @@
+/* The assistant on the Road page (bot/Ask.tsx). Plain lines on the page: no bubbles, no cards. */
+.ask { max-width: 1240px; margin: 0 auto 28px; }
+.ask__hi { margin: 0 0 8px; font-size: 28px; font-weight: 600; letter-spacing: -0.01em; }
+.ask__what { margin: 0; font-size: 16px; line-height: 1.5; color: var(--text-2); }
+.ask__what + .ask__what { margin-top: 2px; }
+
+.ask__form { display: flex; gap: 8px; max-width: 860px; margin-top: 18px; }
+.ask__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ask__box { flex: 1; min-width: 0; height: 44px; padding: 0 14px; border: 1px solid var(--border-strong); border-radius: var(--r-lg); background: var(--surface); font: inherit; font-size: 15px; color: var(--text); }
+.ask__box::placeholder { color: var(--muted); }
+.ask__box:focus-visible { outline: 0; border-color: var(--accent); box-shadow: var(--focus-ring); }
+.ask__box:disabled { background: var(--surface-2); }
+.ask__go { height: 44px; padding: 0 20px; border-radius: var(--r-lg); font-size: 15px; }
+
+.ask__starters { display: flex; flex-wrap: wrap; gap: 8px; max-width: 860px; margin: 12px 0 0; padding: 0; list-style: none; }
+.ask__starter, .ask__link { display: inline-flex; align-items: center; min-height: 30px; padding: 4px 12px; border: 1px solid var(--border-strong); border-radius: var(--r-pill); background: var(--surface); font: inherit; font-size: 13px; color: var(--text-2); text-decoration: none; cursor: pointer; }
+.ask__starter:hover:not(:disabled), .ask__link:hover { border-color: #C9C9C4; color: var(--text); text-decoration: none; }
+.ask__starter:disabled { color: var(--muted); cursor: default; }
+.ask__note { max-width: 860px; margin: 10px 0 0; font-size: 12px; color: var(--muted); }
+.ask__reset { padding: 0; border: 0; background: none; font: inherit; color: var(--accent); cursor: pointer; }
+.ask__reset:hover:not(:disabled) { text-decoration: underline; }
+.ask__reset:disabled { color: var(--muted); cursor: default; }
+
+.ask__thread { max-width: 860px; margin: 22px 0 0; padding: 0; list-style: none; }
+.ask__turn { padding: 16px 0 18px; border-top: 1px solid var(--border-strong); scroll-margin-top: 8px; }
+.ask__q { margin: 0 0 6px; font-size: 15px; font-weight: 600; }
+.ask__a { font-size: 15px; line-height: 1.55; color: var(--text); }
+.ask__a p { margin: 0 0 6px; }
+.ask__a ul { margin: 0 0 6px; padding-left: 20px; list-style: disc; }
+.ask__a li { margin: 2px 0; }
+.ask__status { margin: 0; font-size: 14px; color: var(--text-3); }
+.ask__status::before { content: ""; display: inline-block; width: 6px; height: 6px; margin: 0 8px 2px 1px; border-radius: 50%; background: var(--accent); animation: ask-pulse 1.2s ease-in-out infinite; }
+.ask__error { max-width: 860px; margin: 0; font-size: 14px; color: var(--text-2); }
+.ask > .ask__error { margin-top: 16px; }
+.ask__links { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 10px 0 0; }
+.ask__open { font-size: 12px; color: var(--muted); }
+.ask__link { color: var(--accent); }
+.ask__link:hover { color: var(--accent-hover); border-color: var(--accent); }
+.ask__src { margin-top: 10px; font-size: 12.5px; color: var(--text-3); }
+.ask__src summary { width: fit-content; cursor: pointer; color: var(--muted); }
+.ask__src summary:hover { color: var(--text-2); }
+.ask__src ul { margin: 6px 0 0; padding-left: 18px; line-height: 1.5; list-style: disc; }
+.ask__src li { margin: 3px 0; }
+.ask__starter:focus-visible, .ask__link:focus-visible, .ask__reset:focus-visible, .ask__src summary:focus-visible { outline: 0; box-shadow: var(--focus-ring); border-radius: var(--r-pill); }
+@keyframes ask-pulse { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .ask__status::before { animation: none; } }
+
+/* "What the survey shows" while a conversation is open: its head becomes one line that unfolds the table in place */
+.sum__bar { display: flex; align-items: baseline; gap: 12px; width: 100%; max-width: 1240px; margin: 0 auto; padding: 13px 18px; border: 0; border-radius: 12px; background: var(--surface); font: inherit; color: var(--text); text-align: left; cursor: pointer; }
+.sum__bar:hover { background: #FAFAF8; }
+.sum__bar:focus-visible { outline: 0; box-shadow: var(--focus-ring); }
+.sum__bar-title { font-size: 15px; font-weight: 600; }
+.sum__bar-sub { flex: 1; min-width: 0; font-size: 13px; color: #6B6B66; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sum__bar-act { display: inline-flex; align-items: center; gap: 6px; align-self: center; font-size: 13px; color: var(--accent); }
+.sum__bar-act svg { transition: transform var(--dur) var(--ease); }
+.sum__bar[aria-expanded="true"] .sum__bar-act svg { transform: rotate(180deg); }
+.sum__bar[aria-expanded="true"] { border-radius: 12px 12px 0 0; }
+.sum__body { display: grid; grid-template-rows: 0fr; max-width: 1240px; margin: 0 auto; transition: grid-template-rows 260ms var(--ease); }
+.sum__body > div { min-height: 0; overflow: hidden; visibility: hidden; transition: visibility 0s 260ms; }
+.sum__body.is-open { grid-template-rows: 1fr; }
+.sum__body.is-open > div { visibility: visible; transition-delay: 0s; }
+.sum__fold .sum__card { border-radius: 0 0 12px 12px; border-top: 1px solid #ECECE8; }
+.sum__fold .sum__how { margin: 0; padding: 0 18px 12px; background: var(--surface); font-size: 13px; color: #6B6B66; }
+@media (prefers-reduced-motion: reduce) { .sum__body, .sum__body > div, .sum__bar-act svg { transition: none; } }
+.sum__bar-h { margin: 0; font: inherit; }

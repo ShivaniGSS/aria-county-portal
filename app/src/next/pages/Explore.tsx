@@ -3,7 +3,7 @@
 // Built to the canvas "ARIA layered tools".
 import { useMemo } from 'react'
 import { useParams } from 'react-router-dom'
-import { useDataset } from '../../data/source'
+import { settled, useDataset } from '../../data/source'
 import { RoadPage } from '../../pages/RoadPage'
 import { TOOL_LAYERS } from '../layers'
 import type { Drain, Geo, LayerCtx } from '../layers/types'
@@ -29,7 +29,7 @@ export function useLayerCtx(roadId: string | undefined) {
     crashYears: crash.status === 'ready' ? ((crash.data as { coverage?: { years?: number[] } }).coverage?.years ?? []) : [],
     distressChecks: dist.status === 'ready' ? ((dist.data as { validation?: LayerCtx['distressChecks'] }).validation ?? []) : [],
   } : undefined), [R.road, R.sections, R.roughness, R.markings, R.profile, R.assets, R.decisions, R.names, R.surface, dist, rat, sight, geo, drain, crash])
-  return { R, ctx }
+  return { R, ctx, loaded: settled({ status: R.loaded }, dist, rat, sight, geo, drain, crash) }
 }
 
 export function ExplorePage() {

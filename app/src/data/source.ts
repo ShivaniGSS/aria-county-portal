@@ -31,6 +31,11 @@ export type Load<T> =
   | { status: 'absent' }
   | { status: 'error'; error: string }
 
+/** several loads as one: loading until every one has finished, error if any failed */
+export function settled(...loads: { status: string }[]): 'loading' | 'ready' | 'error' {
+  return loads.some(d => d.status === 'error') ? 'error' : loads.some(d => d.status === 'loading') ? 'loading' : 'ready'
+}
+
 function usePromise<T>(make: (() => Promise<T | null>) | null, deps: unknown[]): Load<T> {
   const [state, setState] = useState<Load<T>>({ status: 'loading' })
   useEffect(() => {
