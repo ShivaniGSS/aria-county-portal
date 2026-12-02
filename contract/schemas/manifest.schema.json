@@ -78,7 +78,8 @@
                 "crashes",
                 "terrain",
                 "geometry",
-                "sight"
+                "sight",
+                "forecast"
               ]
             },
             "additionalProperties": {

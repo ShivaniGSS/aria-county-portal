@@ -1,4 +1,4 @@
-// Assets layers: Signs, Markings, Poles, Mailboxes, Driveways, and Guardrail (not in the data). A chip shows its own
+// Assets layers: Signs, Markings, Poles, Mailboxes, Driveways, and Guardrail (looked for, none found). A chip shows its own
 // assets on the view; Signs also marks the ones mounted low or standing close to the road.
 import type { Asset } from '../../contract'
 import { ASSET_CLASS } from '../../data/assetClasses'
@@ -108,9 +108,9 @@ export const poles = inventory('poles', 'Poles', ['utility_pole', 'light_pole'],
 export const mailboxes = inventory('mailboxes', 'Mailboxes', ['mailbox'], 'mailbox', 'Placed in the LiDAR from the photo detections.')
 export const driveways = inventory('driveways', 'Driveways', ['driveway', 'turnout'], 'driveway', 'Driveways and field turnouts, from the photos; width at the road from the LiDAR.')
 export const guardrail: Layer = {
-  key: 'guardrail', tool: 'assets', label: 'Guardrail', missing: 'Guardrail: not detected', classes: [],
-  track: c => <rect x={0} width={c.length} y={0} height={TRACK.h} fill={TRACK.pale} />, trackLabel: 'Not detected.', places: () => [],
-  card: () => ({ where: 'Whole road', title: 'Guardrail not detected', body: 'The detector does not find guardrail yet.', note: '' }),
+  key: 'guardrail', tool: 'assets', label: 'Guardrail', missing: 'Guardrail: none found', classes: [],
+  track: c => <rect x={0} width={c.length} y={0} height={TRACK.h} fill={TRACK.pale} />, trackLabel: 'None found.', places: () => [],
+  card: () => ({ where: 'Whole road', title: 'No guardrail found', body: 'The detector looks for guardrail in every photo and found none on this road. Not field-checked.', note: '' }),
 }
 
 export const ASSETS: Layer[] = [signs, markings, poles, mailboxes, driveways, guardrail]

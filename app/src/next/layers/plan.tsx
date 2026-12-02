@@ -130,9 +130,11 @@ export const lowSpots: Layer = {
 
 const OH_RULE = 'AASHTO Green Book 2018: 14 ft vertical clearance over local and collector roads. LiDAR points over the travelled way, leaf-off (March 2023).'
 const oh = (c: LayerCtx) => c.sight.filter(r => r.kind === 'overhead' && r.verdict === 'short')
+/** the lowest wire or limb under the clearance, ft */
+export const lowestOver = (c: LayerCtx) => { const v = oh(c).map(r => val(r.measures?.clearance_ft)).filter((x): x is number => x != null); return v.length ? Math.min(...v) : undefined }
 export const overhead: Layer = {
   key: 'overhead', tool: 'plan', label: 'Overhead',
-  headline: c => { const v = oh(c).map(r => val(r.measures?.clearance_ft)).filter((x): x is number => x != null); return { text: v.length ? `lowest ${Math.min(...v).toFixed(1)} ft` : 'clear', over: v.length > 0 } },
+  headline: c => { const v = lowestOver(c); return { text: v != null ? `lowest ${v.toFixed(1)} ft` : 'clear', over: v != null } },
   start: c => [...oh(c)].sort((a, b) => (val(a.measures?.clearance_ft) ?? 99) - (val(b.measures?.clearance_ft) ?? 99))[0]?.ref.station_ft,
   draw: c => ({ dots: oh(c).map(r => ({ s: r.ref.station_ft, o: r.ref.offset_ft ?? 0, r: 7, fill: RED, title: r.finding })),
     labels: oh(c).map(r => ({ s: r.ref.station_ft, o: (r.ref.offset_ft ?? 0) + 7, text: `${val(r.measures?.clearance_ft)} ft over the road`, tone: 'onred' as const })) }),

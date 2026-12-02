@@ -129,9 +129,11 @@ const rec = (s: Section, k: K) => val((s.recoverable_width_ft as Record<string, 
 const pavedS = (c: LayerCtx) => c.sections.filter(s => !(s.quality?.flags ?? []).some(f => f.startsWith('unpaved')))
 const czSides = (c: LayerCtx) => pavedS(c).flatMap(s => SIDES.map(([k]) => ({ s, k, z: cz(s, k) }))).filter(x => x.z?.status)
 const CZ_WORD: Record<string, string> = { short: 'short of the clear zone', 'within-range': 'within the clear-zone range', meets: 'meets the clear zone' }
+/** sides with less recovery room than the clear zone */
+export const shortSides = (c: LayerCtx) => czSides(c).filter(x => x.z!.status === 'short').length
 export const clearZone: Layer = {
   key: 'clear', tool: 'section', label: 'Clear zone',
-  headline: c => { const n = czSides(c).filter(x => x.z!.status === 'short').length; return { text: `${n.toLocaleString()} short`, over: n > 0 } },
+  headline: c => { const n = shortSides(c); return { text: `${n.toLocaleString()} short`, over: n > 0 } },
   draw: c => {
     const d: Draw = { bands: [] }
     for (const s of c.sections) for (const [k, g] of SIDES) {
@@ -170,9 +172,11 @@ const objects = (c: LayerCtx): Obj[] => {
     .filter(o => { const id = o.asset_id ?? `${o.station_ft}:${o.offset_ft}`; if (seen.has(id)) return false; seen.add(id); return true })
     .sort((a, b) => a.station_ft - b.station_ft)
 }
+/** trees and poles inside the clear zone */
+export const hazards = (c: LayerCtx) => objects(c).filter(hazard).length
 export const objectsIn: Layer = {
   key: 'objects', tool: 'section', label: 'Objects in it',
-  headline: c => { const n = objects(c).filter(o => hazard(o)).length; return { text: `${n}`, over: n > 0 } },
+  headline: c => { const n = hazards(c); return { text: `${n}`, over: n > 0 } },
   draw: c => ({ dots: objects(c).map(o => ({ s: o.station_ft, o: o.offset_ft, r: 6, fill: hazard(o) ? RED : INK, shape: hazard(o) ? 'circle' as const : 'ring' as const, title: `${o.type} · ${o.from_traveled_way_ft.toFixed(1)} ft from the edge line` })),
     labels: objects(c).filter(o => hazard(o)).map(o => ({ s: o.station_ft, o: o.offset_ft + (o.k === 'L' ? -6 : 6), text: `${o.type} ${o.from_traveled_way_ft.toFixed(1)} ft`, tone: 'red' as const })) }),
   track: (c, y0, h) => ticks(c, y0, h, objects(c).map(o => ({ s: o.station_ft, k: o.k, red: hazard(o), title: `${o.type} · ${sta(o.station_ft)}` }))),

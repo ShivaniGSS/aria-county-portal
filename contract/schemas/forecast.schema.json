@@ -1,0 +1,349 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aria.example/contract/forecast.schema.json",
+  "title": "Pavement forecast",
+  "description": "Pavement condition by year if no work is done, and what three work plans cost over the same years. One record per rated interval. A forecast, not a measurement: every input it rests on is listed in `inputs` with its source.",
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/Envelope"
+    }
+  ],
+  "properties": {
+    "dataset": {
+      "const": "forecast"
+    },
+    "system": {
+      "enum": [
+        "PASER"
+      ],
+      "description": "Rating system of every rating in this file"
+    },
+    "built_year": {
+      "type": "number",
+      "description": "When the surface was built, as a decimal year"
+    },
+    "survey_year": {
+      "type": "number",
+      "description": "When the ratings the forecast starts from were surveyed, as a decimal year"
+    },
+    "start_year": {
+      "type": "integer",
+      "description": "First year of the work plans; horizons (5, 10 ... years) count from here"
+    },
+    "years": {
+      "type": "array",
+      "items": {
+        "type": "integer"
+      },
+      "description": "The years (1 January) each record's no_work series holds, in order"
+    },
+    "price_year": {
+      "type": "integer",
+      "description": "Every cost in this file is in dollars of this year"
+    },
+    "rates": {
+      "type": "object",
+      "description": "Yearly rates the portal applies to the costs: inflation from price_year, and the discount rate that brings an inflated cost back to start_year (net present value)",
+      "required": [
+        "inflation",
+        "inflation_high",
+        "discount"
+      ],
+      "properties": {
+        "inflation": {
+          "type": "number"
+        },
+        "inflation_high": {
+          "type": "number",
+          "description": "Second, higher inflation case"
+        },
+        "discount": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false
+    },
+    "treatments": {
+      "type": "array",
+      "description": "The work a stretch needs at each rating, best to worst",
+      "items": {
+        "type": "object",
+        "required": [
+          "key",
+          "label",
+          "rating_min",
+          "rating_max",
+          "cost_per_mi"
+        ],
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "rating_min": {
+            "type": "integer"
+          },
+          "rating_max": {
+            "type": "integer"
+          },
+          "cost_per_mi": {
+            "type": "number"
+          },
+          "gain": {
+            "type": "number",
+            "description": "Rating points the work adds (to 10 at most)"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "plans": {
+      "type": "array",
+      "description": "Work plans run over the forecast years, each with the jobs it pays for",
+      "items": {
+        "type": "object",
+        "required": [
+          "key",
+          "label",
+          "jobs"
+        ],
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string",
+            "description": "What the plan does to the road, in a few words"
+          },
+          "caveat": {
+            "type": "string",
+            "description": "The one assumption the plan's total leans on, and what the total would be without it"
+          },
+          "jobs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "year",
+                "treatment",
+                "miles",
+                "cost"
+              ],
+              "properties": {
+                "year": {
+                  "type": "integer"
+                },
+                "treatment": {
+                  "type": "string",
+                  "description": "Key of one of `treatments`"
+                },
+                "miles": {
+                  "type": "number"
+                },
+                "cost": {
+                  "type": "number",
+                  "description": "Dollars of price_year"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "restore": {
+      "type": "array",
+      "description": "With no work until that year: what it costs to give every stretch the work it needs in that one year (not a running total)",
+      "items": {
+        "type": "object",
+        "required": [
+          "year",
+          "cost"
+        ],
+        "properties": {
+          "year": {
+            "type": "integer"
+          },
+          "cost": {
+            "type": "number",
+            "description": "Dollars of price_year"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "inputs": {
+      "type": "array",
+      "description": "Everything the forecast rests on: what was measured on this road, what is borrowed from elsewhere, what we assumed, and what was left out",
+      "items": {
+        "type": "object",
+        "required": [
+          "group",
+          "label",
+          "value",
+          "source"
+        ],
+        "properties": {
+          "group": {
+            "enum": [
+              "measured",
+              "borrowed",
+              "assumed",
+              "not_used"
+            ]
+          },
+          "label": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "firmer": {
+            "type": "string",
+            "description": "What would replace this input with a firmer one"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "cases": {
+      "type": "array",
+      "description": "The forecast rerun with a different pace and a different rate below the last measured rating. The case with shown = true is the one in this file's records, plans and restore.",
+      "items": {
+        "type": "object",
+        "required": [
+          "label",
+          "shown",
+          "totals"
+        ],
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "shown": {
+            "type": "boolean"
+          },
+          "failed_from": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "With no work: first year every stretch is rated 2 or lower; null when that is after the last forecast year"
+          },
+          "restore_10yr": {
+            "type": "number",
+            "description": "With no work: cost to restore the whole road ten years after start_year, dollars of price_year"
+          },
+          "totals": {
+            "type": "object",
+            "description": "Total spent by each plan over the forecast years, by plan key, dollars of price_year",
+            "additionalProperties": {
+              "type": "number"
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "sharpen": {
+      "type": "array",
+      "description": "What would make the forecast firmer, most useful first",
+      "items": {
+        "type": "object",
+        "required": [
+          "label",
+          "why"
+        ],
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "why": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "ref",
+          "surveyed",
+          "group",
+          "no_work",
+          "no_work_class",
+          "quality"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/Id"
+          },
+          "quality": {
+            "$ref": "common.schema.json#/$defs/Quality"
+          },
+          "ref": {
+            "$ref": "common.schema.json#/$defs/LinearRef"
+          },
+          "surveyed": {
+            "type": "number",
+            "description": "The surveyed rating the forecast starts from"
+          },
+          "group": {
+            "enum": [
+              "cracked",
+              "rest"
+            ],
+            "description": "cracked = alligator (fatigue) cracking at a quarter or more of the interval's photo stops; it ages at its own pace"
+          },
+          "pace": {
+            "type": "number",
+            "description": "Pace of this interval's group against the reference ageing curve (1 = the reference pace)"
+          },
+          "no_work": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "description": "Forecast rating on 1 January of each of `years`, if no work is done"
+          },
+          "no_work_class": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "description": "The same, as a whole rating (rounded half up): what decides the work the interval needs"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "system",
+    "survey_year",
+    "start_year",
+    "years",
+    "price_year",
+    "rates",
+    "treatments",
+    "plans",
+    "restore",
+    "inputs",
+    "records"
+  ]
+}

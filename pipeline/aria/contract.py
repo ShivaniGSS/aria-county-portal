@@ -8,7 +8,7 @@ from referencing import Registry, Resource
 
 SCHEMAS = Path(__file__).resolve().parents[2] / "contract" / "schemas"
 DATASETS = ("road", "photo_stations", "pointcloud", "profile", "sections", "contours", "assets", "markings",
-            "distresses", "ratings", "roughness", "drainage", "work", "crashes", "terrain", "geometry", "sight")
+            "distresses", "ratings", "roughness", "drainage", "work", "crashes", "terrain", "geometry", "sight", "forecast")
 
 
 @lru_cache(maxsize=None)

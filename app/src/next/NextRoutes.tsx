@@ -1,10 +1,11 @@
 // The multi-page portal at #/next/...; the road page at #/road/... stays as it was.
-// A road has three pages: Road (what the survey shows), Explore (the photo and the engineer's view with layered tools)
-// and Reports. The old discipline pages (Pavement, Roadside, Sight & curves, Signs & markings) are tools of Explore now.
+// A road has five pages: Road (what the survey shows), Explore (the photo and the engineer's view with layered tools),
+// Forecast (the pavement's condition if no work is done), Cost estimates (what the work plans spend) and Reports. The old discipline pages (Pavement, Roadside, Sight & curves, Signs & markings) are tools of Explore now.
 import { Navigate, Route, Routes, useLocation, useParams } from 'react-router-dom'
 import { RoadsPage } from '../pages/RoadsPage'
 import { SettingsPage } from './pages/Pages'
 import { ExplorePage } from './pages/Explore'
+import { CostsPage, ForecastPage } from './pages/Forecast'
 import { RoadSummaryPage } from './pages/RoadSummary'
 import { ReportsPage } from './pages/v2/Reports'
 import { BASE, TOOL_FOR, type PageKey } from './Shell'
@@ -40,6 +41,8 @@ function RoadPages() {
   switch (page as PageKey) {
     case 'road': return <RoadSummaryPage />
     case 'explore': return <ExplorePage />
+    case 'forecast': return <ForecastPage />
+    case 'costs': return <CostsPage />
     case 'reports': return <ReportsPage />
     case 'overview': case 'pavement': case 'roadside': case 'sight': case 'signs': return <OldPage page={page as PageKey} />
     default: return <Navigate replace to="../road" relative="path" />

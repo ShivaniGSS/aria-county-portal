@@ -1,7 +1,7 @@
 // Readable names for the generated contract types. Import from here, not from types.gen.ts.
 import type {
   ConditionRatings, Contours, CrossSections, Manifest, PhotoStations, PointCloud, Profile, Road, RoadsideAssets, RoughnessAndRuts, PavementMarkings, Quality, Measure,
-  Crashes, PavementDistresses, DrainageFindings, RoadGeometry, SightDistanceAndClearance, WiderTerrainUSGS3DEP,
+  Crashes, PavementDistresses, DrainageFindings, RoadGeometry, SightDistanceAndClearance, WiderTerrainUSGS3DEP, PavementForecast,
   LinearRef, Provenance, Validation,
 } from './types.gen'
 
@@ -21,6 +21,8 @@ export type Marking = Rec<PavementMarkings>
 export type Crash = Rec<Crashes>
 export type Distress = Rec<PavementDistresses>
 export type SightRecordFull = Rec<SightDistanceAndClearance>
+export type Forecast = PavementForecast
+export type ForecastSegment = Rec<PavementForecast>
 
 export interface DatasetMap {
   road: Road
@@ -39,6 +41,7 @@ export interface DatasetMap {
   geometry: RoadGeometry
   sight: SightDistanceAndClearance
   terrain: WiderTerrainUSGS3DEP
+  forecast: PavementForecast
 }
 export type DatasetName = keyof DatasetMap
 export type ManifestRoad = Manifest['roads'][number]

@@ -1,10 +1,11 @@
 import { useState, type FormEvent, type ReactNode } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { Search, Share2 } from 'lucide-react'
+import { Search } from 'lucide-react'
 import type { Manifest, RatingSystem } from '../contract'
 import { miles } from '../data/format'
 import { RATING_SYSTEMS, useRating } from '../state/rating'
 import { Button } from '../ui/Button'
+import { Mark } from '../ui/Mark'
 import { Menu } from '../ui/Menu'
 
 interface Props {
@@ -33,10 +34,7 @@ export function Header({ manifest, roadId, context, ratingValues, onSearch, onAb
     setMsg(err ?? '')
     if (!err) setQ('')
   }
-  const share = async () => {
-    try { await navigator.clipboard.writeText(location.href); setMsg('Link copied') } catch { setMsg('Copy the address bar to share') }
-    setTimeout(() => setMsg(''), 2500)
-  }
+  const first = roadId ?? manifest?.roads[0]?.id
 
   return (
     <header className="hdr">
@@ -66,7 +64,7 @@ export function Header({ manifest, roadId, context, ratingValues, onSearch, onAb
           </form>
         )}
         {onAbout && <Button variant="ghost" onClick={onAbout}>About this data</Button>}
-        <Button onClick={share}><Share2 size={14} strokeWidth={1.75} aria-hidden="true" />Share</Button>
+        <Mark href={first ? `#${base}/road/${first}` : `#${base}/`} />
         <span className="visually-hidden" role="status" aria-live="polite">{msg}</span>
         {msg && <span className="hdr__toast" aria-hidden="true">{msg}</span>}
       </div>

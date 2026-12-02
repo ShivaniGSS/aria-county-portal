@@ -189,7 +189,13 @@
 .sum__card { max-width: 1240px; margin: 0 auto; background: #FFFFFF; border-radius: 12px; padding: 6px 18px; }
 .sum__row { display: grid; grid-template-columns: 110px minmax(240px, 1fr) minmax(320px, 1.3fr); gap: 20px; align-items: center; padding: 16px 0; border-top: 1px solid #ECECE8; color: inherit; text-decoration: none; }
 .sum__row:first-child { border-top: 0; }
-a.sum__row:hover { background: #FAFAF8; margin: 0 -18px; padding-left: 18px; padding-right: 18px; }
+/* a row opens its tool (the label's link covers the row); a red figure is its own link, above it */
+.sum__row--tool { position: relative; }
+.sum__row--tool:hover { background: #FAFAF8; margin: 0 -18px; padding-left: 18px; padding-right: 18px; }
+a.sum__tool, a.sum__tool:hover { color: inherit; }
+a.sum__tool::after { content: ""; position: absolute; inset: 0; }
+.sum__text a { position: relative; z-index: 1; }
+.sum__text a.is-over:hover { color: #8C1A11; text-decoration: underline; }
 .sum__row--axis { padding: 10px 0 0; }
 .sum__tool { font-size: 15px; font-weight: 600; }
 .sum__text { font-size: 13.5px; line-height: 1.45; color: #3D3D3A; }
@@ -199,7 +205,6 @@ a.sum__row:hover { background: #FAFAF8; margin: 0 -18px; padding-left: 18px; pad
 .sum__axis { position: relative; height: 16px; }
 .sum__axis span { position: absolute; top: 0; font-size: 11px; color: #6B6B66; white-space: nowrap; }
 .sum__axis span.is-mid { transform: translateX(-50%); }
-.sum__row--none .sum__tool, .sum__row--none .sum__text { color: #6B6B66; }
 .ev__layers { position: absolute; left: 16px; top: 62px; z-index: 2; max-width: calc(100% - 32px); }
 .engineer:has(.ev__layers) .ev__cut, .engineer:has(.ev__layers) .ev__measure { margin-top: 44px; }
 .engineer:has(.ev__layers) .engineer__card.is-top { top: 108px; }
@@ -252,25 +257,6 @@ a.sum__row:hover { background: #FAFAF8; margin: 0 -18px; padding-left: 18px; pad
   .engineer .engineer__card.is-dock { top: 112px; bottom: 16px; right: 16px; width: 296px; max-height: none; resize: none; justify-content: flex-start; }
   .engineer:has(> .engineer__card.is-dock .ecard:not(.is-folded)) .ev__layers { max-width: calc(100% - 356px); }
   .engineer.has-drawer .engineer__card.is-dock { bottom: 162px; }
-}
-
-/* Road page: where to start */
-.sum__look { margin-bottom: 14px; padding: 14px 18px 8px; }
-.sum__lookhead { margin: 0 0 6px; font-size: 15px; font-weight: 600; }
-.sum__looks { margin: 0; padding: 0; list-style: none; counter-reset: look; }
-.sum__looks li { counter-increment: look; border-top: 1px solid #ECECE8; }
-.sum__looks li:first-child { border-top: 0; }
-.sum__looks a { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto 150px 56px; gap: 12px; align-items: baseline; padding: 9px 0; color: inherit; text-decoration: none; font-size: 13.5px; }
-.sum__looks a::before { content: counter(look); color: #8A8A84; font-size: 12px; font-variant-numeric: tabular-nums; }
-.sum__looks a:hover { background: #FAFAF8; }
-.sum__looks a:hover .sum__lookgo { color: #0A66FF; }
-.sum__lookwhy { color: #1F1F1F; }
-.sum__looks .is-over { color: #B42318; font-weight: 600; white-space: nowrap; }
-.sum__lookwhere { font-size: 12px; color: #6B6B66; }
-.sum__lookgo { font-size: 12.5px; color: #6B6B66; text-align: right; }
-@media (max-width: 720px) {
-  .sum__looks a { grid-template-columns: 22px 1fr auto; }
-  .sum__lookwhere, .sum__lookgo { display: none; }
 }
 
 /* the Profile panel's tab on the plan's bottom edge: opens the elevation graph under the plan */

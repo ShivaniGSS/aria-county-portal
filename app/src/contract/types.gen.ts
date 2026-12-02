@@ -413,6 +413,165 @@ export type DrainageFindings = Envelope & {
  * How the producing model or method scored against an independent reference. Shown beside the data.
  */
 
+export type PavementForecast = Envelope & {
+  dataset?: "forecast";
+  /**
+   * Rating system of every rating in this file
+   */
+  system: "PASER";
+  /**
+   * When the surface was built, as a decimal year
+   */
+  built_year?: number;
+  /**
+   * When the ratings the forecast starts from were surveyed, as a decimal year
+   */
+  survey_year: number;
+  /**
+   * First year of the work plans; horizons (5, 10 ... years) count from here
+   */
+  start_year: number;
+  /**
+   * The years (1 January) each record's no_work series holds, in order
+   */
+  years: number[];
+  /**
+   * Every cost in this file is in dollars of this year
+   */
+  price_year: number;
+  /**
+   * Yearly rates the portal applies to the costs: inflation from price_year, and the discount rate that brings an inflated cost back to start_year (net present value)
+   */
+  rates: {
+    inflation: number;
+    /**
+     * Second, higher inflation case
+     */
+    inflation_high: number;
+    discount: number;
+  };
+  /**
+   * The work a stretch needs at each rating, best to worst
+   */
+  treatments: {
+    key: string;
+    label: string;
+    rating_min: number;
+    rating_max: number;
+    cost_per_mi: number;
+    /**
+     * Rating points the work adds (to 10 at most)
+     */
+    gain?: number;
+  }[];
+  /**
+   * Work plans run over the forecast years, each with the jobs it pays for
+   */
+  plans: {
+    key: string;
+    label: string;
+    /**
+     * What the plan does to the road, in a few words
+     */
+    detail?: string;
+    /**
+     * The one assumption the plan's total leans on, and what the total would be without it
+     */
+    caveat?: string;
+    jobs: {
+      year: number;
+      /**
+       * Key of one of `treatments`
+       */
+      treatment: string;
+      miles: number;
+      /**
+       * Dollars of price_year
+       */
+      cost: number;
+    }[];
+  }[];
+  /**
+   * With no work until that year: what it costs to give every stretch the work it needs in that one year (not a running total)
+   */
+  restore: {
+    year: number;
+    /**
+     * Dollars of price_year
+     */
+    cost: number;
+  }[];
+  /**
+   * Everything the forecast rests on: what was measured on this road, what is borrowed from elsewhere, what we assumed, and what was left out
+   */
+  inputs: {
+    group: "measured" | "borrowed" | "assumed" | "not_used";
+    label: string;
+    value: string;
+    source: string;
+    /**
+     * What would replace this input with a firmer one
+     */
+    firmer?: string;
+  }[];
+  /**
+   * The forecast rerun with a different pace and a different rate below the last measured rating. The case with shown = true is the one in this file's records, plans and restore.
+   */
+  cases?: {
+    label: string;
+    shown: boolean;
+    /**
+     * With no work: first year every stretch is rated 2 or lower; null when that is after the last forecast year
+     */
+    failed_from?: number | null;
+    /**
+     * With no work: cost to restore the whole road ten years after start_year, dollars of price_year
+     */
+    restore_10yr?: number;
+    /**
+     * Total spent by each plan over the forecast years, by plan key, dollars of price_year
+     */
+    totals: {
+      [k: string]: number | undefined;
+    };
+  }[];
+  /**
+   * What would make the forecast firmer, most useful first
+   */
+  sharpen?: {
+    label: string;
+    why: string;
+  }[];
+  records: {
+    id: string;
+    quality: Quality;
+    ref: LinearRef;
+    /**
+     * The surveyed rating the forecast starts from
+     */
+    surveyed: number;
+    /**
+     * cracked = alligator (fatigue) cracking at a quarter or more of the interval's photo stops; it ages at its own pace
+     */
+    group: "cracked" | "rest";
+    /**
+     * Pace of this interval's group against the reference ageing curve (1 = the reference pace)
+     */
+    pace?: number;
+    /**
+     * Forecast rating on 1 January of each of `years`, if no work is done
+     */
+    no_work: number[];
+    /**
+     * The same, as a whole rating (rounded half up): what decides the work the interval needs
+     */
+    no_work_class: number[];
+  }[];
+};
+/**
+ * How the producing model or method scored against an independent reference. Shown beside the data.
+ */
+
 export type RoadGeometry = Envelope & {
   dataset?: "geometry";
   records: {

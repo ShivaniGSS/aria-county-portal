@@ -11,6 +11,7 @@
   photo-elevations --road ID --trajectory CSV   photo-stop elevations = trajectory - camera height + the road's tie (aria.datum)
   geometry --road ID --run RUN_DIR --trajectory CSV   horizontal/vertical alignment, superelevation, curve-sign check
   sight --road ID [--cache NPZ]          SSD, PSD vs painted zones, intersection triangles, overhead clearance, sign offsets
+  forecast --road ID [--start-year Y]    PASER by year with no work, and what three work plans cost (run after ingest-pavement)
   validate                               check every dataset on disk against the contract
   manifest                               rebuild manifest.json from what is on disk
 """
@@ -97,6 +98,9 @@ def main(argv=None):
     si.add_argument("--cache", help="corridor raster cache (.npz): read if it exists, written if not; never inside data/")
     si.add_argument("--lrs", default=str(RAW / "idot_beaverton_rd_lrs.geojson"))
     si.add_argument("--idot", default=str(RAW / "idot_boone_roads.geojson"), help="IDOT roads: cross-street geometry")
+    fc = sub.add_parser("forecast", help="pavement condition by year with no work, and the cost of three work plans")
+    fc.add_argument("--road", required=True); fc.add_argument("--start-year", type=int, default=2027, help="first year of the work plans")
+    fc.add_argument("--years", type=int, default=25, help="plan years, counted from the start year")
     sub.add_parser("validate"); sub.add_parser("manifest")
     args = ap.parse_args(argv)
     county = COUNTY[0]
@@ -254,6 +258,12 @@ def main(argv=None):
         print(f"wrote {path}: {len(recs)} records {dict(Counter((r['kind'], r['verdict']) for r in recs))}")
         for n_ in notes:
             print(" ", n_)
+    elif args.cmd == "forecast":
+        from .adapters import forecast
+        path, recs, floors, cases = forecast.run(args.road, args.out, county, COUNTY[1], args.start_year, args.years)
+        print(f"wrote {path}: {len(recs)} segments; lowest rating under each plan {floors}")
+        for c in cases:
+            print(" ", c["label"], "| every segment at 1-2 from", c["failed_from"], "| totals", c["totals"])
     elif args.cmd == "validate":
         bad = 0
         for f in sorted(Path(args.out).glob("*/roads/*/*.json")):
@@ -264,7 +274,7 @@ def main(argv=None):
                 print("     ", e)
             bad += bool(errs)
         sys.exit(1 if bad else 0)
-    if args.cmd in ("manifest", "ingest-portal-road", "ingest-coco", "ingest-lidar", "ingest-surface", "ingest-pavement", "ingest-markings", "blur-photos", "web-ingest", "idot-mileage", "photo-elevations", "crashes", "geometry", "sight"):
+    if args.cmd in ("manifest", "ingest-portal-road", "ingest-coco", "ingest-lidar", "ingest-surface", "ingest-pavement", "ingest-markings", "blur-photos", "web-ingest", "idot-mileage", "photo-elevations", "crashes", "geometry", "sight", "forecast"):
         m = build_manifest(args.out, county, COUNTY[1])
         print("manifest:", ", ".join(f"{r['id']} ({len(r['datasets'])} datasets)" for r in m["roads"]))
 

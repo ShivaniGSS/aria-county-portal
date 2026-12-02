@@ -1,18 +1,20 @@
 // The frame every road page shares: header with the page tabs, the straight-line diagram, the station track, the photo on demand.
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom'
-import { Image as ImageIcon, Search, Settings, Share2, X } from 'lucide-react'
+import { Image as ImageIcon, Search, Settings, X } from 'lucide-react'
 import type { Asset, Manifest, PhotoStation, RoadRecord } from '../contract'
 import { miles, parseSta, sta } from '../data/format'
 import { parseRouteMile, routeAt, routeLabel } from '../data/route'
 import { PhotoPane } from '../pages/PhotoPane'
-import { Button } from '../ui/Button'
+import { Mark } from '../ui/Mark'
 import { Menu } from '../ui/Menu'
 
 export const BASE = '/next'
 export const PAGES = [
   { key: 'road', label: 'Road' },
   { key: 'explore', label: 'Explore' },
+  { key: 'forecast', label: 'Forecast' },
+  { key: 'costs', label: 'Cost estimates' },
   { key: 'reports', label: 'Reports' },
 ] as const
 /** the pages in the header, and the discipline pages they replaced (old links still land on the right tool) */
@@ -37,7 +39,7 @@ export function NextHeader({ manifest, onSearch, page }: { manifest?: Manifest; 
   const [msg, setMsg] = useState('')
   const road = manifest?.roads.find(r => r.id === roadId)
   const say = (m: string) => { setMsg(m); setTimeout(() => setMsg(''), 2500) }
-  const share = async () => { try { await navigator.clipboard.writeText(location.href); say('Link copied') } catch { say('Copy the address bar to share') } }
+  const first = roadId ?? manifest?.roads[0]?.id
   return (
     <header className="hdr nx-hdr">
       <div className="hdr__left">
@@ -54,7 +56,7 @@ export function NextHeader({ manifest, onSearch, page }: { manifest?: Manifest; 
       </div>
       {roadId ? (
         <nav className="nx-tabs" aria-label="Road pages">
-          {PAGES.map(p => <a key={p.key} href={pageHref(roadId, p.key, p.key === 'explore' ? st : null)} aria-current={page === p.key || (p.key === 'explore' && !!page && page in TOOL_FOR) ? 'page' : undefined}>{p.label}</a>)}
+          {PAGES.map(p => <a key={p.key} href={pageHref(roadId, p.key, p.key === 'road' || p.key === 'reports' ? null : st)} aria-current={page === p.key || (p.key === 'explore' && !!page && page in TOOL_FOR) ? 'page' : undefined}>{p.label}</a>)}
         </nav>
       ) : <div />}
       <div className="hdr__right">
@@ -67,7 +69,7 @@ export function NextHeader({ manifest, onSearch, page }: { manifest?: Manifest; 
         <a className="btn btn--ghost btn--icon" href={`#${BASE}/settings${roadId ? `?road=${roadId}` : ''}`} aria-label="County standards" title="County standards" aria-current={page === 'settings' ? 'page' : undefined}>
           <Settings size={15} strokeWidth={1.75} aria-hidden="true" />
         </a>
-        <Button onClick={share}><Share2 size={14} strokeWidth={1.75} aria-hidden="true" />Share</Button>
+        <Mark href={first ? pageHref(first, 'road', null) : `#${BASE}/`} />
         <span className="visually-hidden" role="status" aria-live="polite">{msg}</span>
         {msg && <span className="hdr__toast" aria-hidden="true">{msg}</span>}
       </div>

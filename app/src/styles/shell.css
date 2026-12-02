@@ -5,8 +5,12 @@
 .hdr__right { justify-content: flex-end; }
 .hdr__logo { width: 28px; height: 28px; border-radius: 7px; background: var(--text); color: var(--surface); display: grid; place-items: center; flex: none; }
 .hdr__logo:hover { color: var(--surface); }
+.hdr__aria { display: grid; place-items: center; flex: none; height: 32px; padding: 0 var(--sp-2); margin-right: var(--sp-4); border-radius: var(--r-md); }
+.hdr__aria:hover { background: var(--surface-sunken); }
+.hdr__aria img { display: block; width: 31px; height: 22px; }
 .hdr__road { font-size: var(--fs-lg); font-weight: var(--fw-semibold); }
 .hdr__left .btn { border-color: transparent; padding: 0 var(--sp-2); }
+.hdr__left .menu__list { left: 0; right: auto; }
 .hdr__meta, .hdr__muted { color: var(--muted); }
 .hdr__centre { color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .hdr__search { width: 220px; height: 32px; display: flex; align-items: center; gap: var(--sp-2); padding: 0 10px; border-radius: var(--r-md); background: var(--surface-sunken); color: var(--muted); }

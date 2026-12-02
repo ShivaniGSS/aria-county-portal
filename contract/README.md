@@ -26,6 +26,7 @@ against them, and the app's TypeScript types are generated from them (`cd app &&
 | drainage | a low point, ponding, culvert or outlet; a ditch reach (which way the water runs); a USGS 3DEP flow path | drainage |
 | terrain | a whole-foot contour beyond the LiDAR, from the USGS 3DEP 1-m DEM (not our LiDAR) | terrain |
 | work | a recommended treatment with its cost | work |
+| forecast | one rated interval's rating by year if no work is done; the file also carries the work plans' jobs and every input the forecast rests on | forecast |
 | crashes | a reported crash | crashes |
 
 ## Accurate vs inaccurate

@@ -1,0 +1,27 @@
+{
+  "built_year": 2012.75,
+  "survey_year": 2023.2,
+  "inputs": [
+    {
+      "group": "measured",
+      "label": "Year paved",
+      "value": "Between 19 June 2012 and 19 June 2013. The forecast uses autumn 2012.",
+      "source": "USDA aerial photos: light surface in June 2012, fresh black asphalt in June 2013 from Manchester Rd south to the photo's edge near 208+00. The county recalls about 15 years ago. 208+00 to 227+23 is outside the 2013 photo and is taken as the same job.",
+      "firmer": "The county paving record."
+    },
+    {
+      "group": "assumed",
+      "label": "What was built",
+      "value": "New pavement, rated 10 the year it was paved.",
+      "source": "Base work cannot be seen from the air and the paving records were not kept, so the 2012–13 job is taken as a new pavement.",
+      "firmer": "The paving record, or cores at three or four stations."
+    },
+    {
+      "group": "not_used",
+      "label": "Traffic and trucks",
+      "value": "Not used in the forecast. The road's own pace already carries its traffic.",
+      "source": "200 vehicles a day north of Blaine Rd and 225 south (IDOT, 2023). Nobody counts trucks on county or township roads here. At 13% heavy vehicles, the Minnesota State Aid default, that is 25 to 30 a day.",
+      "firmer": "A one-week classification count, if trucks are to explain the cracked stretch."
+    }
+  ]
+}

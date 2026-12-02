@@ -180,7 +180,7 @@ interface Props extends Partial<PlanData> {
 
 /** The LiDAR image under the plan: each 5-ft row of a tile is cut into 20-ft cells across, and every cell is drawn
  * with its own affine map from image pixels to (station, offset) on screen, so curves and the drive's wander stay true. */
-function ImageBase({ image, table, from, to, X, Y, w, h }: { image: NonNullable<LidarTiles['image']>; table: StationTable; from: number; to: number
+export function ImageBase({ image, table, from, to, X, Y, w, h }: { image: NonNullable<LidarTiles['image']>; table: StationTable; from: number; to: number
   X: (s: number) => number; Y: (o: number) => number; w: number; h: number }) {
   const ref = useRef<HTMLCanvasElement>(null)
   const [have, setHave] = useState(0)                     // bumps as tiles arrive

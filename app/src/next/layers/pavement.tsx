@@ -28,7 +28,7 @@ const laneBands = (c: LayerCtx, a: number, b: number, fill: string, opacity: num
 const edgeLine = (c: LayerCtx, k: 'L' | 'R') => c.sections.filter(painted).map(s => [s.ref.station_ft, edges(s)[k === 'L' ? 0 : 1]] as [number, number])
 
 /* ---------- Condition (PASER) ---------- */
-const PASER_GREY: Record<number, string> = { 10: '#E6E6E2', 9: '#D9D9D4', 8: '#C9C9C3', 7: '#B5B5AF', 6: '#9A9A94', 5: '#6B6B66' }
+export const PASER_GREY: Record<number, string> = { 10: '#E6E6E2', 9: '#D9D9D4', 8: '#C9C9C3', 7: '#B5B5AF', 6: '#9A9A94', 5: '#6B6B66' }
 const PASER_OP: Record<number, number> = { 10: 0.03, 9: 0.04, 8: 0.05, 7: 0.06, 6: 0.12, 5: 0.2 }
 const PASER_RULE = 'PASER asphalt manual (Wisconsin TIC 2002): 4 or lower means structural improvement (overlay). Rated by eye from the photos.'
 const PASER_MIN = 4
