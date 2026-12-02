@@ -1,6 +1,6 @@
 {
  "contract": "aria/1",
- "generated_at": "2026-12-01T02:48:34+00:00",
+ "generated_at": "2026-12-01T22:51:35+00:00",
  "county": {
   "id": "boone-il",
   "name": "Boone County",
@@ -63,6 +63,14 @@
      "origin": "measurement",
      "reviewed": 0,
      "run_id": "colab-beaverton-2026-11-21",
+     "captured_on": "2023-03"
+    },
+    "forecast": {
+     "path": "roads/beaverton-rd/forecast.json",
+     "records": 34,
+     "sha256": "36fb78d870fd49410e967ca1dd41a30730aa8c1cca7edfec82e3c5120e096d56",
+     "origin": "model",
+     "reviewed": 0,
      "captured_on": "2023-03"
     },
     "geometry": {
