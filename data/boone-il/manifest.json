@@ -1,6 +1,6 @@
 {
  "contract": "aria/1",
- "generated_at": "2026-12-01T22:51:35+00:00",
+ "generated_at": "2026-12-04T17:50:40+00:00",
  "county": {
   "id": "boone-il",
   "name": "Boone County",
@@ -51,7 +51,7 @@
     "distresses": {
      "path": "roads/beaverton-rd/distresses.json",
      "records": 643,
-     "sha256": "30d056d8f269c5cfc1f35f8dd54756f9eafe0577921c1b31590a060f4111cf54",
+     "sha256": "d4ebc8043d68873556883c68f6ea7eef72e1f80d0ff81309fd4942a7d442b829",
      "origin": "model",
      "reviewed": 0,
      "captured_on": "2023-03"
@@ -118,7 +118,7 @@
     "ratings": {
      "path": "roads/beaverton-rd/ratings.json",
      "records": 34,
-     "sha256": "07fa6245ea02be65ee1b26cf273cabee4ddcc850744bb6f8b5a1bc7842fb89a2",
+     "sha256": "c2bfb7283bde9493d87eb0726ecf5852ce288e0273b32fccfedad964788cff83",
      "origin": "model",
      "reviewed": 0,
      "captured_on": "2023-03"
