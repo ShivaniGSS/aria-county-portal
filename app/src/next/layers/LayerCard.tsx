@@ -11,6 +11,21 @@ export function lead(text: string): [string, string] {
   return m ? [m[1]!, text.slice(m[0].length)] : [text, '']
 }
 
+/** **key figures** in a note, set in bold so the eye finds them first */
+function Marked({ text }: { text: string }) {
+  return <>{text.split(/\*\*(.+?)\*\*/).map((s, i) => (i % 2 ? <strong key={i}>{s}</strong> : s))}</>
+}
+/** a note in labelled lines ("Standard: …", "Measured: …"), so method, standard and limits read apart */
+export function NoteLines({ text }: { text: string }) {
+  return <dl className="lcard__note">{text.split('\n').map((line, i) => {
+    const m = /^([^:]{2,28}):\s+(.*)$/.exec(line)
+    const body = m ? m[2]!.replace(/^(\*\*)?(.)/, (_, b: string | undefined, c: string) => (b ?? '') + c.toUpperCase()) : line
+    return <div key={i}>{m && <dt>{m[1]}</dt>}<dd><Marked text={body} /></dd></div>
+  })}</dl>
+}
+/** a note as plain text (for the assistant and one-line places) */
+export const plainNote = (text: string) => text.replace(/\*\*/g, '').replace(/\n/g, ' ')
+
 /** bar: one line under the layer chips (title, Details, close); Details opens the rest under it */
 /** items: the layer's numbered list (open: the card starts open on it); onItem moves to an item's station, `at` is the station shown */
 export function LayerCardView({ card, second, onClose, bar, items, onItem, at, open }: { card: LayerCard; second?: { label: string; card: LayerCard }; onClose: () => void; bar?: boolean; items?: Item[]; onItem?: (s: number) => void; at?: number; open?: boolean }) {
@@ -42,8 +57,8 @@ export function LayerCardView({ card, second, onClose, bar, items, onItem, at, o
         {how && <>
           {rest && <p className="ecard__std">{rest}</p>}
           {second && lead(second.card.body)[1] && <p className="ecard__std"><strong>{second.label}:</strong> {lead(second.card.body)[1]}</p>}
-          {card.note && <p className="ecard__std">{card.note}</p>}
-          {second?.card.note && <p className="ecard__std">{second.card.note}</p>}
+          {card.note && <NoteLines text={card.note} />}
+          {second?.card.note && <><p className="ecard__std"><strong>{second.label}</strong></p><NoteLines text={second.card.note} /></>}
         </>}
       </>}
     </article>

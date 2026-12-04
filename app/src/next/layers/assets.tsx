@@ -7,8 +7,8 @@ import { noPaint } from '../../data/markings'
 import { TRACK } from '../TrackChart'
 import { end, INK, merged, PAINT, place, plural, RED, val, type Layer, type LayerCtx } from './types'
 
-const LOW_RULE = 'MUTCD 11th ed. 2A.15 (rural): the bottom of a sign at least 5 ft above the pavement edge, a plaque below it 4 ft. Height from the LiDAR panel bottom.'
-const CLOSE_RULE = 'MUTCD 11th ed. 2A.16: signs 12 ft from the edge of the travelled way (guidance), down to 2 ft where 12 is impractical on a low-volume rural road.'
+const LOW_RULE = 'Standard: MUTCD 11th ed. 2A.15 (rural): the bottom of a sign at least **5 ft** above the pavement edge; a plaque below it at least **4 ft**.\nMeasured: height from the **bottom of the sign panel** in the LiDAR.'
+const CLOSE_RULE = 'Standard: MUTCD 11th ed. 2A.16: signs **12 ft** from the edge of the travelled way (guidance), down to **2 ft** where 12 ft is impractical on a low-volume rural road.\nMeasured: sign position from the LiDAR.'
 const of = (c: LayerCtx, cls: Asset['class'][]) => c.assets.filter(a => cls.includes(a.class)).sort((a, b) => a.ref.station_ft - b.ref.station_ft)
 const mh = (a: Asset) => val(a.dims?.mount_height_ft)
 const name = (a: Asset) => `${a.subclass ? `${a.subclass} ` : ''}${ASSET_CLASS[a.class].label.toLowerCase()}`
@@ -75,7 +75,7 @@ export const signs: Layer = {
   },
 }
 
-const PAINT_RULE = 'Centre line found in the LiDAR paint and the photos. Faded: seen in the photos but too worn for the LiDAR to pick out.'
+const PAINT_RULE = 'Measured: centre line found in the **LiDAR paint** and the **photos**.\nFaded: seen in the photos but **too worn for the LiDAR** to pick out.'
 const centre = (c: LayerCtx) => c.markings.filter(m => m.type.startsWith('centre'))
 export const markings: Layer = {
   key: 'markings', tool: 'assets', label: 'Markings', classes: [],
@@ -106,9 +106,9 @@ const inventory = (key: string, label: string, cls: Asset['class'][], what: stri
   },
 })
 
-export const poles = inventory('poles', 'Poles', ['utility_pole', 'light_pole'], 'pole', 'Placed and measured in the LiDAR (height, lean, distance from the edge). Poles close to the road are on Roadside › Objects in it.')
-export const mailboxes = inventory('mailboxes', 'Mailboxes', ['mailbox'], 'mailbox', 'Placed in the LiDAR from the photo detections.')
-export const driveways = inventory('driveways', 'Driveways', ['driveway', 'turnout'], 'driveway', 'Driveways and field turnouts, from the photos; width at the road from the LiDAR.')
+export const poles = inventory('poles', 'Poles', ['utility_pole', 'light_pole'], 'pole', 'Measured: position, **height**, **lean** and **distance from the edge**, from the LiDAR.\nSee also: poles close to the road are on **Roadside › Objects in it**.')
+export const mailboxes = inventory('mailboxes', 'Mailboxes', ['mailbox'], 'mailbox', 'Measured: found in the photos, then **placed and sized in the LiDAR**.')
+export const driveways = inventory('driveways', 'Driveways', ['driveway', 'turnout'], 'driveway', 'Measured: driveways and field entrances **found in the photos**; the outline is placed on the LiDAR ground.')
 export const guardrail: Layer = {
   key: 'guardrail', tool: 'assets', label: 'Guardrail', missing: 'Guardrail: none found', classes: [],
   track: c => <rect x={0} width={c.length} y={0} height={TRACK.h} fill={TRACK.pale} />, trackLabel: 'None found.', places: () => [],

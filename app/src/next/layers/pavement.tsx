@@ -30,7 +30,7 @@ const edgeLine = (c: LayerCtx, k: 'L' | 'R') => c.sections.filter(painted).map(s
 /* ---------- Condition (PASER) ---------- */
 export const PASER_GREY: Record<number, string> = { 10: '#E6E6E2', 9: '#D9D9D4', 8: '#C9C9C3', 7: '#B5B5AF', 6: '#9A9A94', 5: '#6B6B66' }
 const PASER_OP: Record<number, number> = { 10: 0.03, 9: 0.04, 8: 0.05, 7: 0.06, 6: 0.12, 5: 0.2 }
-const PASER_RULE = 'PASER asphalt manual (Wisconsin TIC 2002): 4 or lower means structural improvement (overlay). Rated by eye from the photos.'
+const PASER_RULE = 'Standard: PASER asphalt manual (Wisconsin TIC 2002). A rating of **4 or lower** means structural improvement (an **overlay**).\nMeasured: rated **by eye from the photos**, every tenth of a mile.'
 const PASER_MIN = 4
 
 function paserRuns(c: LayerCtx) {
@@ -79,7 +79,7 @@ export const condition: Layer = {
 }
 
 /* ---------- Ride (IRI) ---------- */
-const IRI_RULE = 'IRI (International Roughness Index) from the LiDAR profile, survey noise removed. Lines mark the four wheel paths where it was measured, coloured by FHWA ride quality; the number is each lane’s IRI per 100 ft, the mean of its two wheel paths.'
+const IRI_RULE = 'Measured: IRI (International Roughness Index) from the **LiDAR profile**, with the survey\'s own **noise removed**.\nOn the plan: lines mark the **four wheel paths** where it was measured, coloured by **FHWA ride quality**.\nNumbers: each lane\'s IRI **per 100 ft**, the mean of its two wheel paths.'
 const iriBand = (v: number) => (v < 95 ? IRI_BANDS[0] : v <= 170 ? IRI_BANDS[1] : IRI_BANDS[2])
 const IRI_LEGEND = IRI_BANDS.map(b => ({ color: b.color, label: `${b.label}: ${b.range} in/mi` }))
 const roughAt = (c: LayerCtx) => {
@@ -138,7 +138,7 @@ export const ride: Layer = {
 
 /* ---------- Cracks ---------- */
 const CRACK = ['transverse', 'longitudinal', 'alligator', 'edge'] as const
-const CRACK_RULE = 'Each box is the stretch one photo was rated over, 24 to 78 ft ahead of the camera: the cracks named were seen somewhere in it, not traced one by one. Widths can’t be measured from the photos, so severity is not given. Click a box to look from that photo; the wider cracks also show as thin dark lines in the LiDAR picture.'
+const CRACK_RULE = 'Measured: cracks seen in each photo, in the stretch **24 to 78 ft ahead** of the camera. Each box is one photo\'s stretch: the cracks named were seen somewhere in it, **not traced one by one**.\nNot measured: **crack width**, so severity is not given.\nIn the LiDAR: the wider cracks also show as **thin dark lines** in the LiDAR picture.\nTip: click a box to look from that photo.'
 const isCrack = (d: Distress) => (CRACK as readonly string[]).includes(d.type)
 /** the photo stop a photo record came from (its id carries the stop) and the stretch it rated */
 const stopOf = (d: Distress) => d.id.split(':')[2] ?? ''
@@ -198,7 +198,7 @@ export const cracks: Layer = {
 }
 
 /* ---------- Potholes and patches ---------- */
-const POT_RULE = 'Pothole: an open hole with depth. Patch: pavement removed and replaced, or overlaid (ASTM D6433). Dark spots seen in the photos were checked in the LiDAR picture: where the surface is darker there too, the material is different, most likely a patch (an oil stain can look the same); where it is not, the spot was a stain, shadow or damp. Size is not measured.'
+const POT_RULE = 'Pothole: an **open hole with depth**.\nPatch: pavement **removed and replaced, or overlaid** (ASTM D6433).\nChecked: dark spots seen in the photos were checked in the **LiDAR picture**. Darker there too: the material is different, **most likely a patch** (an oil stain can look the same). Not darker: a **stain, shadow or damp**.\nNot measured: **size**.'
 const SPOT = 'unconfirmed-patch-or-stain'
 const spots = (c: LayerCtx) => c.distresses.filter(d => d.type === 'patching' && flags(d).includes(SPOT)).sort((a, b) => a.ref.station_ft - b.ref.station_ft)
 const holes = (c: LayerCtx) => c.distresses.filter(d => d.type === 'pothole')
@@ -247,7 +247,7 @@ export const potholes: Layer = {
 }
 
 /* ---------- Ruts ---------- */
-const RUT_RULE = 'Rut depth: the largest gap under a 6-ft straightedge laid across each lane on the LiDAR cross-section, median of the 25-ft sections in each 100 ft. Under the survey’s detection limit (what height noise alone reads) the rut is not measurable; that does not mean the depth is zero. Gravel is left out.'
+const RUT_RULE = 'Measured: the largest gap under a **6-ft straightedge** laid across each lane on the LiDAR cross-section; the **median** of the 25-ft sections in each 100 ft.\nDetection limit: what height noise alone reads. Under it the rut is **not measurable**, which does **not mean zero**.\nLeft out: **gravel**.'
 /** paved 100-ft lane segments with a rut reading: a depth above the detection limit, or null (not measurable) */
 const rutRecs = (c: LayerCtx) => c.roughness.filter(r => r.base_length_ft === 100 && r.wheel_path === 'mean' && r.rut_in && !flags(r).some(f => f.startsWith('unpaved')))
 const rutDepth = (r: Roughness) => (typeof r.rut_in?.value === 'number' ? r.rut_in.value : null)
@@ -277,7 +277,7 @@ export const ruts: Layer = {
 }
 
 /* ---------- Depressions and swells ---------- */
-const DEP_RULE = 'ASTM D6433: a depression is a dip of 1/2 in or more under a 10-ft straightedge (low 1/2–1 in, medium 1–2 in, high over 2 in); a swell is a hump of 1/2 in or more, usually 10 ft or longer. Checked over the whole lane on a 0.5-ft grid of LiDAR ground points, at least 2 sq ft (swells 5 ft long). Left out: 60 ft round cross streets, where the crossing road’s crown is shape, and the outer foot of the pavement (Pavement › Edge).'
+const DEP_RULE = 'Standard: ASTM D6433. A **depression** is a dip of **1/2 in or more** under a 10-ft straightedge (low 1/2–1 in, medium 1–2 in, high over 2 in). A **swell** is a hump of 1/2 in or more, usually 10 ft or longer.\nMeasured: over the **whole lane** on a 0.5-ft grid of LiDAR ground points; at least **2 sq ft** (swells **5 ft** long).\nLeft out: **60 ft around cross streets**, where the crossing road\'s crown is shape, and the **outer foot** of the pavement (Pavement › Edge).'
 const depChecks = (c: LayerCtx) => (c.distressChecks ?? []).filter(v => v.scope === 'depression-check')
 const depVal = (c: LayerCtx, m: string) => depChecks(c).find(v => v.metric.startsWith(m))?.value
 const depRecs = (c: LayerCtx) => c.distresses.filter(d => d.type === 'depression' || flags(d).includes('swell')).sort((a, b) => a.ref.station_ft - b.ref.station_ft)
@@ -317,7 +317,7 @@ export const depressions: Layer = {
 }
 
 /* ---------- Width ---------- */
-const WIDTH_RULE = 'Edge = painted edge line + 0.45 ft, checked against the photos at 44 edges. No width standard is applied (it depends on traffic, which is not in the data), so nothing is red.'
+const WIDTH_RULE = 'Measured: edge = painted edge line **+ 0.45 ft**, checked against the photos at **44 edges**.\nStandard: **none applied**. Width depends on traffic, which is not in the data, so nothing is red.'
 const widths = (c: LayerCtx) => c.sections.filter(painted).map(s => [s.ref.station_ft, edges(s)[1] - edges(s)[0]] as [number, number])
 export const width: Layer = {
   key: 'width', tool: 'pavement', label: 'Width', window: [30, 70],
@@ -351,7 +351,7 @@ export const width: Layer = {
 }
 
 /* ---------- Crown (cross slope) ---------- */
-const CROWN_RULE = 'Arrows point the way water runs. Red if a lane is flatter than 1% or tilts toward the centre.'
+const CROWN_RULE = 'Shown: arrows point the way **water runs**.\nRed: a lane **flatter than 1%**, or one that **tilts toward the centre**.'
 const slopes = (c: LayerCtx, k: 'L' | 'R') => c.sections.filter(painted).map(s => [s.ref.station_ft, side(s, 'cross_slope_pct', k)] as [number, number | undefined]).filter((x): x is [number, number] => x[1] != null)
 export const crown: Layer = {
   key: 'crown', tool: 'pavement', label: 'Crown', window: [30, 70],
@@ -391,7 +391,7 @@ export const crown: Layer = {
 }
 
 /* ---------- Edge drop-off ---------- */
-const EDGE_RULE = 'Limit 2 in (placeholder until the county sets one). Each step’s ± is how far it moves when the edge is placed 0.17 ft either way (the photo check of the edge). Shaded strip: soil falling away, darker = steeper.'
+const EDGE_RULE = 'Limit: **2 in**, a placeholder until the county sets one.\nThe ± value: how far each step moves when the edge is placed **0.17 ft** either way (the photo check of the edge).\nShaded strip: soil falling away; **darker = steeper**.'
 const steps = (c: LayerCtx) => c.sections.filter(painted).flatMap(s => (['L', 'R'] as const).map(k => ({ s: s.ref.station_ft, k, v: side(s, 'edge_dropoff_in', k),
   u: (s.edge_dropoff_in?.[k] as { uncertainty?: { value?: number } } | undefined)?.uncertainty?.value })))
   .filter((x): x is { s: number; k: 'L' | 'R'; v: number; u: number | undefined } => x.v != null && x.v >= STEP_LIMIT)

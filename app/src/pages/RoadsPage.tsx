@@ -8,6 +8,7 @@ import type { ManifestRoad } from '../contract'
 import { decisionWhere, findDecisions, type Decision } from '../data/decisions'
 import { miles } from '../data/format'
 import { dataUrl, useDataset, useManifest } from '../data/source'
+import { northSvg } from '../ui/NorthArrow'
 import { Header } from '../shell/Header'
 import { isQA } from '../state/qa'
 import { EmptyState, Skeleton } from '../ui/States'
@@ -41,6 +42,9 @@ function CountyMap({ roads, onOpen }: { roads: ManifestRoad[]; onOpen: (id: stri
       style: { version: 8, sources: { base: { type: 'raster', tiles: [BASEMAP], tileSize: 256, maxzoom: 16, attribution: 'Esri, HERE, Garmin, © OpenStreetMap contributors · roads: IDOT' } }, layers: [{ id: 'base', type: 'raster', source: 'base' }] },
     })
     m.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'bottom-right')
+    // north stays up, so the arrow is always true
+    m.dragRotate.disable(); m.touchZoomRotate.disableRotation(); m.keyboard.disableRotation()
+    m.addControl({ onAdd: () => { const d = document.createElement('div'); d.className = 'maplibregl-ctrl north north--map'; d.innerHTML = northSvg(0, 36); d.setAttribute('role', 'img'); d.setAttribute('aria-label', 'North arrow: north is up'); return d }, onRemove: () => undefined }, 'bottom-right')
     m.on('load', async () => {
       const gj = await (await fetch(dataUrl('county_roads.geojson'))).json()
       m.addSource('county', { type: 'geojson', data: gj })

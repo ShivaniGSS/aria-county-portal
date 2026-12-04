@@ -79,3 +79,9 @@
   .fc-table { font-size: 12.5px; }
   .fc-table th, .fc-table td { padding: 9px 6px; }
 }
+
+/* the Forecast graph's right axis: cost to restore the road in a year, in the cost colour */
+.fc-cost { fill: none; stroke: #1D5FA8; stroke-width: 2; }
+.fc-cost-axis { stroke: #1D5FA8; stroke-width: 1; opacity: .5; }
+.fc-ax--cost { fill: #1D5FA8; }
+.fc-lbl--cost { fill: #1D5FA8; }

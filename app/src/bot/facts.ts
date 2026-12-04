@@ -11,6 +11,7 @@ import { condition } from '../next/layers/pavement'
 import type { Layer, LayerCtx } from '../next/layers/types'
 import { allFindings, stations } from '../next/pages/v2/reports/findings'
 import { LINES, layerOf, lineText } from '../next/roadLines'
+import { plainNote } from '../next/layers/LayerCard'
 import { BASE, PAGES as SHELL_PAGES, pageHref } from '../next/Shell'
 import { DEFAULTS } from '../next/standards'
 import { sideLabel, surveyWords } from '../next/useRoad'
@@ -113,7 +114,7 @@ const layer: Run = (d, input, led, out) => {
   const all = l.missing ? [] : l.places(c), ps = r ? all.filter(p => (p.station_end_ft ?? p.station_ft) >= r[0] && p.station_ft <= r[1]) : all
   const st = r ? (ps.find(p => p.over) ?? ps[0])?.station_ft ?? (r[0] + r[1]) / 2 : home(c, l), card = l.card(c, st)
   add(`${name(l)}, the card at ${sta(st)} (${card.where}): ${stop(card.title)} ${card.body}`, exploreLink(d.roadId, l, st))
-  if (card.note) add(`${name(l)}, how measured: ${card.note}`)
+  if (card.note) add(`${name(l)}, how measured: ${plainNote(card.note)}`)
   add(`${name(l)}, the row on the station track: ${l.trackLabel}`)
   if (l.missing) return
   const noun = l.noun ?? 'place'
@@ -121,7 +122,7 @@ const layer: Run = (d, input, led, out) => {
   if (r && all.length) add(`${name(l)}: ${ps.length} of its ${all.length} ${all.length === 1 ? noun : `${noun}s`} ${ps.length === 1 ? 'is' : 'are'} ${between(r)}.`)
   for (const p of ps.slice(0, CAP)) {
     const where = p.station_end_ft != null && Math.round(p.station_end_ft) !== Math.round(p.station_ft) ? `${sta(p.station_ft)} to ${sta(p.station_end_ft)}` : sta(p.station_ft)
-    add(`${name(l)} at ${where}: ${stop(p.title)} ${stop(cap(p.detail))}${p.rule && p.rule !== card.note ? ` Standard: ${stop(p.rule)}` : ''}`, exploreLink(d.roadId, l, p.station_ft, p.id))
+    add(`${name(l)} at ${where}: ${stop(p.title)} ${stop(cap(p.detail))}${p.rule && p.rule !== card.note ? ` Standard: ${stop(plainNote(p.rule))}` : ''}`, exploreLink(d.roadId, l, p.station_ft, p.id))
   }
   if (ps.length > CAP) out.notes.push(`Only the first ${CAP} of ${ps.length} are listed. Give from_station and to_station to read a stretch.`)
 }
@@ -217,7 +218,7 @@ const tenths: Run = (d, _i, led, out) => {
     out.facts.push(led.add(`Pavement › PASER, ${card.where}: ${stop(card.title)} ${card.body.replace(/ ?Whole road: .*$/, '')}`, exploreLink(d.roadId, condition, (a + b) / 2)))
   }
   const card = condition.card(c, home(c, condition))
-  if (card.note) out.facts.push(led.add(`${name(condition)}, how measured: ${card.note}`))
+  if (card.note) out.facts.push(led.add(`${name(condition)}, how measured: ${plainNote(card.note)}`))
 }
 
 const MONEY: Record<Money, string> = { inflated: 'Inflation adjusted', plain: 'Not adjusted', npv: 'NPV' }
@@ -276,7 +277,7 @@ const costs: Run = (d, input, led, out) => {
     : `Present value in ${f.start_year}: the inflated cost of each job (${rate(inflation)} a year), discounted back to ${f.start_year} at ${rate(discount)} a year.`
   if (!first || !final) { add('This road has no work plans yet.'); return }
   add(`Cost Estimates, ${f.start_year} to ${last}, "${MONEY[mode]}" dollars: ${first.label} costs ${total(first)} over ${n} years. ${final.label} costs ${total(final)}. ${note}`)
-  add('These are estimates from a forecast, not bids. "What these figures rest on" on the Cost Estimates page lists every input with its source.')
+  add('These are estimates from a forecast, not bids. "Forecasting Details" on the Cost Estimates page lists every input with its source.')
   const label = new Map(f.treatments.map(t => [t.key, t.label]))
   for (const p of f.plans) {
     add(`Plan "${p.label}"${p.detail ? ` (${p.detail})` : ''}, total spent from ${f.start_year}, ${MONEY[mode]}: ${[...hs.map(x => `${usd(spentBy(f, p, mode, x.year))} by ${x.year} (${x.n} years)`), ...(hs.some(x => x.year === last) ? [] : [`${total(p)} by ${last} (${n} years)`])].join(', ')}.`)

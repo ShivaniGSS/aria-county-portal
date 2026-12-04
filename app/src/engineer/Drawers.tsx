@@ -3,6 +3,7 @@ import type { Asset, ContourLine, Marking, ProfilePoint, Roughness, Section } fr
 import type { StationTable } from '../map/along'
 import type { SideNames } from './naming'
 import { planLayers, useProjected, type PlanData } from './PlanView'
+import { bearingAt, planNorth } from '../ui/NorthArrow'
 import type { Decision } from '../data/decisions'
 import { sta } from '../data/format'
 import { IRI_BANDS } from '../data/roughness'
@@ -37,7 +38,7 @@ export function ProfileDrawer({ profile, station, onPick, onClose, before = 300,
   return (
     <section className="drawer" aria-label="Profile" ref={box}>
       <div className="drawer__head"><strong>Profile</strong><span>Same stations as the plan above · {exag}× vertical</span>
-        <span className="drawer__legend"><i className="lg-crown" />Road crown <i className="lg-ditch" />{ditchR} ditch <i className="lg-ditch lg-dash" />{ditchL} ditch</span>
+        <span className="drawer__legend"><i className="lg-crown" />Road crown <i className="lg-ditch" />{ditchR} ditch <i className="lg-ditch lg-ditch--l" />{ditchL} ditch</span>
         <button type="button" className="drawer__x" aria-label="Close the profile" onClick={onClose}>×</button></div>
       <svg viewBox={`0 0 ${W} ${H}`} width={W} height={H} className="drawer__svg" role="img" aria-label={`Profile from ${sta(from)} to ${sta(to)}`}
         onMouseMove={e => { const r = (e.currentTarget as SVGSVGElement).getBoundingClientRect(); setHover(from + ((e.clientX - r.left) * W / r.width - padL) / fx) }}
@@ -48,8 +49,8 @@ export function ProfileDrawer({ profile, station, onPick, onClose, before = 300,
         {Array.from({ length: zMax - zMin + 1 }, (_, i) => zMin + i).filter((z, _i, a) => a.length < 12 || z % 2 === 0).map(z => (
           <g key={z}><line x1={padL} x2={W} y1={Y(z)} y2={Y(z)} className="drawer__grid" /><text x={6} y={Y(z) - 2} className="drawer__tick">{z}</text></g>
         ))}
-        <path d={line('ditch_left_z_ft')} className="drawer__ditch" strokeDasharray="5 3" />
-        <path d={line('ditch_right_z_ft')} className="drawer__ditch" />
+        <path d={line('ditch_left_z_ft')} className="drawer__ditch drawer__ditch--l" />
+        <path d={line('ditch_right_z_ft')} className="drawer__ditch drawer__ditch--r" />
         <path d={line('crown_z_ft')} className="drawer__crown" />
         {low && <g><circle cx={X(low.station_ft)} cy={Y(low.crown_z_ft!)} r={4} className="drawer__low" /><text x={X(low.station_ft) + 6} y={Y(low.crown_z_ft!) + 14} className="drawer__label">Low point {sta(low.station_ft)} · {low.crown_z_ft!.toFixed(2)}</text></g>}
         {here && <circle cx={X(station)} cy={Y(here.crown_z_ft!)} r={4.5} className="drawer__here"><title>{`You are at ${sta(station)}`}</title></circle>}
@@ -301,7 +302,9 @@ export function StripSheet(p: SheetProps) {
         ))}
         <line x1={L} x2={R} y1={58} y2={58} className="strip__sel" />
         <text x={32} y={90} className="strip__h">Plan</text><text x={32} y={122} className="strip__hs">True scale</text><text x={32} y={150} className="strip__hs">Contours 1 ft</text>
-        <g transform={`translate(70 300) rotate(${-p.names.az - 180})`}><path d="M-18 0 L6 -9 L0 0 L6 9 Z" fill="#1F1F1F" /></g><text x={32} y={306} className="strip__hs strip__n">N</text>
+        <g transform={`translate(64 300) rotate(${planNorth(bearingAt(p.table, (from + to) / 2) ?? p.names.az)}) scale(2.4)`} aria-label="North arrow">
+          <path d="M0 -12 L-6 10 L0 6 Z" fill="#1F1F1F" /><path d="M0 -12 L6 10 L0 6 Z" fill="#FFFFFF" stroke="#1F1F1F" strokeWidth={1.2} strokeLinejoin="round" />
+          <text x={0} y={-14.5} textAnchor="middle" fontSize={9} className="strip__n">N</text></g>
         <rect x={L} y={PT} width={R - L} height={PH} className="strip__planbg" />
         <g clipPath="url(#strip-plan)">{planLayers(d, pr, { from, to, X, Y: Yo, k: fx, overlay: 'strip', names: p.names, labels: false })}</g>
         <text x={L + 12} y={PT + PH - 12} className="strip__match">Match line {sta(from)}</text>
@@ -312,11 +315,11 @@ export function StripSheet(p: SheetProps) {
         <rect x={L} y={VT} width={R - L} height={VH} className="strip__box" />
         {cols.map(s => <line key={s} x1={X(s)} x2={X(s)} y1={VT} y2={VT + VH} className="strip__grid" />)}
         {Array.from({ length: zMax - zBase + 1 }, (_, i) => zBase + i).filter(z => Yz(z) > VT + 6 && (zMax - zBase < 12 || z % 2 === 0)).map(z => <g key={z}><line x1={L} x2={R} y1={Yz(z)} y2={Yz(z)} className="strip__grid" /><text x={L - 12} y={Yz(z) + 6} textAnchor="end" className="strip__v">{z}</text></g>)}
-        <path d={pline('ditch_left_z_ft')} className="strip__ditch" strokeDasharray="10 6" /><path d={pline('ditch_right_z_ft')} className="strip__ditch" /><path d={pline('crown_z_ft')} className="strip__crown" />
+        <path d={pline('ditch_left_z_ft')} className="strip__ditch strip__ditch--l" /><path d={pline('ditch_right_z_ft')} className="strip__ditch strip__ditch--r" /><path d={pline('crown_z_ft')} className="strip__crown" />
         {lows.map(dd => { const q = near(dd.station_ft); const z = q?.[dd.id.includes('-left-') ? 'ditch_left_z_ft' : 'ditch_right_z_ft']; return typeof z === 'number' ? <circle key={`p${dd.id}`} cx={X(dd.station_ft)} cy={Yz(z)} r={8} className="strip__low" /> : null })}
         <g className="strip__legend"><line x1={245} x2={285} y1={VT + 28} y2={VT + 28} className="strip__crown" /><text x={294} y={VT + 35}>Road crown</text>
-          <line x1={437} x2={477} y1={VT + 28} y2={VT + 28} className="strip__ditch" /><text x={486} y={VT + 35}>{p.names.ditchR} ditch</text>
-          <line x1={628} x2={668} y1={VT + 28} y2={VT + 28} className="strip__ditch" strokeDasharray="10 6" /><text x={678} y={VT + 35}>{p.names.ditchL} ditch</text>
+          <line x1={437} x2={477} y1={VT + 28} y2={VT + 28} className="strip__ditch strip__ditch--r" /><text x={486} y={VT + 35}>{p.names.ditchR} ditch</text>
+          <line x1={628} x2={668} y1={VT + 28} y2={VT + 28} className="strip__ditch strip__ditch--l" /><text x={678} y={VT + 35}>{p.names.ditchL} ditch</text>
           <text x={R - 16} y={VT + 35} textAnchor="end">Vertical exaggeration {(fz / fx).toFixed(0)}×</text></g>
 
         {bands.map(([name, f], i) => (

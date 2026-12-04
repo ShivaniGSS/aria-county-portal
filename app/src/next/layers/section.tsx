@@ -5,7 +5,7 @@ import { sta } from '../../data/format'
 import { TRACK, Unmeasured } from '../TrackChart'
 import { INK, place, plural, RED, side, val, type Draw, type Layer, type LayerCtx } from './types'
 
-const RDG = 'Roadside Design Guide, 4th ed.: 1:4 or flatter is recoverable, 1:3 to 1:4 traversable, steeper than 1:3 critical. Measured edge to ditch bottom.'
+const RDG = 'Standard: Roadside Design Guide, 4th ed.: **1:4 or flatter** is recoverable, **1:3 to 1:4** traversable, **steeper than 1:3** critical.\nMeasured: from the pavement edge to the **ditch bottom**.'
 type K = 'L' | 'R'
 const SIDES: [K, 1 | -1][] = [['L', -1], ['R', 1]]
 const edgeOf = (s: Section, k: K) => (k === 'L' ? s.pavement_edge_ft?.L ?? -10 : s.pavement_edge_ft?.R ?? 10)
@@ -67,7 +67,7 @@ export const foreslope: Layer = {
 }
 
 /* ---------- Backslope ---------- */
-const BACK_RULE = 'Roadside Design Guide, 4th ed.: a backslope of 1:3 or flatter is traversable; steeper ones are fine if smooth. Measured ditch bottom to the top of the bank. No limit is applied.'
+const BACK_RULE = 'Guidance: Roadside Design Guide, 4th ed.: a backslope of **1:3 or flatter** is traversable; steeper ones are fine if smooth.\nMeasured: ditch bottom to the **top of the bank**.\nLimit: **none applied**.'
 const back = (c: LayerCtx) => c.sections.flatMap(s => SIDES.map(([k]) => ({ s, k, v: side(s, 'backslope_ratio', k), top: (s.backslope_top_ft as Record<string, unknown> | undefined)?.[k] as number | undefined }))).filter((x): x is { s: Section; k: K; v: number; top: number | undefined } => x.v != null)
 export const backslope: Layer = {
   key: 'backslope', tool: 'section', label: 'Backslope',
@@ -86,7 +86,7 @@ export const backslope: Layer = {
 }
 
 /* ---------- Ditch depth ---------- */
-const DITCH_RULE = 'Ground at the pavement edge minus the bottom of the roadside ditch: the first low past the edge at least 0.5 ft deep with ground rising beyond it (a field lower than the ditch is not the ditch). Where the scan has a hole between the edge and the ditch, the depth is not observed directly and is left out of the deepest. No depth limit is applied.'
+const DITCH_RULE = 'Measured: ground at the pavement edge **minus the ditch bottom**: the first low past the edge at least **0.5 ft deep** with ground rising beyond it (a field lower than the ditch is not the ditch).\nScan gaps: where the scan has a hole between the edge and the ditch, the depth is **not observed directly** and is left out of the deepest.\nLimit: **none applied**.'
 /** no LiDAR ground over 5 ft between the edge and this ditch: its depth is not observed directly (100+45) */
 const gap = (s: Section, k: K) => (s.quality?.flags ?? []).includes(`ditch-beyond-scan-gap:${k}`)
 const depths = (c: LayerCtx, k: K) => c.sections.filter(s => !gap(s, k)).map(s => [s.ref.station_ft, side(s, 'ditch_depth_ft', k)] as [number, number | undefined]).filter((x): x is [number, number] => x[1] != null)
@@ -122,7 +122,7 @@ export const shoulder: Layer = {
 }
 
 /* ---------- Clear zone ---------- */
-const CZ_RULE = 'Recoverable width: from the edge line out to the first slope steeper than 1:4, ditch bottom or fixed object. Clear zone: Roadside Design Guide, 4th ed., Table 3-1, at 55 mph and under 750 vehicles a day (traffic is not on file), by the foreslope. Every ditch ends the recoverable width: a gentle ditch a car could cross (the Guide’s Figures 3-6 and 3-7) is not yet counted through, so short is the cautious reading. Sides with a foreslope steeper than 1:4 are on Foreslope.'
+const CZ_RULE = 'Recoverable width: from the edge line out to the first **slope steeper than 1:4**, **ditch bottom** or **fixed object**.\nClear zone: Roadside Design Guide, 4th ed., Table 3-1, at **55 mph** and **under 750 vehicles a day** (traffic is not on file), by the foreslope.\nCautious reading: **every ditch ends** the recoverable width. A gentle ditch a car could cross (the Guide\'s Figures 3-6 and 3-7) is not yet counted through.\nSee also: sides with a foreslope steeper than 1:4 are on **Foreslope**.'
 type CZ = { from_ft?: number; to_ft?: number; status?: string; limit?: string }
 const cz = (s: Section, k: K) => (s.clear_zone_ft as Record<string, CZ> | undefined)?.[k]
 const rec = (s: Section, k: K) => val((s.recoverable_width_ft as Record<string, unknown> | undefined)?.[k])
@@ -161,7 +161,7 @@ export const clearZone: Layer = {
 }
 
 /* ---------- Objects in it ---------- */
-const OBJ_RULE = 'Roadside Design Guide, 4th ed.: trees and poles inside the low end of the clear-zone range (12 ft at 55 mph on flat ground) are a hazard to a driver leaving the road. Sign posts and mailboxes are fine if they break away, which the LiDAR can\u2019t show. Distance from the edge line.'
+const OBJ_RULE = 'Standard: Roadside Design Guide, 4th ed.: **trees and poles** inside the low end of the clear-zone range are a hazard to a driver leaving the road.\nSign posts, mailboxes: fine **if they break away**, which the LiDAR can\'t show.\nMeasured: distance from the **edge line**.'
 type Obj = { station_ft: number; offset_ft: number; from_traveled_way_ft: number; type: string; inside_low_end?: boolean; asset_id?: string; k: K }
 /** trees and poles don't give way; whether a sign post or mailbox breaks away can't be seen in the LiDAR */
 const rigid = (o: Obj) => /tree|pole/i.test(o.type)
@@ -184,7 +184,7 @@ export const objectsIn: Layer = {
   track: (c, y0, h) => ticks(c, y0, h, objects(c).map(o => ({ s: o.station_ft, k: o.k, red: hazard(o), title: `${o.type} · ${sta(o.station_ft)}` }))),
   trackLabel: 'Ticks: objects near the road, east above, west below. Red: a tree or pole inside the low end of the clear zone.',
   places: c => objects(c).filter(o => hazard(o)).map(o => place(`obj-${o.asset_id ?? Math.round(o.station_ft)}`, 'clear-zone', `${o.type[0]!.toUpperCase()}${o.type.slice(1)} ${o.from_traveled_way_ft.toFixed(1)} ft from the edge line`,
-    o.station_ft, undefined, `${sideWord(c, o.k)} side, inside the low end of the clear zone (12 ft on flat ground at 55 mph).`, OBJ_RULE, o.asset_id)),
+    o.station_ft, undefined, `${sideWord(c, o.k)} side, inside the low end of the clear zone.`, OBJ_RULE, o.asset_id)),
   card: (c, st) => {
     const all = objects(c), inside = all.filter(o => hazard(o)), soft = all.filter(o => o.inside_low_end && !rigid(o)), here = inside.filter(o => Math.abs(o.station_ft - st) < 60)
     const kinds = new Map<string, number>(); for (const o of inside) kinds.set(o.type, (kinds.get(o.type) ?? 0) + 1)

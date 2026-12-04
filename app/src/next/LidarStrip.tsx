@@ -5,6 +5,7 @@ import { sta } from '../data/format'
 import { ImageBase } from '../engineer/PlanView'
 import type { LidarTiles } from '../engineer/lidar'
 import type { StationTable } from '../map/along'
+import { bearingAt, NorthArrow, planNorth } from '../ui/NorthArrow'
 
 const HALF_FT = 75                      // the image shows this far either side of the drive (it holds 80 ft)
 const HERE_FT = 13                      // the tick spans the road, as on the plan
@@ -34,6 +35,7 @@ export function LidarStrip({ image, table, station, onPick, expected }: { image?
           <text x={X(station)} y={Y(-HERE_FT) - 6} textAnchor="middle">{sta(station)}</text>
         </g>
       </svg>
+      <NorthArrow deg={planNorth(bearingAt(table, station) ?? 180)} className="plan__compass" />
     </div>
   )
 }

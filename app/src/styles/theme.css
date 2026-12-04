@@ -158,9 +158,16 @@ body { background: var(--bg); color: var(--text); font-variant-numeric: tabular-
 .plan__bar { display: inline-flex; flex-direction: column; gap: 3px; }
 .plan__bar i { display: block; height: 5px; border: 1.5px solid #1F1F1F; border-top: 0; box-sizing: border-box; }
 .plan__north { display: inline-flex; align-items: center; gap: 4px; }
+/* the standard north arrow, in a corner of every map and view */
+.north { display: inline-flex; line-height: 0; pointer-events: none; }
+.north svg { overflow: visible; }
+.plan__compass, .ev__compass { position: absolute; top: 66px; right: 16px; z-index: 2; padding: 4px; border-radius: 50%; background: rgba(255,255,255,.82); }
+.plan__reset { position: absolute; top: 72px; right: 66px; z-index: 2; padding: 4px 10px; font-size: var(--fs-xs); background: rgba(255,255,255,.95); }
+.plan__svg:active { cursor: grabbing; }
+.north--map { padding: 4px; border-radius: 50%; background: rgba(255,255,255,.88); box-shadow: 0 0 0 1px rgba(0,0,0,.08); }
 .drawer__legend { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; font-size: var(--fs-sm); color: var(--text-3); }
 .drawer__legend i { display: inline-block; width: 18px; height: 0; border-top: 2px solid #1F1F1F; margin-left: 8px; }
-.drawer__legend i.lg-ditch { border-color: #3A8FD0; }
+.drawer__legend i.lg-ditch { border-color: #1D5FA8; }
 .drawer__legend i.lg-dash { border-top-style: dashed; }
 .drawer .drawer__svg { flex: none; }
 .drawer__head .drawer__x { margin-left: 4px; }
@@ -191,6 +198,10 @@ body { background: var(--bg); color: var(--text); font-variant-numeric: tabular-
 .strip__v { font-size: 18px; fill: #3D3D3A; }
 .strip__crown { fill: none; stroke: #1F1F1F; stroke-width: 3; }
 .strip__ditch { fill: none; stroke: #3A8FD0; stroke-width: 2.6; }
+/* the two ditches must read apart: right-hand ditch blue and solid, left-hand ditch green and dashed */
+.strip__ditch--r, .drawer__ditch--r { stroke: #1D5FA8; stroke-dasharray: none; }
+.strip__ditch--l, .drawer__ditch--l { stroke: #2E8540; stroke-dasharray: 9 5; }
+.drawer__legend i.lg-ditch--l { border-color: #2E8540; border-top-style: dashed; }
 .strip__legend text { font-size: 18px; fill: #3D3D3A; }
 .strip__band { font-size: 19px; fill: #1F1F1F; }
 .strip__val { font-size: 19px; fill: #1F1F1F; }
@@ -243,3 +254,8 @@ body { background: var(--bg); color: var(--text); font-variant-numeric: tabular-
   background: var(--glass-dark); color: #fff; font-size: var(--fs-sm); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; z-index: 2; }
 .photo__seen b { font-weight: 600; margin-right: 6px; opacity: .8; }
 .seccard .drawer__head strong { white-space: nowrap; }
+
+/* the view's toolbar (2D/3D, vertical scale, Tools, full size) stays in the top right; the chips and card take what is left */
+.ev__bar { flex-wrap: nowrap; }
+.ev__bar > :first-child { min-width: 0; flex: 1 1 auto; }
+.ev__tools { flex: none; }

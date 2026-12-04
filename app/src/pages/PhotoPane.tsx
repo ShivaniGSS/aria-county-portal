@@ -182,8 +182,20 @@ export function PhotoPane({ station, look, onHeading, asset, markings, assets, o
     if (det?.bbox && det.face < 4) { const [x, y, w, h] = det.bbox; return azOf(dirOf(det.face, x + w / 2, y + h / 2)) }
     return ((station?.heading_deg ?? 0) + LOOK_DEG[look]) % 360
   }, [det, station?.heading_deg, look])
+  // Moving to another stop keeps the direction you were looking, relative to the road: looking down the road stays
+  // looking down the road around a bend, looking at the right-hand ditch stays on that ditch. The 3D view follows this
+  // heading, so it stays on the road too. The view turns to the Look choice only for the first photo, a new Look choice
+  // or a selected asset.
+  const aimed = useRef<{ look: Look; det: string; road: number } | null>(null)
   useEffect(() => {
-    const from = yaw.current, d = ((target - from + 540) % 360) - 180
+    if (!station) return
+    const road = station.heading_deg ?? 0
+    const why = { look, det: det?.bbox ? `${det.face}:${det.bbox.join(',')}` : '', road }
+    const prev = aimed.current
+    aimed.current = why
+    const keep = !!prev && prev.look === why.look && prev.det === why.det
+    const goal = keep ? ((yaw.current - prev!.road + road) % 360 + 360) % 360 : target
+    const from = yaw.current, d = ((goal - from + 540) % 360) - 180
     const t0 = performance.now(), reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
     let id = 0
     const step = (t: number) => {

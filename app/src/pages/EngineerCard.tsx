@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
+import { NoteLines, plainNote } from '../next/layers/LayerCard'
 import { useFoldOutside } from '../ui/useFoldOutside'
 import type { Asset } from '../contract'
 import { ASSET_CLASS } from '../data/assetClasses'
@@ -129,8 +130,8 @@ export function EngineerCard({ qa, asset, decision, index, count, noun = 'item',
       {!folded && <>
       {lead && <p className={`ecard__lead${lead.alert ? ' is-alert' : ''}`}>{lead.text}</p>}
       {rows.length > 0 && <dl>{rows.map(([k, v, alert]) => <div key={k} style={{ display: 'contents' }}><dt>{k}</dt><dd className={alert ? 'is-alert' : v === '–' ? 'is-pending' : undefined}>{v}</dd></div>)}</dl>}
-      {std && <p className="ecard__std">{std}</p>}
-      {qa && (decision || trust) && <p className="ecard__note">QA · {decision ? `Rule: ${decision.rule}. ` : ''}{trust}</p>}
+      {std && (std.includes('\n') || std.includes('**') ? <NoteLines text={std} /> : <p className="ecard__std">{std}</p>)}
+      {qa && (decision || trust) && <p className="ecard__note">QA · {decision ? `Rule: ${plainNote(decision.rule)}. ` : ''}{trust}</p>}
       {review && <span className="ecard__status">{review.state === 'field' ? 'Sent for field check' : 'Accepted'} · {new Date(review.on).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}{qa ? ' · stored in this browser' : ''}</span>}
       <div className="ecard__acts">
         <button type="button" className="btn btn--primary" aria-pressed={review?.state === 'field'} onClick={() => act('field')}>{review?.state === 'field' ? 'Sent for field check' : 'Send for field check'}</button>

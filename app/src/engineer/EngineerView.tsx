@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import * as THREE from 'three'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
+import { NorthArrow } from '../ui/NorthArrow'
 import type { Asset, ContourLine, Marking, ProfilePoint, Roughness, Section } from '../contract'
 import { ASSET_CLASS } from '../data/assetClasses'
 import { sta } from '../data/format'
@@ -125,6 +126,7 @@ export function EngineerView(p: Props) {
   const deco = useRef<{ group: THREE.Group; dim?: { text: string; at: THREE.Vector3 } } | null>(null)
   const [chips, setChips] = useState<Chip[]>([])
   const [scale, setScale] = useState<{ ft: number; px: number } | null>(null)
+  const [north, setNorth] = useState(0)          // where north points on screen, degrees clockwise from up
   const [ver, setVer] = useState(0)            // bumps when the road model is rebuilt
   const [viewW, setViewW] = useState(0)        // view width (40-px steps): the section camera refits when it changes
   const prevVer = useRef(-1)
@@ -192,6 +194,12 @@ export function EngineerView(p: Props) {
     }
     if (meas.current.text && meas.current.at) { const s = scr(meas.current.at); if (s) out.push({ key: 'meas', x: s.x, y: s.y, kind: 'dim', text: meas.current.text }) }
     setChips(out)
+    // north is -z in the model (x east, y up, z south): project a short step north from the view's centre
+    {
+      const a = v.controls.target.clone().project(cam), b = v.controls.target.clone().add(new THREE.Vector3(0, 0, -40)).project(cam)
+      const dx = (b.x - a.x) * W / 2, dy = -(b.y - a.y) * H / 2
+      if (Math.hypot(dx, dy) > 0.5) { const d = Math.round((Math.atan2(dx, -dy) * 180) / Math.PI); setNorth(n => (n === d ? n : d)) }
+    }
     if (cam instanceof THREE.OrthographicCamera) {
       const ftPerPx = (cam.top - cam.bottom) / cam.zoom / H
       const ft = [10, 20, 25, 50, 100, 200, 250, 500].find(f => f / ftPerPx >= 80) ?? 500
@@ -980,6 +988,7 @@ export function EngineerView(p: Props) {
           <span style={{ width: scale.px }} /><em>{scale.ft} ft</em>
         </div>
       )}
+      <NorthArrow deg={north} className="ev__compass" />
       {loadingPts && <div className="ev__loading" role="status">Loading points…</div>}
       {(!table?.length || !sections?.length) && <div className="ev__empty">Loading the LiDAR model…</div>}
     </div>

@@ -1,5 +1,6 @@
 // The other road pages of the multi-page portal: Overview, Explore, Pavement, Sight & curves, Signs & markings, Reports, and County standards.
 import { useMemo, useState } from 'react'
+import { plainNote } from '../layers/LayerCard'
 import { useParams, useSearchParams } from 'react-router-dom'
 import type { Asset, Marking, Roughness } from '../../contract'
 import { ASSET_CLASS } from '../../data/assetClasses'
@@ -125,7 +126,7 @@ function DecisionList({ title, items, current, onPick, empty = 'Nothing found he
         ))}
         {!items.length && <li className="nx-muted nx-pad">{empty}</li>}
       </ul>
-      {items[0] && <p className="nx-rule">{items[0].rule}</p>}
+      {items[0] && <p className="nx-rule">{plainNote(items[0].rule)}</p>}
     </section>
   )
 }

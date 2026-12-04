@@ -139,7 +139,7 @@ function Frame({ page, name, pane, forecastTrack }: { page: 'forecast' | 'costs'
           </div>
         )}
       </main>
-      {about && f && <ForecastBasis f={f} title={page === 'forecast' ? 'What the forecast rests on' : 'What these figures rest on'} road={road?.name ?? ''} survey={survey} onClose={() => setAbout(false)} />}
+      {about && f && <ForecastBasis f={f} title="Forecasting Details" road={road?.name ?? ''} survey={survey} onClose={() => setAbout(false)} />}
     </div>
   )
 }
@@ -153,7 +153,7 @@ function Pane({ eyebrow, title, sub, view, onView, tools, children, how, about, 
     <div className="fc">
       <header className="fc__head">
         <div>
-          <span className="fc__eyebrow">{eyebrow}</span>
+          {eyebrow && <span className="fc__eyebrow">{eyebrow}</span>}
           <h1 className="fc__title">{title}</h1>
           <p className="fc__sub">{sub}</p>
         </div>
@@ -186,10 +186,10 @@ function ForecastPane({ f, survey, onAbout }: { f: Forecast; survey: string; onA
   const failing = firstYearAt(f, worst.rating_max, 'cracked')
   const chips: { y: Year; label: string; sub: string }[] = [{ y: null, label: String(Math.floor(f.survey_year)), sub: 'surveyed' }, ...hs.map(h => ({ y: h.year, label: String(h.year), sub: `${h.n} yr` }))]
   return (
-    <Pane eyebrow="Forecast if no work is done"
+    <Pane eyebrow=""
       title={near && far && far !== near ? `With no work the road averages PASER ${avg(near)} in ${near} and ${avg(far)} in ${far}.` : `With no work the road averages PASER ${avg(far ?? null)} in ${far ?? ''}.`}
       sub={<>It averaged {avg(null)} when surveyed in {survey}.{failing ? ` The ${groupWords(f)} needs ${worst.label} from ${failing}.` : ''}</>}
-      view={view} onView={setView} about="What the forecast rests on" onAbout={onAbout}
+      view={view} onView={setView} about="Forecasting Details" onAbout={onAbout}
       how={view === 'graph'
         ? 'each line is the PASER rating by year if no work is done. The labels on the right give the work a stretch needs at that rating.'
         : `miles of the ${miles(f).toFixed(2)} mi of asphalt that need each kind of work in that year, if nothing is done before then.`}
@@ -218,10 +218,11 @@ function ForecastPane({ f, survey, onAbout }: { f: Forecast; survey: string; onA
   )
 }
 
-/** PASER by year with no work: the road's average and the cracked group, over the bands of work each rating needs. */
+/** PASER by year with no work: the road's average and the cracked group, over the bands of work each rating needs. On the
+ * right axis, the cost to restore the whole road in that year if nothing is done before then (inflation adjusted). */
 function AgeGraph({ f, year, survey }: { f: Forecast; year: Year; survey: string }) {
   const [host, { w, h }] = useSize()
-  const m = { l: 34, r: 200, t: 34, b: 30 }
+  const m = { l: 34, r: 272, t: 34, b: 30 }
   const x0 = Math.floor(f.survey_year), x1 = f.years[f.years.length - 1] ?? x0 + 1
   const X = (y: number) => m.l + ((y - x0) / (x1 - x0)) * (w - m.l - m.r), Y = (r: number) => m.t + ((10 - r) / 9) * (h - m.t - m.b)
   const series = (group?: 'cracked') => [[f.survey_year, average(f, null, group)], ...f.years.map(y => [y, average(f, y, group)])].filter((p): p is [number, number] => p[1] !== undefined)
@@ -239,17 +240,31 @@ function AgeGraph({ f, year, survey }: { f: Forecast; year: Year; survey: string
   // each line's name sits where the line leaves room: above the average mid-way, above the cracked group once it is flat
   const mid = road[Math.floor(road.length / 2)]
   const flat = cracked.find(p => p[1] <= cracked[cracked.length - 1]![1] + 0.005)
+  // right axis: dollars to restore the road in a year, as a step (the bill changes only in the years work changes)
+  const cost = f.restore.map(r => [r.year, restoreAt(f, 'inflated', r.year) ?? 0] as [number, number]).filter(([y]) => y >= x0 && y <= x1)
+  const cMax = Math.max(1, ...cost.map(c => c[1]))
+  const step = [0.5e6, 1e6, 2e6, 2.5e6, 5e6, 1e7].find(s => cMax / s <= 5) ?? 1e7
+  const cTop = Math.ceil(cMax / step) * step
+  const C = (v: number) => Y(1) - (v / cTop) * (Y(1) - Y(10))
+  const cTicks = Array.from({ length: Math.round(cTop / step) + 1 }, (_, i) => i * step)
+  const cPath = cost.map(([y, v], i) => `${i ? `H${X(y).toFixed(1)}V` : `M${X(y).toFixed(1)} `}${C(v).toFixed(1)}`).join(' ') + (cost.length ? ` H${X(x1).toFixed(1)}` : '')
+  const cHere = year !== null ? restoreAt(f, 'inflated', year) : undefined
+  const bx = w - m.r + 74
+  const money = (v: number) => (v === 0 ? '$0' : `$${+(v / 1e6).toFixed(1)}M`)
   return (
     <div className="fc__graph" ref={host}>
       {w > 0 && (
         <svg width={w} height={h} role="img" aria-label={`PASER by year with no work, ${x0} to ${x1}. Road average ${road.length ? road[0]![1].toFixed(1) : ''} at the survey, ${here.toFixed(1)} in ${year ?? 'the survey year'}, ${road.length ? road[road.length - 1]![1].toFixed(1) : ''} in ${x1}.`}>
           <text x={4} y={m.t - 14} className="fc-ax">PASER</text>
-          <text x={w - m.r + 12} y={m.t - 14} className="fc-ax">Work needed at that rating</text>
+          <text x={w - m.r + 8} y={m.t - 14} className="fc-ax fc-ax--cost">Restore $</text>
+          <text x={bx} y={m.t - 14} className="fc-ax">Work needed at that rating</text>
+          {cTicks.map(v => <text key={v} x={w - m.r + 8} y={C(v) + 4} className="fc-ax fc-ax--cost">{money(v)}</text>)}
+          <line x1={w - m.r} x2={w - m.r} y1={Y(10)} y2={Y(1)} className="fc-cost-axis" />
           {Array.from({ length: 10 }, (_, i) => i + 1).map(r => <text key={r} x={m.l - 10} y={Y(r) + 4} textAnchor="end" className="fc-ax">{r}</text>)}
           {bands.map(b => (
             <g key={b.key}>
               {b.hi < 10 && <line x1={m.l} x2={w - m.r} y1={Y(b.hi + 0.5)} y2={Y(b.hi + 0.5)} className="fc-rule" />}
-              <text x={w - m.r + 12} y={Y((Math.max(1, b.lo - 0.5) + Math.min(10, b.hi + 0.5)) / 2) + 4} className={`fc-band${b.over ? ' is-over' : ''}`}>{b.text}</text>
+              <text x={bx} y={Y((Math.max(1, b.lo - 0.5) + Math.min(10, b.hi + 0.5)) / 2) + 4} className={`fc-band${b.over ? ' is-over' : ''}`}>{b.text}</text>
             </g>
           ))}
           <line x1={m.l} x2={w - m.r} y1={Y(1)} y2={Y(1)} className="fc-base" />
@@ -257,10 +272,12 @@ function AgeGraph({ f, year, survey }: { f: Forecast; year: Year; survey: string
           <line x1={X(at)} x2={X(at)} y1={m.t} y2={Y(1)} className="fc-at" />
           {cracked.length > 0 && <path d={path(cracked)} className="fc-line fc-line--dash" />}
           <path d={path(road)} className="fc-line" />
+          {cost.length > 0 && <path d={cPath} className="fc-cost" />}
+          {cost.length > 0 && <text x={X(x1) - 6} y={C(cost[cost.length - 1]![1]) - 10} textAnchor="end" className="fc-lbl fc-lbl--cost">Cost to restore if no work is done (inflation adjusted)</text>}
           {flat && <text x={X(flat[0]) + 8} y={Y(flat[1]) - 9} className="fc-lbl">{groupWords(f)}</text>}
-          {mid && <text x={X(mid[0]) + 8} y={Y(mid[1]) - 10} className="fc-lbl">Road average</text>}
+          {mid && <text x={X(mid[0]) + 8} y={Y(mid[1]) + 18} className="fc-lbl">Road average</text>}
           <circle cx={X(at)} cy={Y(here)} r={4.5} className="fc-dot" />
-          <text x={X(at) + (flip ? -8 : 8)} y={m.t + 12} textAnchor={flip ? 'end' : 'start'} className="fc-lbl">{year === null ? `Surveyed ${survey}` : year}: average {here.toFixed(1)}</text>
+          <text x={X(at) + (flip ? -8 : 8)} y={m.t + 12} textAnchor={flip ? 'end' : 'start'} className="fc-lbl">{year === null ? `Surveyed ${survey}` : year}: average {here.toFixed(1)}{cHere != null ? ` · ${usd(cHere)} to restore` : ''}</text>
         </svg>
       )}
     </div>
@@ -287,7 +304,7 @@ function CostsPane({ f, onAbout }: { f: Forecast; onAbout: () => void }) {
   return (
     <Pane eyebrow={`Cost Estimates · ${f.start_year} to ${last}`}
       title={first && final ? `${first.label} costs ${total(first)} over ${n} years. ${final.label} costs ${total(final)}.` : 'No work plans for this road yet'}
-      sub={note} view={view} onView={setView} about="What these figures rest on" onAbout={onAbout}
+      sub={note} view={view} onView={setView} about="Forecasting Details" onAbout={onAbout}
       how={view === 'graph'
         ? 'each line is the total a plan has spent by that year. A step up is a year with paving work.'
         : 'the first rows are running totals. The last row is the bill for a single year, if nothing was done before it.'}

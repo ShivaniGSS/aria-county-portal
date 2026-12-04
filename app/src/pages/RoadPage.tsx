@@ -89,10 +89,12 @@ export function RoadPage({ header, overlays, items, noun = 'decision', start, ch
   const [scale, setScale] = useState(true)
   const [secCard, setSecCard] = useState<'open' | 'min' | 'closed'>('open')   // the 3D section numbers: open, folded to its title, or put away
   const [about, setAbout] = useState(false)
-  const [heading, setHeading] = useState<number | undefined>()
   const contourDs = useDataset(manifest, roadId, 'contours')
   const lidar = useLidarTiles(useDataset(manifest, roadId, 'pointcloud'))
   const [points, setPoints] = useState(false)
+  // vertical scale of the 3D view: true scale unless chosen, and back to true scale whenever the 3D view is left
+  const [exag, setExag] = useState(1)
+  useEffect(() => { if (mode !== '3d') setExag(1) }, [mode])
   const available = manifest.status === 'ready' ? manifest.data.roads.find(r => r.id === roadId)?.datasets : undefined
 
   const road = roadDs.status === 'ready' ? roadDs.data.records?.[0] : undefined
@@ -122,7 +124,7 @@ export function RoadPage({ header, overlays, items, noun = 'decision', start, ch
   const lowSpots = useMemo<Decision[]>(() => (lctx?.drainage ?? []).filter(d => d.kind === 'low_point').map(d => {
     const left = (d.ref.offset_ft ?? 0) < 0, dep = (d.depth_ft as { value?: number } | undefined)?.value
     return { id: `ditch-${left ? 'left' : 'right'}-${Math.round(d.ref.station_ft)}`, kind: 'ditch-low', audience: 'portal', station_ft: d.ref.station_ft,
-      title: `Low spot${typeof dep === 'number' ? `, ${dep.toFixed(1)} ft deep` : ''}`, detail: `${left ? names.ditchL : names.ditchR} ditch · water collects here unless a culvert takes it`,
+      title: `Low spot${typeof dep === 'number' ? `, ${dep.toFixed(1)} ft deep` : ''}`, detail: `${left ? names.ditchL : names.ditchR} ditch · transverse flow`,
       rule: 'how much water the ditch holds before it spills either way (LiDAR ditch bottoms every 25 ft)' }
   }), [lctx?.drainage, names])
   const toolLayers = useMemo(() => layers?.tools[overlay] ?? [], [layers, overlay])
@@ -273,6 +275,8 @@ export function RoadPage({ header, overlays, items, noun = 'decision', start, ch
     return 'No station or asset matches'
   }
   const pick = (s: number) => { setDec(null); set({ st: Math.max(0, Math.min(road?.length_ft ?? s, s)), sel: null }) }
+  // the cross-section follows the station: a pick on the track or a step along the road moves the cut (and its card)
+  useEffect(() => { if (overlay === 'section' && st != null && cut != null && Math.abs(st - cut) > 12.5) setCut(Math.round(st / 25) * 25) }, [st]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const context = current ? `Item ${queue.indexOf(current) + 1} of ${queue.length} · ${current.title}`
     : selected ? `${ASSET_CLASS[selected.class].label} at ${sta(selected.ref.station_ft)}` : here ? `Station ${sta(here.ref.station_ft)}${routeAt(road, here.ref.station_ft) ? ` · ${routeLabel(routeAt(road, here.ref.station_ft))}` : ''}` : ''
@@ -307,7 +311,7 @@ export function RoadPage({ header, overlays, items, noun = 'decision', start, ch
       <a className="skip-link" href="#engineer">Skip to the engineer's view</a>
       {header ? header({ onSearch: search }) : <Header manifest={manifest.status === 'ready' ? manifest.data : undefined} roadId={roadId} context={context} onSearch={search} onAbout={() => setAbout(true)} />}
       <main className={`road${focus ? ` is-${focus}-full` : ''}`}>
-        <PhotoPane station={here} look={look} onHeading={setHeading} asset={selected}
+        <PhotoPane station={here} look={look} asset={selected}
           markings={outline ? markings : undefined} assets={outline ? assets : undefined} outline={outline} onOutline={() => setOutline(o => !o)}
           full={focus === 'photo'} onFull={() => setFocus(f => (f === 'photo' ? null : 'photo'))}
           loading={photoDs.status === 'loading'} stretch={photoStretch} />
@@ -324,8 +328,8 @@ export function RoadPage({ header, overlays, items, noun = 'decision', start, ch
               surface={road?.surface as { from_ft: number; to_ft: number; type: string }[] | undefined}
               assets={layers ? shown : overlay === 'assets' || overlay === 'pavement' || overlay === 'plan' ? assets : []} station={station} look={evLook} mode={mode} overlay={overlay}
               selected={sel} onSelect={id => { setDec(null); set({ sel: id }) }} contours={contours} profile={profile}
-              cut={cut ?? undefined} measure={measure} scale={scale} heading={heading} photo={here ? ((here.geometry as GeoJSON.Point).coordinates as [number, number]) : undefined}
-              lidar={lidar} points={points} draw={layerDraw} />
+              cut={cut ?? undefined} measure={measure} scale={scale} photo={here ? ((here.geometry as GeoJSON.Point).coordinates as [number, number]) : undefined}
+              lidar={lidar} points={points} draw={layerDraw} exag={exag} />
           )}
           {overlay === 'strip' && profile && sections && markings && sheet != null && (
             <StripSheet sheet={sheet} sheets={sheets} onSheet={n => setSheet(Math.max(0, Math.min(sheets - 1, n)))} profile={profile} sections={sections}
@@ -387,6 +391,19 @@ export function RoadPage({ header, overlays, items, noun = 'decision', start, ch
                   {(['2d', '3d'] as const).map(m => <button key={m} type="button" className="seg__btn" aria-pressed={mode === m} onClick={() => setMode(m)}>{m.toUpperCase()}</button>)}
                 </div>
               )}
+              {showView && mode === '3d' && (
+                <div className="seg seg--float seg--view">
+                  <Popover label="Vertical scale of the 3D view" className="seg__btn tools__btn" panelClass="tools" align="right"
+                    button={<>{exag}:1<ChevronDown size={14} aria-hidden="true" /></>}>
+                    {close => <div role="group" aria-label="Vertical scale">
+                      {[1, 2, 5, 10].map(x => (
+                        <label key={x} className="tools__row"><input type="radio" name="exag" checked={exag === x} onChange={() => { setExag(x); close() }} />
+                          <span>{x}:1<small>{x === 1 ? 'True scale' : `Heights drawn ${x} times`}</small></span></label>
+                      ))}
+                    </div>}
+                  </Popover>
+                </div>
+              )}
               <div className="seg seg--float seg--view">
                 <Popover label="Tools" className="seg__btn tools__btn" panelClass="tools" align="right"
                   button={<>Tools<ChevronDown size={14} aria-hidden="true" /></>}>
@@ -394,10 +411,10 @@ export function RoadPage({ header, overlays, items, noun = 'decision', start, ch
                     <label className="tools__row"><input type="checkbox" checked={scale} onChange={() => setScale(v => !v)} /><span>Scale bar</span></label>
                     <label className={`tools__row${showView && mode === '3d' ? '' : ' is-off'}`}>
                       <input type="checkbox" checked={measure !== 'off'} disabled={!(showView && mode === '3d')} onChange={() => { setMeasure(m => (m === 'off' ? 'height' : 'off')); close() }} />
-                      <span>Measure<small>{showView && mode === '3d' ? 'Click two points on the model' : 'Works in the 3D view'}</small></span></label>
+                      <span>Measure<small>{showView && mode === '3d' ? 'Click two points on the model' : '3D view only'}</small></span></label>
                     {lidar.points && <label className={`tools__row${showView && mode === '3d' ? '' : ' is-off'}`}>
                       <input type="checkbox" checked={points && mode === '3d'} disabled={!(showView && mode === '3d')} onChange={() => setPoints(v => !v)} />
-                      <span>Point cloud<small>{showView && mode === '3d' ? 'The LiDAR points in their true colours' : 'Shows in the 3D view'}</small></span></label>}
+                      <span>Point cloud<small>{showView && mode === '3d' ? 'The LiDAR points in their true colours' : '3D view only'}</small></span></label>}
                   </>}
                 </Popover>
               </div>

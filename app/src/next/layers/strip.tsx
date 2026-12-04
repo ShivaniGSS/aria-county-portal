@@ -4,7 +4,7 @@ import { sta } from '../../data/format'
 import { TRACK } from '../TrackChart'
 import { end, place, plural, RED, val, type Geo, type Layer, type LayerCtx } from './types'
 
-const K_RULE = 'AASHTO Green Book 2018, Tables 3-34 (crest K) and 3-37 (sag K) at the 55-mph limit. Profile from the LiDAR crown line.'
+const K_RULE = 'Standard: AASHTO Green Book 2018, Tables 3-34 (**crest K**) and 3-37 (**sag K**), at the speed limit.\nMeasured: from the **LiDAR crown line**.'
 const vc = (c: LayerCtx) => c.geometry.filter(g => g.kind === 'vertical_curve').sort((a, b) => a.ref.station_ft - b.ref.station_ft)
 const shortCrests = (c: LayerCtx) => vc(c).filter(g => g.curve_type === 'crest' && g.verdict === 'short')
 const mid = (g: Geo) => (g.ref.station_ft + end(g, 0)) / 2
@@ -43,7 +43,7 @@ export const curvesV: Layer = {
   },
 }
 
-const GRADE_RULE = 'Grade over 100 ft of the LiDAR centre-line profile. No grade limit applies to an existing road, so nothing is red.'
+const GRADE_RULE = 'Measured: grade over **100 ft** of the LiDAR centre-line profile.\nStandard: **no grade limit** applies to an existing road, so nothing is red.'
 export const gradesL: Layer = {
   key: 'grades', tool: 'strip', label: 'Grades',
   headline: c => { const g = grades(c).map(x => Math.abs(x[1])); return g.length ? { text: `up to ${Math.max(...g).toFixed(1)}%` } : null },
@@ -60,7 +60,7 @@ export const gradesL: Layer = {
   },
 }
 
-const H_RULE = 'MUTCD 11th ed. Table 2C-4: a curve sign is needed when its advisory speed is under the limit. Radius from the painted centre line; advisory speed by the Green Book point-mass formula.'
+const H_RULE = 'Standard: MUTCD 11th ed. Table 2C-4: a curve sign is needed when its **advisory speed is under the limit**.\nMeasured: radius from the **painted centre line**; advisory speed by the Green Book **point-mass formula**.'
 const hc = (c: LayerCtx) => c.geometry.filter(g => g.kind === 'horizontal_curve')
 export const curvesH: Layer = {
   key: 'horizontal', tool: 'strip', label: 'Curves',

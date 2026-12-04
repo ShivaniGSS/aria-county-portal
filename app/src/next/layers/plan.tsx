@@ -6,7 +6,7 @@ import { overheadPlaces } from '../places'
 import { TRACK } from '../TrackChart'
 import { end, INK, place, plural, RED, val, type Draw, type Layer, type LayerCtx } from './types'
 
-const SSD_RULE = 'AASHTO Green Book 2018: eye 3.5 ft to a 2-ft object in the lane. Measured over the LiDAR, leaf-off (March 2023). Plan widths drawn × 4.'
+const SSD_RULE = 'Standard: AASHTO Green Book 2018: driver\'s eye **3.5 ft**, a **2-ft object** in the lane.\nMeasured: over the LiDAR, **leaf-off** (March 2023).\nDrawn: plan widths **× 4**.'
 const lane = (dir?: string) => (dir === 'SB' ? 5 : -5)          // SB runs up-station, in the right-hand lane
 const ssd = (c: LayerCtx) => c.sight.filter(r => r.kind === 'ssd_short' && r.verdict === 'short').sort((a, b) => a.ref.station_ft - b.ref.station_ft)
 const crestOf = (r: SightRecord) => r.blocker?.ref?.station_ft ?? (r.ref.station_ft + end(r, 0)) / 2
@@ -61,7 +61,7 @@ export const sight: Layer = {
   },
 }
 
-const PZ_RULE = 'MUTCD 11th ed. 3B.03, Table 3B-1: passing sight distance for the posted speed, measured over the LiDAR (eye and object 3.5 ft).'
+const PZ_RULE = 'Standard: MUTCD 11th ed. 3B.03, Table 3B-1: **passing sight distance** for the posted speed.\nMeasured: over the LiDAR, eye and object both **3.5 ft**.'
 const pz = (c: LayerCtx) => c.sight.filter(r => r.kind === 'passing_zone').sort((a, b) => a.ref.station_ft - b.ref.station_ft)
 export const passing: Layer = {
   key: 'passing', tool: 'plan', label: 'Passing zones', ky: 4, window: [450, 550],
@@ -79,7 +79,7 @@ export const passing: Layer = {
   },
 }
 
-const ISD_RULE = 'AASHTO Green Book 2018, 9.5.3: departure sight triangle from a stop on the cross street, measured over the LiDAR, leaf-off.'
+const ISD_RULE = 'Standard: AASHTO Green Book 2018, 9.5.3: **departure sight triangle** from a stop on the cross street.\nMeasured: over the LiDAR, **leaf-off**.'
 const isd = (c: LayerCtx) => c.sight.filter(r => r.kind === 'intersection')
 const crossAt = (c: LayerCtx, s: number) => (c.road.cross_streets ?? []).reduce<{ name: string; station_ft: number } | undefined>((b, x) => (!b || Math.abs(x.station_ft - s) < Math.abs(b.station_ft - s) ? x : b), undefined)
 const short = (name?: string) => name?.replace(/ (Rd|Road|Trl|Trail)$/, '') ?? 'the crossing'
@@ -116,10 +116,10 @@ export const drainage: Layer = {
   },
   trackLabel: 'Ditch grade by side, 0 to 3% out from the middle line: east up, west down. Arrows on the plan point downhill.',
   places: () => [],
-  card: c => ({ where: 'Whole road · both ditches', title: `${reaches(c).length} ditch reaches`, body: 'Each reach runs from a high point to a low point; the plan shows which way the water goes. Low spots where it collects are the next chip.', note: 'Ditch bottoms from the LiDAR sections every 25 ft; culverts are not in the data.' }),
+  card: c => ({ where: 'Whole road · both ditches', title: `${reaches(c).length} ditch reaches`, body: 'Each reach runs from a high point to a low point; the plan shows which way the water goes. Low spots where it collects are the next chip.', note: 'Measured: ditch bottoms from the LiDAR sections **every 25 ft**.\nNot in the data: **culverts**.' }),
 }
 
-const LOW_RULE = 'Ditch bottom below the high points either side along the ditch (LiDAR, 75-ft running median). Water collects here unless a pipe takes it; culverts are not in the data.'
+const LOW_RULE = 'Measured: ditch bottom **below the high points** on either side along the ditch (LiDAR, 75-ft running median).\nFlow: **transverse flow**. Culverts are not in the data.'
 const lows = (c: LayerCtx) => c.drainage.filter(d => d.kind === 'low_point').sort((a, b) => a.ref.station_ft - b.ref.station_ft)
 export const lowSpots: Layer = {
   key: 'lows', tool: 'plan', label: 'Low spots',
@@ -134,7 +134,7 @@ export const lowSpots: Layer = {
   card: c => ({ where: 'Whole road · both ditches', title: `${plural(lows(c).length, 'low spot')} in the ditches`, body: 'Each is a place a culvert or outlet should be; the inventory has no culverts to check against.', note: LOW_RULE }),
 }
 
-const OH_RULE = 'AASHTO Green Book 2018: 14 ft vertical clearance over local and collector roads. LiDAR points over the travelled way, leaf-off (March 2023).'
+const OH_RULE = 'Standard: AASHTO Green Book 2018: **14 ft** vertical clearance over local and collector roads, for limbs; **15.5 ft** for wires (NESC).\nMeasured: LiDAR points over the travelled way, **leaf-off** (March 2023).'
 const oh = (c: LayerCtx) => c.sight.filter(r => r.kind === 'overhead' && r.verdict === 'short')
 /** the lowest wire or limb under the clearance, ft */
 export const lowestOver = (c: LayerCtx) => { const v = oh(c).map(r => val(r.measures?.clearance_ft)).filter((x): x is number => x != null); return v.length ? Math.min(...v) : undefined }
@@ -150,7 +150,7 @@ export const overhead: Layer = {
   card: c => { const n = oh(c).length; return { where: 'Whole road · over the lanes', title: n ? `${plural(n, 'object')} under 14 ft` : 'Nothing under 14 ft', over: n > 0, body: 'Limbs and wires hanging over the travelled way; leaves in summer will hang lower.', note: OH_RULE } },
 }
 
-const CRASH_RULE = 'IDOT crash records within 250 ft of the centre line. Exact locations need an IDOT data request.'
+const CRASH_RULE = 'Source: IDOT crash records (county sheriff\'s department) within **250 ft** of the centre line.\nExact locations: need an **IDOT data request**.'
 const crashesOn = (c: LayerCtx) => c.crashes.filter(x => x.assigned_to !== 'cross_street').sort((a, b) => a.ref.station_ft - b.ref.station_ft)
 const yrs = (c: LayerCtx) => (c.crashYears?.length ? ` ${Math.min(...c.crashYears)}–${Math.max(...c.crashYears)}` : '')
 export const crashes: Layer = {

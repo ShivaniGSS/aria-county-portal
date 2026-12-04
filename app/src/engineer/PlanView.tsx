@@ -9,6 +9,7 @@ import { loadImage, placer, type LidarTiles } from './lidar'
 import type { SideNames } from './naming'
 import { DrawSvg } from '../next/layers/DrawSvg'
 import type { Draw } from '../next/layers/types'
+import { bearingAt, NorthArrow } from '../ui/NorthArrow'
 
 /** Everything a plan needs, in road coordinates (station, offset): shared by the 2D plan and the strip sheets. */
 export interface PlanData {
@@ -262,25 +263,64 @@ export function PlanView(p: Props) {
     ro.observe(el)
     return () => ro.disconnect()
   }, [])
-  const from = p.station - (p.before ?? 300), to = p.station + (p.after ?? 500)
+  // pan and zoom, as on a web map: drag moves the plan, the wheel zooms about the cursor. Moving to another station
+  // re-centres on it and keeps the zoom.
+  const [zoom, setZoom] = useState(1)
+  const [shift, setShift] = useState({ s: 0, o: 0 })
+  useEffect(() => { setShift({ s: 0, o: 0 }) }, [p.station])
+  const before = (p.before ?? 300) * zoom, after = (p.after ?? 500) * zoom
+  const from = p.station + shift.s - before, to = p.station + shift.s + after
   const k = size.w / (to - from)
   const ky = p.ky ?? 1
-  const X = (s: number) => (s - from) * k, Y = (o: number) => size.h * 0.5 + o * k * ky
+  const X = (s: number) => (s - from) * k, Y = (o: number) => size.h * 0.5 + (o - shift.o) * k * ky
+  const view = useRef({ from, k, ky, zoom, shift, span: (p.before ?? 300) + (p.after ?? 500), w: size.w, h: size.h, station: p.station, before: p.before ?? 300 })
+  view.current = { from, k, ky, zoom, shift, span: (p.before ?? 300) + (p.after ?? 500), w: size.w, h: size.h, station: p.station, before: p.before ?? 300 }
+  const drag = useRef<{ x: number; y: number; s: number; o: number; moved: boolean } | null>(null)
+  const dragged = useRef(false)
+  useEffect(() => {
+    const el = host.current
+    if (!el) return
+    const wheel = (e: WheelEvent) => {
+      e.preventDefault()
+      const v = view.current, r = el.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top
+      const z = Math.min(6, Math.max(0.12, v.zoom * Math.exp(e.deltaY * 0.0015)))
+      if (z === v.zoom) return
+      const sAt = v.from + x / v.k, oAt = (y - v.h / 2) / (v.k * v.ky) + v.shift.o
+      const k2 = v.w / (v.span * z)
+      setZoom(z)
+      setShift({ s: sAt - x / k2 - (v.station - v.before * z), o: oAt - (y - v.h / 2) / (k2 * v.ky) })
+    }
+    el.addEventListener('wheel', wheel, { passive: false })
+    return () => el.removeEventListener('wheel', wheel)
+  }, [])
+  const panned = zoom !== 1 || shift.s !== 0 || shift.o !== 0
   const pr = useProjected(p, from, to)
   const [hover, setHover] = useState<number | null>(null)
   if (!p.table?.length || !p.sections?.length) return <div className="plan" ref={host}><div className="ev__empty">Loading the plan…</div></div>
   const d: PlanData = { table: p.table, sections: p.sections, markings: p.markings, contours: p.contours, profile: p.profile, assets: p.assets, roughness: p.roughness }
   const grid = 50 * k
-  // north in plan coordinates: the plan's +x runs up-station (compass p.names.az), +y to its right
-  const th = (-p.names.az * Math.PI) / 180, nx = Math.cos(th), ny = Math.sin(th)
+  // north on the straightened plan: up-station runs right, right of travel runs down (stretched by ky)
+  const b = ((bearingAt(p.table, (from + to) / 2) ?? p.names.az) * Math.PI) / 180
+  const northDeg = (Math.atan2(Math.cos(b), Math.sin(b) * ky) * 180) / Math.PI
   const sel = p.assets?.find(a => a.id === p.selected)
   const scaleFt = [50, 100, 200].find(f => f * k >= 90) ?? 200
   return (
-    <div className="plan" ref={host} style={{ backgroundSize: `${grid}px ${grid * ky}px`, backgroundPosition: `${-X(Math.floor(from / 50) * 50)}px ${size.h / 2}px` }}>
+    <div className="plan" ref={host} style={{ backgroundSize: `${grid}px ${grid * ky}px`, backgroundPosition: `${-X(Math.floor(from / 50) * 50)}px ${Y(0)}px` }}>
       {p.image && <ImageBase image={p.image} table={p.table} from={from} to={to} X={X} Y={Y} w={size.w} h={size.h} />}
       <svg width={size.w} height={size.h} className="plan__svg" role="img" aria-label={`Plan from ${sta(from)} to ${sta(to)} at true scale`}
         onMouseMove={e => { const r = (e.currentTarget as SVGSVGElement).getBoundingClientRect(); setHover(from + (e.clientX - r.left) / k) }}
-        onMouseLeave={() => setHover(null)} onClick={() => { if (hover != null) { p.onSelect(null); p.onPick(hover) } }}>
+        onMouseLeave={() => setHover(null)} onClick={() => { if (dragged.current) { dragged.current = false; return } if (hover != null) { p.onSelect(null); p.onPick(hover) } }}
+        onPointerDown={e => { if (e.button !== 0) return; drag.current = { x: e.clientX, y: e.clientY, s: shift.s, o: shift.o, moved: false } }}
+        onPointerMove={e => {
+          const d = drag.current
+          if (!d) return
+          const dx = e.clientX - d.x, dy = e.clientY - d.y
+          if (!d.moved && Math.hypot(dx, dy) < 4) return
+          if (!d.moved) { d.moved = true; (e.currentTarget as SVGSVGElement).setPointerCapture(e.pointerId) }
+          setShift({ s: d.s - dx / k, o: d.o - dy / (k * ky) })
+        }}
+        onPointerUp={() => { dragged.current = !!drag.current?.moved; drag.current = null }}
+        style={{ cursor: drag.current?.moved ? 'grabbing' : undefined }}>
         {planLayers(d, pr, { from, to, X, Y, k, overlay: p.overlay, selected: p.selected, onSelect: id => p.onSelect(id), cut: p.cut, names: p.names, base: !!p.image, wheels: !p.draw })}
         {p.draw && <DrawSvg draw={p.draw} sections={p.sections} from={from} to={to} X={X} Y={Y} w={size.w} focus={p.focus} onPick={p.onPick} />}
         {/* where you are: a short tick across the road with its station, not a line through the whole view */}
@@ -295,10 +335,11 @@ export function PlanView(p: Props) {
           <i aria-hidden="true" />{ASSET_CLASS[sel.class].label} · {typeof sel.dims?.offset_from_edge_ft?.value === 'number' ? `${sel.dims.offset_from_edge_ft.value} ft from edge` : sta(sel.ref.station_ft)}
         </span>
       )}
+      <NorthArrow deg={northDeg} className="plan__compass" />
+      {panned && <button type="button" className="btn plan__reset" onClick={() => { setZoom(1); setShift({ s: 0, o: 0 }) }}>Reset view</button>}
       <div className="ev__scale">
         <span className="plan__bar"><span>{scaleFt} ft</span><i style={{ width: scaleFt * k }} /></span>
         <span>Grid 50 ft · 1 ft contours{p.image ? ' · on the LiDAR image' : ''}{ky !== 1 ? ` · widths × ${ky}` : ''}</span>
-        <span className="plan__north"><svg width="18" height="18" viewBox="-11 -11 22 22" aria-hidden="true"><g transform={`rotate(${(Math.atan2(ny, nx) * 180) / Math.PI})`}><path d="M8 0 L-2 -4 L0 0 L-2 4 Z" fill="#D4580F" /><path d="M-8 0 L-2 -4 L0 0 L-2 4 Z" fill="#C9C8C2" /></g></svg>North</span>
       </div>
     </div>
   )
